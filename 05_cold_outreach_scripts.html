@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cold outreach scripts · 3DGS Venture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root{
+    --navy:#0A1628; --cyan:#00D4FF; --orange:#FF6B35; --gold:#FFB81C;
+    --paper:#FAFAF7; --ink:#0F172A; --slate:#475569; --line:#E2E8F0;
+  }
+  *{ -webkit-font-smoothing:antialiased; }
+  html,body{ background:var(--paper); color:var(--ink); font-family:'Inter',system-ui,sans-serif; }
+  .serif{ font-family:'Instrument Serif',Georgia,serif; font-weight:400; letter-spacing:-0.01em; }
+  .mono{ font-family:'JetBrains Mono',ui-monospace,monospace; }
+  .ink{ color:var(--ink); } .slate{ color:var(--slate); }
+  .navy-bg{ background:var(--navy); color:#E6EAF2; }
+  .grad-hero{
+    background:
+      radial-gradient(900px 600px at 90% 0%, rgba(0,212,255,.18), transparent 60%),
+      radial-gradient(800px 500px at 0% 100%, rgba(255,107,53,.16), transparent 60%),
+      linear-gradient(180deg,#06101E 0%, #0A1628 60%, #0F1F35 100%);
+  }
+  .grain::before{
+    content:""; position:absolute; inset:0; pointer-events:none; opacity:.06; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+  .pill{ display:inline-flex; align-items:center; gap:.4rem; padding:.3rem .65rem; border-radius:999px; font-size:.72rem; font-weight:600; letter-spacing:.02em; text-transform:uppercase; }
+  .pill-dark{ background:rgba(255,255,255,.06); color:#9FD9FF; border:1px solid rgba(0,212,255,.25); }
+  .pill-cyan{ background:rgba(0,212,255,.12); color:#0a7ea8; border:1px solid rgba(0,212,255,.35); }
+  .pill-gold{ background:rgba(255,184,28,.14); color:#7a5a0a; border:1px solid rgba(255,184,28,.40); }
+  .pill-orange{ background:rgba(255,107,53,.12); color:#a8420f; border:1px solid rgba(255,107,53,.35); }
+  .pill-red{ background:rgba(239,68,68,.10); color:#a01d1d; border:1px solid rgba(239,68,68,.30); }
+  .pill-green{ background:rgba(16,185,129,.12); color:#0b6e4f; border:1px solid rgba(16,185,129,.35); }
+  .card{ background:#fff; border:1px solid var(--line); border-radius:18px; }
+  .card-dark{ background:linear-gradient(160deg,#0F1F35 0%, #0A1628 100%); border:1px solid rgba(255,255,255,.08); border-radius:18px; color:#E6EAF2; }
+  .h-headline{ font-family:'Inter',sans-serif; font-weight:900; letter-spacing:-0.03em; line-height:0.95; }
+  .grad-text{ background:linear-gradient(90deg,#3DDFFF 0%, #C9F2FF 60%, #FFE7C7 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .rule{ height:1px; background:linear-gradient(90deg,transparent, rgba(0,0,0,.12), transparent); }
+  .rule-dark{ height:1px; background:linear-gradient(90deg,transparent, rgba(255,255,255,.18), transparent); }
+  .kbd{ font-family:'JetBrains Mono',monospace; font-size:.78rem; padding:2px 6px; background:#0F172A; color:#E2E8F0; border-radius:4px; }
+  .script-block{ background:#06101E; color:#E2E8F0; border:1px solid rgba(0,212,255,.2); border-radius:14px; padding:1.4rem; font-size:.95rem; line-height:1.65; }
+  .script-cue{ font-family:'JetBrains Mono',monospace; font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; color:#00D4FF; margin-top:1rem; margin-bottom:.4rem; }
+  .script-stage{ font-family:'JetBrains Mono',monospace; font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; color:#FFD27A; margin-top:1rem; margin-bottom:.4rem; }
+  .em-aside{ color:#94A3B8; font-style:italic; font-size:.85em; }
+  .objection-card{ border:1px solid var(--line); border-radius:14px; padding:1.2rem; background:#fff; }
+  .callout-blue{ background:linear-gradient(180deg,#EFF9FF 0%, #F0F9FF 100%); border:1px solid #BAE6FD; border-left:4px solid #0284C7; padding:1.2rem 1.4rem; border-radius:12px; }
+  .callout{ background:linear-gradient(180deg,#FFF7ED 0%, #FFFBEB 100%); border:1px solid #FED7AA; border-left:4px solid #EA580C; padding:1.2rem 1.4rem; border-radius:12px; }
+  .copy-btn{ font-size:.7rem; padding:.3rem .55rem; background:rgba(0,212,255,.12); color:#9FD9FF; border:1px solid rgba(0,212,255,.3); border-radius:6px; cursor:pointer; font-weight:600; }
+  .copy-btn:hover{ background:rgba(0,212,255,.2); }
+  .gridlines{ background-image:linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 24px 24px; }
+  @media print{
+    .no-print{ display:none !important; }
+    body{ background:#fff; }
+    .navy-bg, .card-dark, .grad-hero, .script-block{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="no-print sticky top-0 z-50 backdrop-blur bg-white/80 border-b border-slate-200">
+  <div class="max-w-[1240px] mx-auto px-6 h-14 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-7 h-7 rounded-md flex items-center justify-center" style="background:var(--navy);">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="6" cy="6" r="3" fill="#00D4FF"/><circle cx="17" cy="9" r="4" fill="#FF6B35"/><circle cx="10" cy="17" r="3.5" fill="#FFB81C"/></svg>
+      </div>
+      <div class="text-sm font-bold tracking-tight">3DGS Service Venture · AU</div>
+      <span class="pill pill-cyan">Tool 05 · Cold scripts</span>
+    </div>
+    <div class="flex items-center gap-1 text-sm">
+      <a href="index.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 text-slate-600">Index</a>
+      <a href="01_realtor_agency_outreach.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 text-slate-600">Realtor</a>
+      <a href="02_architect_builder_angle.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 text-slate-600">Architect</a>
+      <a href="03_technical_capture_workflow.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 text-slate-600">Workflow</a>
+      <a href="06_linkedin_dm_templates.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 text-slate-600">LinkedIn</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="grad-hero text-white relative overflow-hidden">
+  <div class="grain"></div>
+  <div class="absolute inset-0 gridlines opacity-25 pointer-events-none"></div>
+  <div class="max-w-[1240px] mx-auto px-6 pt-14 pb-16 relative">
+    <div class="pill pill-dark mb-5"><span>📞 Sales tool</span><span>·</span><span>Walk-in · phone · vendor-direct</span></div>
+    <h1 class="h-headline text-4xl md:text-6xl text-white max-w-[920px]">Cold outreach scripts.</h1>
+    <h2 class="serif text-2xl md:text-4xl mt-3 grad-text max-w-[920px]">The first 90 seconds is where the deal lives or dies.</h2>
+    <p class="mt-6 text-slate-300 text-base md:text-lg max-w-[760px] leading-relaxed">
+      Six scripts. Two for realtor agencies (walk-in + phone). One for direct-to-vendor. One for the
+      30-min architect coffee meeting. One follow-up email. One objection-handling matrix you'll
+      memorise after 20 cold calls.
+    </p>
+    <p class="mt-3 text-slate-400 text-sm">
+      Adapt to your voice. Don't read these word-for-word — that's worse than improvising. Treat them as scaffolding.
+    </p>
+  </div>
+</section>
+
+<!-- SCRIPT 1 — AGENCY WALK-IN -->
+<section class="py-16 bg-white">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="flex items-end justify-between flex-wrap gap-3 mb-7">
+      <div>
+        <div class="pill pill-cyan">Script 1</div>
+        <h2 class="serif text-4xl mt-3 ink">The agency walk-in (90 seconds).</h2>
+        <p class="text-sm slate mt-1">Best use: drop-in to Belle / McGrath / boutique indie office during quiet hours (Tuesday–Thursday 11am–2pm). Bring iPad with portfolio loaded.</p>
+      </div>
+      <button class="copy-btn no-print" onclick="copyScript('s1')">Copy script</button>
+    </div>
+
+    <div class="grid md:grid-cols-12 gap-6">
+      <div class="md:col-span-4">
+        <div class="card p-5">
+          <div class="text-xs uppercase font-bold tracking-wider slate">Before you walk in</div>
+          <ul class="text-sm slate mt-3 space-y-2">
+            <li>· <strong class="ink">Look up the principal's name</strong> — agency website or LinkedIn</li>
+            <li>· <strong class="ink">Note their most recent sold/listed</strong> — show you researched</li>
+            <li>· <strong class="ink">iPad in hand</strong> · 3 best splats loaded</li>
+            <li>· <strong class="ink">Branded business card</strong> · domain on it</li>
+            <li>· <strong class="ink">Wear what your buyer wears</strong> · agency casual</li>
+          </ul>
+          <div class="rule my-4"></div>
+          <div class="text-xs uppercase font-bold tracking-wider slate">If reception blocks you</div>
+          <p class="text-sm slate mt-2">"Can you let [Principal name] know I've got something to show them that'll take less than 60 seconds — it's about their next listing." Reception is a filter; principal is the gate.</p>
+        </div>
+      </div>
+
+      <div class="md:col-span-8">
+        <div class="script-block" id="s1">
+          <div class="script-stage">▣ STAGE 1 · OPEN (15 sec)</div>
+          <p>"G'day [Principal name], my name's [your name]. I run a 3D tour service called [your brand].
+            I'll be quick — I've got a portfolio I want to show you on my phone, takes 30 seconds, tops."</p>
+          <p class="em-aside">(If they say "I'm busy" → "30 seconds. Then I'll leave you alone. Promise.")</p>
+
+          <div class="script-cue">▣ STAGE 2 · SHOW (30 sec)</div>
+          <p>"Here, take it." <em class="em-aside">(Hand them the iPad. Don't keep it. Hand it over. They tap. The splat loads at 100fps.)</em></p>
+          <p>"That's the same tech Zillow and CoStar shipped last year in the US. It's called 3D Gaussian Splatting.
+            Don't worry about the name — what matters is it's the next thing after Matterport. Photoreal. Loads
+            in the browser. No app. No headset."</p>
+
+          <div class="script-cue">▣ STAGE 3 · ANCHOR (20 sec)</div>
+          <p>"Same price as the Matterport you're probably running on your VPA — usually $700 to $1,500 per listing.
+            Captured with an iPhone in 30 minutes. Hosted on the cloud. Direct link your vendor can share to family
+            in Singapore at 2am."</p>
+
+          <div class="script-cue">▣ STAGE 4 · STAKES (15 sec)</div>
+          <p>"Heads up — Domain announced 3D rollout across 1,700 suburbs from 1 July. So agents who are already
+            showing this kind of quality NOW get out ahead of that. Otherwise everyone gets it at the same time
+            and it stops being a differentiator."</p>
+
+          <div class="script-cue">▣ STAGE 5 · ASK (10 sec)</div>
+          <p>"Here's what I'd like to do — free scan on your next premium listing. Full delivery, no obligation.
+            If your vendor or your buyer feedback says it moved the needle, we talk about doing it on your
+            standard VPA from there. If not, you've got a hero asset for free. Fair?"</p>
+
+          <div class="script-cue">▣ STAGE 6 · CLOSE (5 sec)</div>
+          <p>"What's the next premium listing you've got coming up?"</p>
+          <p class="em-aside">(Then SHUT UP. Silence forces them to answer. Don't fill it.)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCRIPT 2 — AGENCY PHONE -->
+<section class="py-16" style="background:#F2F1EC;">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="flex items-end justify-between flex-wrap gap-3 mb-7">
+      <div>
+        <div class="pill pill-cyan">Script 2</div>
+        <h2 class="serif text-4xl mt-3 ink">The agency phone call.</h2>
+        <p class="text-sm slate mt-1">When you can't walk in. Cold call to office reception → ask for principal by name. Best timing: Tuesday/Wednesday 9:30am–11:30am.</p>
+      </div>
+      <button class="copy-btn no-print" onclick="copyScript('s2')">Copy script</button>
+    </div>
+
+    <div class="grid md:grid-cols-12 gap-6">
+      <div class="md:col-span-8">
+        <div class="script-block" id="s2">
+          <div class="script-cue">▣ RECEPTION GATE</div>
+          <p>"Hi, can I speak to [Principal name] please? My name's [your name], it's regarding 3D listings.
+            I'll keep it short."</p>
+          <p class="em-aside">(NOT "Is he/she available?" — that invites no. Assume yes.)</p>
+
+          <div class="script-cue">▣ PRINCIPAL ANSWERS</div>
+          <p>"G'day [Name], thanks for the minute. Won't keep you. I run a 3D tour service called [your brand] —
+            we use a new technology called 3D Gaussian Splatting. It's what Zillow shipped in the US last year."</p>
+          <p>"Two reasons I'm calling — first, we're cheaper than Matterport on the per-listing line, usually
+            $700 to $1,500 per scan including hosting. Second, the visual quality is genuinely a step up.
+            Photoreal. Web-native. Buyer's phone, 100 frames a second."</p>
+
+          <div class="script-cue">▣ THE PIVOT</div>
+          <p>"Here's why I'm calling THIS week — Domain announced their 3D rollout across 1,700 suburbs from
+            1 July. After that, 3D becomes a default Domain delivery. Agents who own a better 3D product
+            BEFORE July keep the differentiator. After July it's commodity."</p>
+
+          <div class="script-cue">▣ THE OFFER</div>
+          <p>"I'd love to do a free scan on your next premium listing. Full delivery to you, no obligation.
+            If your vendor likes it, we go to paid from there. If not, you've got a free hero asset for the
+            listing. Are you good with that?"</p>
+
+          <div class="script-cue">▣ ON YES</div>
+          <p>"Brilliant. What's the next premium listing you've got coming up, and what's the timeline on it?"</p>
+
+          <div class="script-cue">▣ ON "SEND ME INFO"</div>
+          <p>"Happy to — what's your direct email? I'll send three live portfolio links plus a one-pager
+            on pricing. But I'd love to also lock 10 minutes in your calendar — face-to-face on an iPad
+            is genuinely different to a link in the inbox. What does Thursday or Friday morning look like?"</p>
+        </div>
+      </div>
+
+      <div class="md:col-span-4">
+        <div class="card p-5">
+          <div class="text-xs uppercase font-bold tracking-wider slate">Phone-specific tactics</div>
+          <ul class="text-sm slate mt-3 space-y-2">
+            <li>· <strong class="ink">Stand up</strong> · voice carries energy</li>
+            <li>· <strong class="ink">Smile while talking</strong> · audible</li>
+            <li>· <strong class="ink">Drop the first 2 syllables of every sentence speed</strong> · sound calm not eager</li>
+            <li>· <strong class="ink">Pause 1.5 sec after the ask</strong> · silence pressure</li>
+            <li>· <strong class="ink">Hang up on time</strong> · don't drag past 90 sec</li>
+          </ul>
+          <div class="rule my-4"></div>
+          <div class="text-xs uppercase font-bold tracking-wider slate">Track these</div>
+          <ul class="text-sm slate mt-2 space-y-1">
+            <li>· Dials made → connects → meetings booked</li>
+            <li>· Realistic: 1 meeting per 8–12 dials</li>
+            <li>· Pace: 25 dials per morning block</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCRIPT 3 — VENDOR DIRECT -->
+<section class="py-16 bg-white">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="flex items-end justify-between flex-wrap gap-3 mb-7">
+      <div>
+        <div class="pill pill-orange">Script 3</div>
+        <h2 class="serif text-4xl mt-3 ink">Direct-to-vendor (when you know the homeowner).</h2>
+        <p class="text-sm slate mt-1">For early credibility-building. A friend's parents selling, a renovation mate, a relative listing their place. Discounted rate, full delivery, portfolio rights.</p>
+      </div>
+      <button class="copy-btn no-print" onclick="copyScript('s3')">Copy script</button>
+    </div>
+
+    <div class="grid md:grid-cols-12 gap-6">
+      <div class="md:col-span-8">
+        <div class="script-block" id="s3">
+          <div class="script-cue">▣ THE FRAME (in person or message)</div>
+          <p>"[Name], I heard you're getting the place ready to list — congrats on the upgrade. Quick favour
+            slash offer."</p>
+          <p>"I've started a 3D tour business — it's a new technology called Gaussian Splatting, basically
+            super-photoreal 3D walkthroughs that load on a phone. Same kind of thing Zillow uses in the
+            US now."</p>
+
+          <div class="script-cue">▣ THE OFFER</div>
+          <p>"Normal price is $700 to $1,500 a listing. For you I'd do it for [pick: free / $200 / $400] —
+            because I want a few hero captures for my portfolio, and I want to use it as a case study with
+            agencies in [your suburb]."</p>
+          <p>"In return I'd just need three things — (1) you let your agent embed the 3D tour link in your
+            listing on realestate.com.au, (2) I get to put your scan on my portfolio site, anonymised if
+            you want, and (3) a one-line testimonial after the listing goes up."</p>
+
+          <div class="script-cue">▣ THE PUSH</div>
+          <p>"The reason I'm asking now is that agents are already paying $700–$1,500 per listing through
+            their VPA for Matterport — which is a worse product than this. So once your agent sees what
+            this looks like, you might be able to get them to add it to your VPA package — which makes
+            their cut more competitive AND your listing look better. Win-win for both of you."</p>
+
+          <div class="script-cue">▣ THE ASK</div>
+          <p>"Two questions — when are you listing? And who's your agent? I can either pitch them directly,
+            or you can mention it to them and pass me on."</p>
+        </div>
+      </div>
+
+      <div class="md:col-span-4">
+        <div class="card p-5">
+          <div class="text-xs uppercase font-bold tracking-wider slate">Why vendor-direct first</div>
+          <p class="text-sm slate mt-3">Gives you an agent introduction with proof. Agent now sees a finished
+            product, hears it from their own vendor, doesn't have to take a risk on you. Conversion rate to
+            paid: ~50%+ vs ~5% cold.</p>
+          <div class="rule my-4"></div>
+          <div class="text-xs uppercase font-bold tracking-wider slate">Quid pro quo essentials</div>
+          <ul class="text-sm slate mt-2 space-y-1">
+            <li>· Portfolio rights (with anonymisation option)</li>
+            <li>· Embed on actual REA / Domain listing (proves it works in production)</li>
+            <li>· Testimonial after sale</li>
+            <li>· Agent introduction by name</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCRIPT 4 — ARCHITECT COFFEE -->
+<section class="py-16" style="background:#F2F1EC;">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="flex items-end justify-between flex-wrap gap-3 mb-7">
+      <div>
+        <div class="pill pill-gold">Script 4</div>
+        <h2 class="serif text-4xl mt-3 ink">The 30-min architect coffee meeting.</h2>
+        <p class="text-sm slate mt-1">Once an architect agrees to coffee (usually after Instagram DM → free scan → site visit), this is the structure.</p>
+      </div>
+      <button class="copy-btn no-print" onclick="copyScript('s4')">Copy structure</button>
+    </div>
+
+    <div class="card p-7" id="s4">
+      <div class="grid md:grid-cols-12 gap-6">
+        <div class="md:col-span-3 border-r border-slate-200 pr-5">
+          <div class="text-xs uppercase tracking-wider font-bold slate">Min 0–5 · Open</div>
+          <div class="text-sm slate mt-2"><strong class="ink">No pitching.</strong> Ask about their pipeline. What did they show their last client? What's the project they're proudest of in the last 12 months?</div>
+        </div>
+        <div class="md:col-span-3 border-r border-slate-200 pr-5">
+          <div class="text-xs uppercase tracking-wider font-bold slate">Min 5–15 · Show</div>
+          <div class="text-sm slate mt-2"><strong class="ink">iPad on the table.</strong> "Here's a site I scanned last week" — let them touch. Don't drive. They drive. Watch their eyes — first time someone sees a splat moves naturally is the moment they get it.</div>
+        </div>
+        <div class="md:col-span-3 border-r border-slate-200 pr-5">
+          <div class="text-xs uppercase tracking-wider font-bold slate">Min 15–22 · Workflow</div>
+          <div class="text-sm slate mt-2"><strong class="ink">"Here's how this fits into your Twinmotion."</strong> Show a screenshot of the .ply imported, the CAD model dropped in. "Your workflow doesn't change. I just hand you a new file format."</div>
+        </div>
+        <div class="md:col-span-3">
+          <div class="text-xs uppercase tracking-wider font-bold slate">Min 22–30 · Pricing + ask</div>
+          <div class="text-sm slate mt-2"><strong class="ink">Be specific, not coy.</strong> "$2,500 site context. $5K full presentation. $2,500/mo retainer for all your active projects."</div>
+          <div class="text-sm slate mt-2"><strong class="ink">The ask:</strong> "Got an active site you want me to scan this week? Free, see if the workflow fits."</div>
+        </div>
+      </div>
+
+      <div class="rule my-6"></div>
+
+      <div class="grid md:grid-cols-2 gap-5">
+        <div class="callout-blue">
+          <div class="font-bold ink mb-1">Things you DO say</div>
+          <ul class="text-sm slate space-y-1">
+            <li>· "Your workflow doesn't change"</li>
+            <li>· "The architect always stays the principal — I just handle the site context"</li>
+            <li>· "Native 3DGS import is in Twinmotion 2025 and UE 5.6"</li>
+            <li>· "I'm the site context specialist, you're the design"</li>
+            <li>· "I want to be your default scan provider, not your only one"</li>
+          </ul>
+        </div>
+        <div class="callout">
+          <div class="font-bold ink mb-1">Things you DON'T say</div>
+          <ul class="text-sm slate space-y-1">
+            <li>✗ "We can also do the renders for you" — overreach, kills trust</li>
+            <li>✗ "It replaces Lumion / Twinmotion" — it doesn't, it FEEDS them</li>
+            <li>✗ "It's an emerging technology" — sounds risky</li>
+            <li>✗ "Trust me, this is the future" — show, don't proclaim</li>
+            <li>✗ Anything about your other clients' projects without explicit permission</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OBJECTION MATRIX -->
+<section class="navy-bg py-16 relative overflow-hidden">
+  <div class="grain"></div>
+  <div class="max-w-[1240px] mx-auto px-6 relative">
+    <div class="pill pill-dark">Objection-handling matrix</div>
+    <h2 class="serif text-4xl mt-3 text-white">Twelve objections you'll hear. The exact answer to each.</h2>
+    <p class="mt-2 text-slate-300">Memorise these. After 20 cold calls you'll have heard all of them at least 3 times.</p>
+
+    <div class="grid md:grid-cols-2 gap-5 mt-9">
+
+      <div class="card-dark p-5">
+        <div class="text-xs uppercase font-bold tracking-wider" style="color:#FFD27A;">"We already use Matterport."</div>
+        <p class="text-sm mt-2 text-slate-300">"Good — you've already paid the buyer-education cost. This is the next-gen of what they do. Same price line on the VPA. I can give you both — Matterport for the portal embed plus our 3DGS for your social and signboard QR. Vendor gets one line item, you get a step-change in visual quality."</p>
+      </div>
+
+      <div class="card-dark p-5">
+        <div class="text-xs uppercase font-bold tracking-wider" style="color:#FFD27A;">"Sounds expensive."</div>
+        <p class="text-sm mt-2 text-slate-300">"$700 to $1,500 — same range as the Matterport you're already running on most premium listings. It's not new spend. It's the same line, different provider, better product. The vendor doesn't pay more."</p>
+      </div>
+
+      <div class="card-dark p-5">
+        <div class="text-xs uppercase font-bold tracking-wider" style="color:#FFD27A;">"What's Gaussian whatever?"</div>
+        <p class="text-sm mt-2 text-slate-300">"Don't worry about the tech name. What matters is — it loads on a phone with no app, looks photoreal, captured in 30 minutes with an iPhone. Zillow, CoStar, Realtor.com all shipped it last year. It's the next default."</p>
+      </div>
+
+      <div class="card-dark p-5">
+        <div class="text-xs uppercase font-bold tracking-wider" style="color:#FFD27A;">"My vendors are happy with photos."</div>
+        <p class="text-sm mt-2 text-slate-300">"Photos still work. This is the layer ABOVE them — for the buyer who wants to come back at 9pm and bring their mum through it. Premium listings already have it. Mid-tier listings are getting it within 12 months. You don't want to be the last office in your suburb."</p>
+      </div>
+
+      <div class="card-dark p-5">
+        <div class="text-xs uppercase font-bold tracking-wider" style="color:#FFD27A;">"Domain is rolling out their own 3D — why pay for yours?"</div>
+        <p class="text-sm mt-2 text-slate-300">"You're right — and that's why I'm here BEFORE July 2026. Domain's version is going to be default delivery, everyone gets it. Agents who already had better 3D BEFORE Domain shipped get to keep the differentiator. Plus we work across REA, Domain, your website, social, signboard QR. Domain's version is locked into Domain Platinum Edge only."</p>
+      </div>
+
+      <div class="card-dark p-5">
+        <div class="text-xs uppercase font-bold tracking-wider" style="color:#FFD27A;">"Send me an email I'll look at it later."</div>
+        <p class="text-sm mt-2 text-slate-300">"Will do — what's your direct? But the email will be 3 portfolio links and a one-pager. Honestly, 60 seconds with the iPad in your hands is the difference between you getting it and not. Could I lock in 10 minutes this Thursday or Friday morning? Coffee shop near your office."</p>
+      </div>
+
+      <div class="card-dark p-5">
+        <div class="text-xs uppercase font-bold tracking-wider" style="color:#FFD27A;">"How do I know it'll embed on realestate.com.au properly?"</div>
+        <p class="text-sm mt-2 text-slate-300">"Honest answer — REA's official 3D slot is currently Matterport, Kuula, iGUIDE. Ours embeds in the external-link field, not the carousel slot 2. So strategy is: keep your Matterport for the carousel slot, use ours for social, signboard QR, and your website. That's how most agents we work with use it."</p>
+      </div>
+
+      <div class="card-dark p-5">
+        <div class="text-xs uppercase font-bold tracking-wider" style="color:#FFD27A;">"How long does it take?"</div>
+        <p class="text-sm mt-2 text-slate-300">"30 to 45 minutes on site. 24 to 48 hours to delivery. We work around your photography schedule — usually capture same day as photographer is on site, doesn't slow your listing prep."</p>
+      </div>
+
+      <div class="card-dark p-5">
+        <div class="text-xs uppercase font-bold tracking-wider" style="color:#FFD27A;">"Will it work on the listing's glass / pool / mirrors?"</div>
+        <p class="text-sm mt-2 text-slate-300">"Honest — glass and mirrors are the hardest part of 3DGS. We've got capture techniques that handle 80% of the issues. For luxury listings with floor-to-ceiling glass, we do a separate pass and cleanup in post. I'd rather flag this upfront than pretend it's perfect — but in real-world delivery, vendors and buyers don't notice unless you tell them where to look."</p>
+      </div>
+
+      <div class="card-dark p-5">
+        <div class="text-xs uppercase font-bold tracking-wider" style="color:#FFD27A;">"Can you do my next listing on Saturday?"</div>
+        <p class="text-sm mt-2 text-slate-300">"Yes — what's the address and the listing date? I'll send you a one-page confirmation today. Vendor needs to clear personal items 20 min before I arrive. No people, no pets, blinds consistent. Takes 30–45 min. Delivery in 48 hours."</p>
+      </div>
+
+      <div class="card-dark p-5">
+        <div class="text-xs uppercase font-bold tracking-wider" style="color:#FFD27A;">"Can I see one you've done in my suburb?"</div>
+        <p class="text-sm mt-2 text-slate-300">"Not yet in [their suburb] specifically — I'm building the portfolio in [your area]. Here are three from nearby. The deal: I'll do your next premium listing free of charge in exchange for portfolio rights. After that one in [their suburb] is live, every conversation with a [their suburb] agent gets easier — including yours when your next vendor asks the same question."</p>
+      </div>
+
+      <div class="card-dark p-5">
+        <div class="text-xs uppercase font-bold tracking-wider" style="color:#FFD27A;">"What if vendors hate it?"</div>
+        <p class="text-sm mt-2 text-slate-300">"You'd be the first to flag it — I haven't had that yet. The risk is asymmetric in your favour: free first scan, you keep the asset whether or not the vendor loves it, and your own buyer-feedback data tells you whether to keep going. If it doesn't move the needle, you're out a Saturday morning, not a dollar."</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOLLOW-UP EMAIL -->
+<section class="py-16 bg-white">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="flex items-end justify-between flex-wrap gap-3 mb-7">
+      <div>
+        <div class="pill pill-green">Script 5</div>
+        <h2 class="serif text-4xl mt-3 ink">Follow-up email · after first meeting.</h2>
+        <p class="text-sm slate mt-1">Send within 4 hours of the conversation. Subject line first, body second.</p>
+      </div>
+      <button class="copy-btn no-print" onclick="copyScript('s5')">Copy email</button>
+    </div>
+
+    <div class="card p-7" id="s5">
+      <div class="grid md:grid-cols-12 gap-6">
+        <div class="md:col-span-4">
+          <div class="text-xs uppercase font-bold tracking-wider slate">Subject line options</div>
+          <ul class="text-sm slate mt-3 space-y-2">
+            <li>· "<strong class="ink">3D scan link from this morning — [Their suburb] sample</strong>"</li>
+            <li>· "<strong class="ink">Free scan offer — your next listing, [Their name]</strong>"</li>
+            <li>· "<strong class="ink">Promised portfolio + pricing one-pager</strong>"</li>
+          </ul>
+          <div class="rule my-4"></div>
+          <div class="text-xs uppercase font-bold tracking-wider slate">Send time</div>
+          <p class="text-sm slate mt-2">Within 4 hours. Cite something specific they said in the meeting. Mention 1 (max 2) action items. Always ask for the next concrete step.</p>
+        </div>
+
+        <div class="md:col-span-8">
+          <div class="script-block">
+            <p class="mono text-xs" style="color:#9FD9FF;">From: [your name] · [your email]</p>
+            <p class="mono text-xs" style="color:#9FD9FF;">To: [Their name] · [Their email]</p>
+            <p class="mono text-xs mb-3" style="color:#9FD9FF;">Subject: 3D scan link from this morning — [Their suburb] sample</p>
+
+            <p>Hi [Name],</p>
+            <p class="mt-3">Thanks for the 10 minutes this morning — appreciate you giving me the time when
+              you've got [reference something specific they said: the auction tomorrow / the listing in
+              Mosman / the open home Saturday].</p>
+
+            <p class="mt-3">Three things as promised:</p>
+
+            <p class="mt-2"><strong style="color:#9FD9FF;">1. Portfolio sample</strong> — three live tours from
+              recent captures: <span class="mono text-xs" style="color:#3DDFFF;">[link 1]</span> ·
+              <span class="mono text-xs" style="color:#3DDFFF;">[link 2]</span> ·
+              <span class="mono text-xs" style="color:#3DDFFF;">[link 3]</span>. Open on a phone if you can —
+              that's the buyer experience.</p>
+
+            <p class="mt-2"><strong style="color:#9FD9FF;">2. Pricing one-pager</strong> — attached. Three tiers,
+              VPA-compatible. The middle tier ($900) is what most premium listings end up on.</p>
+
+            <p class="mt-2"><strong style="color:#9FD9FF;">3. The free scan offer</strong> — still stands. Your
+              next premium listing, I'll capture and deliver at no cost, you keep the asset regardless of
+              what your vendor thinks of it. Portfolio rights for me in exchange.</p>
+
+            <p class="mt-3">What's the next listing on your books? Happy to lock in a capture date this week
+              or next.</p>
+
+            <p class="mt-3">Cheers,<br>[Your name]<br>[Your business] · [domain] · [phone]</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRACK / KPIs -->
+<section class="py-16" style="background:#F2F1EC;">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="pill pill-cyan">Tracking · KPIs</div>
+    <h2 class="serif text-4xl mt-3 ink">What to log after every cold contact.</h2>
+    <p class="mt-2 text-slate text-sm">Build a simple spreadsheet (or Notion). One row per contact. Track these eight fields.</p>
+
+    <div class="card p-6 mt-7 overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="border-b border-slate-200">
+            <th class="text-left text-xs uppercase font-bold tracking-wider slate py-2 pr-4">Field</th>
+            <th class="text-left text-xs uppercase font-bold tracking-wider slate py-2 pr-4">Example</th>
+            <th class="text-left text-xs uppercase font-bold tracking-wider slate py-2">Why</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-b border-slate-100"><td class="py-2 pr-4 font-bold ink">Date</td><td class="py-2 pr-4 mono text-xs">26/05/2026</td><td class="py-2 slate">Recency for follow-up cadence</td></tr>
+          <tr class="border-b border-slate-100"><td class="py-2 pr-4 font-bold ink">Name + role</td><td class="py-2 pr-4">Lisa C, Principal</td><td class="py-2 slate">Specific person, not "the office"</td></tr>
+          <tr class="border-b border-slate-100"><td class="py-2 pr-4 font-bold ink">Agency / firm</td><td class="py-2 pr-4">Belle Property Mosman</td><td class="py-2 slate">Track patterns by franchise / region</td></tr>
+          <tr class="border-b border-slate-100"><td class="py-2 pr-4 font-bold ink">Channel</td><td class="py-2 pr-4">Walk-in / phone / DM / referral</td><td class="py-2 slate">See which channel converts</td></tr>
+          <tr class="border-b border-slate-100"><td class="py-2 pr-4 font-bold ink">Outcome</td><td class="py-2 pr-4">Meeting booked / Send info / Hard no / Maybe</td><td class="py-2 slate">Funnel stage tracking</td></tr>
+          <tr class="border-b border-slate-100"><td class="py-2 pr-4 font-bold ink">Objection raised</td><td class="py-2 pr-4">"Already use Matterport"</td><td class="py-2 slate">Pattern → update script</td></tr>
+          <tr class="border-b border-slate-100"><td class="py-2 pr-4 font-bold ink">Next action + date</td><td class="py-2 pr-4">Send sample · 27/05</td><td class="py-2 slate">No contact dies unfollowed-up</td></tr>
+          <tr><td class="py-2 pr-4 font-bold ink">Closed value</td><td class="py-2 pr-4">$700 listing · 03/06</td><td class="py-2 slate">Revenue truth, not pipeline hope</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout mt-6">
+      <div class="font-bold ink text-base">Realistic funnel benchmark (first 90 days, solo)</div>
+      <div class="grid md:grid-cols-5 gap-4 mt-3 text-sm">
+        <div><div class="text-2xl font-bold ink">200</div><div class="text-xs slate">Cold contacts attempted</div></div>
+        <div><div class="text-2xl font-bold ink">80</div><div class="text-xs slate">Conversations had</div></div>
+        <div><div class="text-2xl font-bold ink">20</div><div class="text-xs slate">Meetings booked</div></div>
+        <div><div class="text-2xl font-bold ink">8</div><div class="text-xs slate">Free scans agreed</div></div>
+        <div><div class="text-2xl font-bold ink">3–5</div><div class="text-xs slate">Paid jobs landed</div></div>
+      </div>
+      <div class="text-xs slate mt-3">If you're well below these by day 60, the pitch (not the technology) is the problem. Iterate the script — change order of stages, change anchor phrases, change asking-question framing.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="navy-bg py-12 relative overflow-hidden">
+  <div class="grain"></div>
+  <div class="max-w-[1240px] mx-auto px-6 relative">
+    <div class="grid md:grid-cols-3 gap-8 text-sm">
+      <div>
+        <div class="text-white font-bold">Tool 05 · Cold outreach scripts</div>
+        <div class="text-xs text-slate-400 mt-2">Pairs with Report 01 (Realtor) and Report 02 (Architect). Use Tool 06 (LinkedIn DM templates) for the cold-touch step before these scripts trigger.</div>
+      </div>
+      <div>
+        <div class="text-xs uppercase font-bold tracking-wider text-cyan-300 mb-2">All deliverables</div>
+        <ul class="space-y-1.5">
+          <li><a href="index.html" class="text-white hover:text-cyan-300">Index dashboard</a></li>
+          <li><a href="04_one_page_summary.html" class="text-white hover:text-cyan-300">04 · One-page summary (printable)</a></li>
+          <li><a href="06_linkedin_dm_templates.html" class="text-white hover:text-cyan-300">06 · LinkedIn DM templates</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="text-xs uppercase font-bold tracking-wider text-cyan-300 mb-2">Use this tool</div>
+        <ul class="space-y-1.5 text-slate-300">
+          <li>· Print scripts 1, 2, 3 to A4 · keep in car</li>
+          <li>· Memorise scripts 1 + 4 word-for-word for first 5 attempts</li>
+          <li>· After 10 attempts, drop the script — improvise on the structure</li>
+          <li>· Update objection matrix weekly with what you actually hear</li>
+        </ul>
+      </div>
+    </div>
+    <div class="rule-dark my-8"></div>
+    <div class="text-xs text-slate-400 text-center">Internal venture tool · not for distribution outside Fil + cousin</div>
+  </div>
+</footer>
+
+<script>
+function copyScript(id){
+  const el = document.getElementById(id);
+  const text = el.innerText;
+  navigator.clipboard.writeText(text).then(()=>{ event.target.textContent = 'Copied ✓'; setTimeout(()=>event.target.textContent='Copy script', 1800); });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>One-page summary · 3DGS Venture · Cousin sit-down</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  @page { size: A4; margin: 12mm; }
+  :root{
+    --navy:#0A1628; --cyan:#00D4FF; --orange:#FF6B35; --gold:#FFB81C;
+    --paper:#FAFAF7; --ink:#0F172A; --slate:#475569; --line:#E2E8F0;
+  }
+  *{ -webkit-font-smoothing:antialiased; }
+  html,body{ background:#E5E7EB; color:var(--ink); font-family:'Inter',system-ui,sans-serif; }
+  .serif{ font-family:'Instrument Serif',Georgia,serif; font-weight:400; letter-spacing:-0.01em; }
+  .mono{ font-family:'JetBrains Mono',ui-monospace,monospace; }
+  .page{
+    width:210mm; min-height:297mm;
+    margin:18px auto; background:#fff; padding:14mm 14mm 12mm 14mm;
+    box-shadow:0 6px 28px rgba(0,0,0,.12); position:relative; overflow:hidden;
+  }
+  .num{ font-variant-numeric: tabular-nums; }
+  .ink{ color:var(--ink); } .slate{ color:var(--slate); }
+  .stat{ font-feature-settings:"tnum"; font-weight:800; letter-spacing:-0.03em; }
+  .pill{ display:inline-flex; align-items:center; gap:.3rem; padding:.18rem .55rem; border-radius:999px; font-size:.62rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; }
+  .pill-cyan{ background:rgba(0,212,255,.12); color:#0a7ea8; border:1px solid rgba(0,212,255,.35); }
+  .pill-gold{ background:rgba(255,184,28,.14); color:#7a5a0a; border:1px solid rgba(255,184,28,.40); }
+  .pill-orange{ background:rgba(255,107,53,.12); color:#a8420f; border:1px solid rgba(255,107,53,.35); }
+  .pill-red{ background:rgba(239,68,68,.10); color:#a01d1d; border:1px solid rgba(239,68,68,.30); }
+  .pill-dark{ background:#0F172A; color:#9FD9FF; }
+  .rule{ height:1px; background:#E2E8F0; }
+  .box{ border:1px solid var(--line); border-radius:10px; padding:.8rem; }
+  .box-dark{ background:#0A1628; color:#E6EAF2; border-radius:10px; padding:.85rem; }
+  .box-gold{ background:linear-gradient(180deg,#FFFBEB,#FEF3C7); border:1px solid #FCD34D; border-radius:10px; padding:.85rem; }
+  .box-cyan{ background:linear-gradient(180deg,#EFF9FF,#E0F2FE); border:1px solid #93C5FD; border-radius:10px; padding:.85rem; }
+  .box-red{ background:linear-gradient(180deg,#FEF2F2,#FEE2E2); border:1px solid #FECACA; border-radius:10px; padding:.85rem; }
+  table{ font-size:.72rem; width:100%; }
+  table td,table th{ padding:.28rem .35rem; vertical-align:top; }
+  table th{ font-size:.6rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#64748B; border-bottom:1px solid var(--line); text-align:left; }
+  table tr+tr td{ border-top:1px solid #F1F5F9; }
+  .marker{ display:inline-block; width:7px; height:7px; border-radius:2px; margin-right:.3rem; vertical-align:middle; }
+  .footer-strip{ position:absolute; left:0; right:0; bottom:0; height:6px; background:linear-gradient(90deg,#00D4FF,#FF6B35,#FFB81C); }
+  .print-only{ display:none; }
+  @media print{
+    html,body{ background:#fff; }
+    .page{ box-shadow:none; margin:0; width:auto; min-height:auto; padding:0; }
+    .no-print{ display:none !important; }
+    .print-only{ display:block; }
+  }
+</style>
+</head>
+<body>
+
+<div class="no-print max-w-[210mm] mx-auto px-4 py-4 text-center text-sm slate">
+  <p>One-page A4 summary · scroll down · <button onclick="window.print()" class="px-3 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold">Print / Save as PDF</button> · <a href="index.html" class="text-cyan-700 underline">← back to index</a></p>
+</div>
+
+<div class="page">
+  <!-- HEADER -->
+  <div class="flex justify-between items-end mb-2">
+    <div>
+      <div class="flex items-center gap-2 mb-1">
+        <div class="w-6 h-6 rounded flex items-center justify-center" style="background:var(--navy);">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><circle cx="6" cy="6" r="3" fill="#00D4FF"/><circle cx="17" cy="9" r="4" fill="#FF6B35"/><circle cx="10" cy="17" r="3.5" fill="#FFB81C"/></svg>
+        </div>
+        <span class="text-[10px] tracking-[.16em] uppercase font-bold slate">3DGS Service Venture · AU · Cousin Briefing</span>
+      </div>
+      <h1 class="serif text-[26px] leading-[1.05] ink">3D Gaussian Splatting — the honest Australian opportunity, one page.</h1>
+    </div>
+    <div class="text-right">
+      <div class="text-[10px] slate mono">22 May 2026</div>
+      <div class="text-[10px] slate mono">v1.0 · summary</div>
+    </div>
+  </div>
+  <div class="rule mb-3"></div>
+
+  <!-- TL;DR + KEY STATS -->
+  <div class="grid grid-cols-12 gap-3 mb-3">
+    <div class="col-span-7 box">
+      <div class="pill pill-gold mb-1">The verdict</div>
+      <div class="text-[12px] leading-[1.45] ink">
+        Tech is <strong>real</strong>. AU window is <strong>6–18 months</strong> before Domain (1 July 2026) and incumbents
+        (BoxBrownie, Little Hinges) commoditise the realtor lane. Real opportunity = <strong>two-lane</strong>:
+        realtor work = cashflow + brand · architect/builder work = compounding moat. Not "millionaires in a weekend" —
+        is a <strong>$180–320K solo year 1, $520–900K with team year 2, $1M+ year 3</strong> if executed with real sales effort.
+      </div>
+    </div>
+    <div class="col-span-5 grid grid-cols-2 gap-2">
+      <div class="box-dark text-center">
+        <div class="text-[9px] tracking-wider uppercase" style="color:#9FD9FF;">Year 1 realistic</div>
+        <div class="stat text-[20px] mt-0.5">$180–320K</div>
+      </div>
+      <div class="box-dark text-center">
+        <div class="text-[9px] tracking-wider uppercase" style="color:#9FD9FF;">Day-1 cap-ex</div>
+        <div class="stat text-[20px] mt-0.5">$260 AUD</div>
+      </div>
+      <div class="box-dark text-center">
+        <div class="text-[9px] tracking-wider uppercase" style="color:#9FD9FF;">Architect ticket</div>
+        <div class="stat text-[20px] mt-0.5">$3–15K</div>
+      </div>
+      <div class="box-dark text-center">
+        <div class="text-[9px] tracking-wider uppercase" style="color:#9FD9FF;">Realtor ticket</div>
+        <div class="stat text-[20px] mt-0.5">$500–1,500</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TWO LANE STRATEGY -->
+  <div class="grid grid-cols-12 gap-3 mb-3">
+    <div class="col-span-6 box-cyan">
+      <div class="flex justify-between items-start mb-1">
+        <div class="pill pill-cyan">Lane A · Realtor</div>
+        <span class="text-[10px] font-bold slate">Cashflow + brand</span>
+      </div>
+      <div class="text-[11px] leading-[1.4] ink">
+        Pitch principal at <strong>Belle, McGrath, boutique indies</strong> first · same VPA spot as Matterport at same price · web-native, photoreal, 100fps · captured in 30 min by phone. Window closes once Domain Platinum Edge (1 July 2026) + BoxBrownie/Little Hinges ship 3DGS (~6–12 months).
+      </div>
+      <table class="mt-2">
+        <tr><td class="slate">Day-1 target</td><td class="text-right font-bold">Land 1 free scan + 2 paid listings in 30 days</td></tr>
+        <tr><td class="slate">Year 1 target</td><td class="text-right font-bold">$180K · ~6 listings/wk + 1 retainer</td></tr>
+        <tr><td class="slate">Decision-maker</td><td class="text-right font-bold">Office Principal · top GCI agent direct</td></tr>
+      </table>
+    </div>
+    <div class="col-span-6 box-gold">
+      <div class="flex justify-between items-start mb-1">
+        <div class="pill pill-gold">★ Lane B · Architect &amp; builder</div>
+        <span class="text-[10px] font-bold" style="color:#7a5a0a;">Compounding moat</span>
+      </div>
+      <div class="text-[11px] leading-[1.4] ink">
+        Pitch <strong>custom architects, project home builders (Metricon, Coral, Brighton, Henley, Simonds), KDR specialists, off-the-plan developers (Mirvac, Lendlease, Stockland, Frasers, Billbergia)</strong>. Site capture feeds their existing Twinmotion / Unreal Engine 5.6+ workflow — native 3DGS import shipped 2025. Photoreal site context for unbuilt house.
+      </div>
+      <table class="mt-2">
+        <tr><td class="slate">Day-1 target</td><td class="text-right font-bold">3 free portfolio scans + 5 architect DMs/wk</td></tr>
+        <tr><td class="slate">Year 1 target</td><td class="text-right font-bold">$140K · 30 projects · 1 retainer in flight</td></tr>
+        <tr><td class="slate">Decision-maker</td><td class="text-right font-bold">Architect owner · builder marketing director</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- MARKET FACTS + KILL CRITERIA -->
+  <div class="grid grid-cols-12 gap-3 mb-3">
+    <div class="col-span-7 box">
+      <div class="pill pill-cyan mb-1">Market facts your cousin needs</div>
+      <table>
+        <tr><td><span class="marker" style="background:#0A1628;"></span>$12.0B</td><td>AU real estate franchise industry · 840 businesses · IBISWorld 2026</td></tr>
+        <tr><td><span class="marker" style="background:#00D4FF;"></span>1 Jul 2026</td><td>Domain 3D rollout · 1,700+ AU suburbs · Platinum Edge · in-house photographers</td></tr>
+        <tr><td><span class="marker" style="background:#FFB81C;"></span>$3–10K</td><td>Typical VPA / listing · vendor pays upfront · separate from commission</td></tr>
+        <tr><td><span class="marker" style="background:#FF6B35;"></span>14,500</td><td>AIA members AU · plus ~5K+ BDAA building designers</td></tr>
+        <tr><td><span class="marker" style="background:#10B981;"></span>19.2%</td><td>AU dwelling approvals as KDR · Jul 2019 – Jun 2025 · 1 in 5 new homes</td></tr>
+        <tr><td><span class="marker" style="background:#0F172A;"></span>$5–6.7B → $19–22B</td><td>Global 3D scanning market 2025 → 2030 · 13–16% CAGR</td></tr>
+        <tr><td><span class="marker" style="background:#94A3B8;"></span>Zillow · CoStar · Realtor.com · DJI</td><td>Already shipped 3DGS in US 2025 · AU portals still external providers</td></tr>
+        <tr><td><span class="marker" style="background:#0a7ea8;"></span>$0 hardware</td><td>iPhone 15/16 Pro + LiDAR = full capture rig · Polycam Pro $199/yr</td></tr>
+      </table>
+    </div>
+    <div class="col-span-5 box-red">
+      <div class="pill pill-red mb-1">What kills it (don't avoid this conversation)</div>
+      <ul class="text-[11px] leading-[1.4] ink space-y-1">
+        <li>✗ Passive scan-and-collect mindset · 5% capture, 95% sales/relationships</li>
+        <li>✗ Co-founder effort mismatch · equity split now or never</li>
+        <li>✗ Domain locks realtor volume · why architect lane is the hedge</li>
+        <li>✗ BoxBrownie + Little Hinges ship 3DGS · 6–12 month window</li>
+        <li>✗ Glass + mirrors break luxury scans · ruins reputation in one postcode</li>
+        <li>✗ Cap-ex creep before revenue · $5K rig before listing #5 is amateur</li>
+        <li>✗ Leading with "Gaussian Splatting" instead of the visual on a phone</li>
+        <li>✗ No ABN, no insurance, no CASA drone licence — fix week 1</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 90 DAYS -->
+  <div class="grid grid-cols-12 gap-3 mb-3">
+    <div class="col-span-12 box">
+      <div class="pill pill-cyan mb-1">First 90 days · concrete</div>
+      <div class="grid grid-cols-4 gap-3 mt-1">
+        <div>
+          <div class="text-[10px] uppercase tracking-wider font-bold slate">W 1–2 · Setup</div>
+          <ul class="text-[10.5px] leading-[1.4] ink mt-1 space-y-0.5">
+            <li>✓ ABN registered · business name + .com.au domain</li>
+            <li>✓ Polycam Pro · Postshot trial · SuperSplat</li>
+            <li>✓ Public liability insurance quoted ($500–1,200/yr)</li>
+            <li>✓ 5 portfolio scans live on site</li>
+            <li>✓ Equity split LOCKED in writing</li>
+          </ul>
+        </div>
+        <div>
+          <div class="text-[10px] uppercase tracking-wider font-bold slate">W 3–6 · First contacts</div>
+          <ul class="text-[10.5px] leading-[1.4] ink mt-1 space-y-0.5">
+            <li>✓ 10 agency office walk-ins (iPad portfolio)</li>
+            <li>✓ 15 architect Instagram DMs</li>
+            <li>✓ 1 AIA chapter event attended</li>
+            <li>✓ 3 LinkedIn DMs to builder marketing leads</li>
+            <li>✓ 1 free scan booked with architect</li>
+          </ul>
+        </div>
+        <div>
+          <div class="text-[10px] uppercase tracking-wider font-bold" style="color:#7a5a0a;">W 7–9 · First $$$</div>
+          <ul class="text-[10.5px] leading-[1.4] ink mt-1 space-y-0.5">
+            <li>★ 2 paid listings @ ~$700 each = $1,400</li>
+            <li>★ 1 paid architect site scan @ $3K = $3,000</li>
+            <li>★ Both case-studied publicly</li>
+            <li>★ Refined cold script after live objections</li>
+            <li>★ First retainer conversation opened</li>
+          </ul>
+        </div>
+        <div>
+          <div class="text-[10px] uppercase tracking-wider font-bold" style="color:#0a7ea8;">W 10–13 · Lock retainer</div>
+          <ul class="text-[10.5px] leading-[1.4] ink mt-1 space-y-0.5">
+            <li>★ 1 retainer signed (agency OR architect)</li>
+            <li>★ Day-90 target: $8–15K booked + 1 retainer</li>
+            <li>★ Honest review · winning lane identified</li>
+            <li>★ Year-2 roadmap drafted</li>
+            <li>★ Continue · pivot · or wind down (no animosity)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COUSIN AGENDA -->
+  <div class="grid grid-cols-12 gap-3">
+    <div class="col-span-7 box-dark">
+      <div class="pill" style="background:rgba(255,184,28,.18); color:#FFD27A; border:1px solid rgba(255,184,28,.4);">5 questions to ask your cousin · in order</div>
+      <ol class="text-[11px] leading-[1.5] mt-2 space-y-1.5" style="color:#E6EAF2;">
+        <li><strong>1. Who is doing the selling?</strong> If neither of you commits to 10 cold walk-ins in 30 days, this isn't a business yet.</li>
+        <li><strong>2. Architect or realtor lane first?</strong> My read: architect (higher margin, less competition). Realtor fills cashflow gaps.</li>
+        <li><strong>3. Equity split if revenue lands?</strong> Effort, not idea. 70/30 ≠ 50/50 if one of you carries sales + capture + processing.</li>
+        <li><strong>4. Cap-ex contribution to first 6 months?</strong> $260 day-1, $5–15K through year 1 ops. Who funds what, in writing.</li>
+        <li><strong>5. Day-90 review + day-180 kill criteria?</strong> Sunk cost is what destroys cousin businesses. Define exit now.</li>
+      </ol>
+    </div>
+    <div class="col-span-5 box">
+      <div class="pill pill-orange mb-1">If you only do one thing this weekend</div>
+      <div class="text-[11.5px] leading-[1.5] ink mt-1">
+        Take your phone. Scan your own house. Then scan a mate's renovation. Then scan one empty inner-suburb block.
+        Publish them to <span class="mono text-[10px]">superspl.at</span>. Send all three links to one architect you know
+        AND one agency principal you know via DM. Track which one replies first.
+        <strong>That is your data.</strong> The market votes, not the tweet.
+      </div>
+      <div class="rule mt-2 mb-2"></div>
+      <div class="text-[10px] mono slate">Full detail → reports 01 / 02 / 03 in this pack · index.html dashboard</div>
+    </div>
+  </div>
+
+  <div class="footer-strip"></div>
+</div>
+
+</body>
+</html>

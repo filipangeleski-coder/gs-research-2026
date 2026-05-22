@@ -1,0 +1,974 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Report 03 — Technical Capture Workflow · 3DGS Service Venture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root{
+    --navy:#0A1628; --navy2:#0F1F35; --navy3:#16294A;
+    --cyan:#00D4FF; --cyan2:#3DDFFF; --orange:#FF6B35; --gold:#FFB81C;
+    --paper:#FAFAF7; --paper2:#F2F1EC; --ink:#0F172A; --slate:#475569;
+    --mute:#94A3B8; --line:#E2E8F0; --green:#10B981; --red:#EF4444;
+  }
+  *{ -webkit-font-smoothing:antialiased; }
+  html,body{ background:var(--paper); color:var(--ink); font-family:'Inter',system-ui,sans-serif; }
+  .serif{ font-family:'Instrument Serif',Georgia,serif; font-weight:400; letter-spacing:-0.01em; }
+  .mono{ font-family:'JetBrains Mono',ui-monospace,monospace; }
+  .ink{ color:var(--ink); } .slate{ color:var(--slate); } .mute{ color:var(--mute); }
+  .navy-bg{ background:var(--navy); color:#E6EAF2; }
+  .grad-hero-3{
+    background:
+      radial-gradient(900px 500px at 100% 0%, rgba(0,212,255,.22), transparent 60%),
+      radial-gradient(700px 500px at 0% 100%, rgba(16,185,129,.18), transparent 60%),
+      linear-gradient(180deg,#06101E 0%, #0A1628 60%, #0F1F35 100%);
+  }
+  .grain::before{
+    content:""; position:absolute; inset:0; pointer-events:none; opacity:.06; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+  .num{ font-variant-numeric: tabular-nums; }
+  .h-headline{ font-family:'Inter',sans-serif; font-weight:900; letter-spacing:-0.03em; line-height:0.95; }
+  .pill{ display:inline-flex; align-items:center; gap:.4rem; padding:.3rem .65rem; border-radius:999px; font-size:.72rem; font-weight:600; letter-spacing:.02em; text-transform:uppercase; }
+  .pill-dark{ background:rgba(255,255,255,.06); color:#9FD9FF; border:1px solid rgba(0,212,255,.25); }
+  .pill-cyan{ background:rgba(0,212,255,.12); color:#0a7ea8; border:1px solid rgba(0,212,255,.35); }
+  .pill-green{ background:rgba(16,185,129,.12); color:#0b6e4f; border:1px solid rgba(16,185,129,.35); }
+  .pill-orange{ background:rgba(255,107,53,.12); color:#a8420f; border:1px solid rgba(255,107,53,.35); }
+  .pill-red{ background:rgba(239,68,68,.10); color:#a01d1d; border:1px solid rgba(239,68,68,.30); }
+  .card{ background:#fff; border:1px solid var(--line); border-radius:18px; }
+  .card-dark{ background:linear-gradient(160deg,#0F1F35 0%, #0A1628 100%); border:1px solid rgba(255,255,255,.08); border-radius:18px; color:#E6EAF2; }
+  .stat{ font-feature-settings:"tnum"; font-weight:800; letter-spacing:-0.04em; }
+  .rule{ height:1px; background:linear-gradient(90deg,transparent, rgba(0,0,0,.12), transparent); }
+  .rule-dark{ height:1px; background:linear-gradient(90deg,transparent, rgba(255,255,255,.18), transparent); }
+  .table-clean th{ text-align:left; font-size:.72rem; text-transform:uppercase; letter-spacing:.06em; color:#64748B; font-weight:700; padding:.65rem .8rem; border-bottom:1px solid var(--line); }
+  .table-clean td{ padding:.85rem .8rem; border-bottom:1px solid var(--line); font-size:.92rem; vertical-align:top; }
+  .table-clean tr:last-child td{ border-bottom:0; }
+  .table-clean tr:hover td{ background:#FAFAF7; }
+  .callout{ background:linear-gradient(180deg,#FFF7ED 0%, #FFFBEB 100%); border:1px solid #FED7AA; border-left:4px solid #EA580C; padding:1.2rem 1.4rem; border-radius:12px; }
+  .callout-blue{ background:linear-gradient(180deg,#EFF9FF 0%, #F0F9FF 100%); border:1px solid #BAE6FD; border-left:4px solid #0284C7; padding:1.2rem 1.4rem; border-radius:12px; }
+  .callout-green{ background:linear-gradient(180deg,#ECFDF5 0%, #F0FDF4 100%); border:1px solid #BBF7D0; border-left:4px solid #10B981; padding:1.2rem 1.4rem; border-radius:12px; }
+  .callout-red{ background:linear-gradient(180deg,#FEF2F2 0%, #FFF1F2 100%); border:1px solid #FECACA; border-left:4px solid #EF4444; padding:1.2rem 1.4rem; border-radius:12px; }
+  .callout-dark{ background:linear-gradient(180deg,rgba(0,212,255,.06), rgba(0,212,255,.02)); border:1px solid rgba(0,212,255,.25); border-left:4px solid var(--cyan); padding:1.2rem 1.4rem; border-radius:12px; color:#E6EAF2; }
+  .glow{ box-shadow: 0 0 0 1px rgba(0,212,255,.2), 0 10px 40px -10px rgba(0,212,255,.25); }
+  .kbd{ font-family:'JetBrains Mono',monospace; font-size:.78rem; padding:2px 6px; background:#0F172A; color:#E2E8F0; border-radius:4px; }
+  .marker{ display:inline-block; width:8px; height:8px; border-radius:2px; margin-right:.5rem; vertical-align:middle; }
+  .check-row{ display:flex; gap:.7rem; align-items:flex-start; }
+  .check-tick{ flex:0 0 18px; width:18px; height:18px; border-radius:5px; background:#10B981; color:white; display:inline-flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; margin-top:2px; }
+  .check-cross{ flex:0 0 18px; width:18px; height:18px; border-radius:5px; background:#EF4444; color:white; display:inline-flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; margin-top:2px; }
+  .grad-text{ background:linear-gradient(90deg,var(--cyan2) 0%, #C9F2FF 60%, #BBF7D0 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .gridlines{ background-image:linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 24px 24px; }
+  .step-num{ width:32px; height:32px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px; }
+  .app-card{ position:relative; }
+  .app-card .corner-badge{ position:absolute; top:-10px; right:-10px; padding:4px 10px; font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; border-radius:999px; }
+  .pattern-dots{ background-image:radial-gradient(circle, rgba(255,255,255,.08) 1px, transparent 1px); background-size:18px 18px; }
+  @media print{
+    .no-print{ display:none !important; }
+    body{ background:#fff; }
+    .navy-bg, .card-dark, .grad-hero-3{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .page-break{ break-before:page; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="no-print sticky top-0 z-50 backdrop-blur bg-white/80 border-b border-slate-200">
+  <div class="max-w-[1240px] mx-auto px-6 h-14 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-7 h-7 rounded-md flex items-center justify-center" style="background:var(--navy);">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="6" cy="6" r="3" fill="#00D4FF"/><circle cx="17" cy="9" r="4" fill="#FF6B35"/><circle cx="10" cy="17" r="3.5" fill="#FFB81C"/></svg>
+      </div>
+      <div class="text-sm font-bold tracking-tight">3DGS Service Venture · AU</div>
+      <span class="pill pill-green">Report 03 / 03</span>
+    </div>
+    <div class="flex items-center gap-1 text-sm">
+      <a href="index.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 text-slate-600">Index</a>
+      <a href="01_realtor_agency_outreach.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 text-slate-600">Realtor</a>
+      <a href="02_architect_builder_angle.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 text-slate-600">Architect</a>
+      <a href="03_technical_capture_workflow.html" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white">Workflow</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="grad-hero-3 text-white relative overflow-hidden">
+  <div class="grain"></div>
+  <div class="absolute inset-0 gridlines opacity-30 pointer-events-none"></div>
+  <div class="max-w-[1240px] mx-auto px-6 pt-16 pb-20 relative">
+    <div class="pill pill-dark mb-6"><span>🛠 Field manual</span><span>·</span><span>Capture → Process → Deliver</span></div>
+    <h1 class="h-headline text-5xl md:text-7xl text-white max-w-[940px]">From phone to splat in 90 minutes.</h1>
+    <h2 class="serif text-3xl md:text-5xl mt-4 grad-text max-w-[940px]">The actual workflow. No theory. No fluff.</h2>
+    <p class="mt-7 text-lg md:text-xl text-slate-300 max-w-[780px] leading-relaxed">
+      This is the operations manual you'll come back to every Saturday morning when you've got a job booked.
+      Hardware kit, app stack, capture technique, processing pipeline, post-production cleanup, hosting,
+      and the troubleshooting matrix when something looks wrong.
+    </p>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12">
+      <div class="card-dark p-5">
+        <div class="text-xs text-cyan-300 font-semibold tracking-wider uppercase">Capture on-site</div>
+        <div class="stat text-4xl mt-2">15–45 min</div>
+        <div class="text-xs text-slate-400 mt-1">Phone-only · LiDAR enabled</div>
+      </div>
+      <div class="card-dark p-5">
+        <div class="text-xs text-cyan-300 font-semibold tracking-wider uppercase">Cloud processing</div>
+        <div class="stat text-4xl mt-2">3–10 min</div>
+        <div class="text-xs text-slate-400 mt-1">Luma fastest · Polycam best for LiDAR</div>
+      </div>
+      <div class="card-dark p-5">
+        <div class="text-xs text-cyan-300 font-semibold tracking-wider uppercase">Desktop processing</div>
+        <div class="stat text-4xl mt-2">30–90 min</div>
+        <div class="text-xs text-slate-400 mt-1">Postshot · highest quality</div>
+      </div>
+      <div class="card-dark p-5">
+        <div class="text-xs text-cyan-300 font-semibold tracking-wider uppercase">Software cost / yr</div>
+        <div class="stat text-4xl mt-2">~$300</div>
+        <div class="text-xs text-slate-400 mt-1">AUD · Polycam Pro + Postshot</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HARDWARE -->
+<section class="py-20 bg-white">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="pill pill-cyan">01 · Hardware</div>
+    <h2 class="serif text-5xl mt-4 ink">What you actually need (and don't).</h2>
+    <p class="mt-3 text-lg slate max-w-[760px]">For 90% of jobs, all you need is an iPhone you probably already own. The rest is incremental upgrade as the business grows.</p>
+
+    <div class="grid md:grid-cols-12 gap-6 mt-10">
+
+      <!-- ESSENTIAL -->
+      <div class="md:col-span-7 card p-8">
+        <div class="flex items-center justify-between">
+          <div class="pill pill-green">ESSENTIAL · Day 1</div>
+          <div class="text-xs slate font-bold uppercase tracking-wider">~$200 AUD if all owned</div>
+        </div>
+        <h3 class="text-2xl font-bold ink mt-3">The day-1 starter kit</h3>
+        <div class="rule my-5"></div>
+
+        <div class="space-y-5">
+          <div class="flex gap-4">
+            <div class="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center text-2xl">📱</div>
+            <div class="flex-1">
+              <div class="flex justify-between items-baseline">
+                <div class="font-bold ink">iPhone 15 Pro / 16 Pro (LiDAR)</div>
+                <div class="mono text-sm slate">~$1,800 AUD (you have)</div>
+              </div>
+              <p class="text-sm slate mt-1">LiDAR sensor on Pro models is non-negotiable for interiors. Without it: featureless walls fail, low-light fails, mirrors fail. Android with LiDAR (Samsung Note 20 Ultra, S series) works but Polycam workflow is best-tuned on iOS.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-4">
+            <div class="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center text-2xl">🎥</div>
+            <div class="flex-1">
+              <div class="flex justify-between items-baseline">
+                <div class="font-bold ink">Polycam Pro subscription</div>
+                <div class="mono text-sm slate">$199 AUD/yr</div>
+              </div>
+              <p class="text-sm slate mt-1">Polycam Pro = LiDAR-enabled capture, unlimited scans, AEC export formats, floor plans, .ply / .splat / .glb / .fbx export. The professional baseline.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-4">
+            <div class="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center text-2xl">💻</div>
+            <div class="flex-1">
+              <div class="flex justify-between items-baseline">
+                <div class="font-bold ink">A Windows PC or Mac (16GB+ RAM, modern GPU)</div>
+                <div class="mono text-sm slate">$0 (you have)</div>
+              </div>
+              <p class="text-sm slate mt-1">For Postshot processing + SuperSplat editing + delivery. NVIDIA RTX 3060+ ideal for fast training. M2/M3 Mac works fine for SuperSplat web edits but Postshot is Windows-only.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-4">
+            <div class="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center text-2xl">🌐</div>
+            <div class="flex-1">
+              <div class="flex justify-between items-baseline">
+                <div class="font-bold ink">Domain + hosting (portfolio + delivery)</div>
+                <div class="mono text-sm slate">~$60 AUD/yr</div>
+              </div>
+              <p class="text-sm slate mt-1">e.g. <span class="kbd">far3d.com.au</span> on Cloudflare Pages (free hosting) + Namecheap domain. Splats hosted free on superspl.at (PlayCanvas) OR self-hosted via open-source viewer.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- UPGRADES -->
+      <div class="md:col-span-5">
+        <div class="card-dark p-8">
+          <div class="flex items-center justify-between">
+            <div class="pill pill-dark">UPGRADES · Months 2–6</div>
+          </div>
+          <h3 class="text-2xl font-bold text-white mt-3">Add as revenue justifies</h3>
+          <div class="rule-dark my-5"></div>
+
+          <div class="space-y-4 text-sm">
+            <div class="flex justify-between items-start gap-3">
+              <div>
+                <div class="font-bold text-white">DJI Mini 4 Pro drone</div>
+                <div class="text-slate-400 text-xs">Exterior captures, roof shots, large grounds. Sub-250g = no licence needed for hobby work; commercial use requires CASA ReOC + drone operator's licence.</div>
+              </div>
+              <div class="mono text-cyan-300 whitespace-nowrap">$1,099</div>
+            </div>
+
+            <div class="rule-dark"></div>
+
+            <div class="flex justify-between items-start gap-3">
+              <div>
+                <div class="font-bold text-white">Postshot desktop license</div>
+                <div class="text-slate-400 text-xs">Top quality processing, local, no cloud. One-time purchase. Worth it once you're doing 5+ scans/month at premium tier.</div>
+              </div>
+              <div class="mono text-cyan-300 whitespace-nowrap">~$300</div>
+            </div>
+
+            <div class="rule-dark"></div>
+
+            <div class="flex justify-between items-start gap-3">
+              <div>
+                <div class="font-bold text-white">iPad Pro 12.9" or 13"</div>
+                <div class="text-slate-400 text-xs">For client demos in-room. Hands-on with portfolio splats is your closing tool.</div>
+              </div>
+              <div class="mono text-cyan-300 whitespace-nowrap">$1,900–2,899</div>
+            </div>
+
+            <div class="rule-dark"></div>
+
+            <div class="flex justify-between items-start gap-3">
+              <div>
+                <div class="font-bold text-white">Insta360 X4 (alt capture)</div>
+                <div class="text-slate-400 text-xs">For very large spaces (warehouses, venues). 360° at 8K. Stitches to splat input via Polycam.</div>
+              </div>
+              <div class="mono text-cyan-300 whitespace-nowrap">$850</div>
+            </div>
+
+            <div class="rule-dark"></div>
+
+            <div class="flex justify-between items-start gap-3">
+              <div>
+                <div class="font-bold text-white">DJI Osmo Mobile 6 gimbal</div>
+                <div class="text-slate-400 text-xs">Stabilises slow walking captures. Reduces motion-blur failure rate by ~50%.</div>
+              </div>
+              <div class="mono text-cyan-300 whitespace-nowrap">$249</div>
+            </div>
+
+            <div class="rule-dark"></div>
+
+            <div class="flex justify-between items-start gap-3">
+              <div>
+                <div class="font-bold text-white">LED panel light kit</div>
+                <div class="text-slate-400 text-xs">Cold low-light corners, walk-in robes, basements. Avoid hot lights (heat haze in splat).</div>
+              </div>
+              <div class="mono text-cyan-300 whitespace-nowrap">~$200</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout-green mt-4">
+          <div class="font-bold ink">CASA drone note</div>
+          <p class="text-sm slate mt-1">If you fly a sub-2kg drone commercially in Australia, you need a CASA RePL (operator's licence, ~$1,500 + course) or operate under "excluded" category. Don't sell drone footage until this is sorted. Mini 4 Pro is sub-250g so personal-use is fine, but commercial use still requires the licence.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- APP STACK -->
+<section class="py-20" style="background:var(--paper2);">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="pill pill-cyan">02 · App stack</div>
+    <h2 class="serif text-5xl mt-4 ink">Four apps. Two you'll use daily.</h2>
+    <p class="mt-3 text-lg slate max-w-[760px]">Don't lock into one. Each has a sweet spot. Mature pros run a 2-app stack: Polycam for capture, Postshot for high-end processing.</p>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mt-10">
+
+      <!-- POLYCAM -->
+      <div class="app-card card p-6">
+        <div class="corner-badge" style="background:#00D4FF; color:#000;">DAILY DRIVER</div>
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center text-white font-bold mb-3" style="background:#0284C7;">P</div>
+        <h3 class="text-xl font-bold ink">Polycam Pro</h3>
+        <div class="text-xs slate mt-1 mono">iOS · Android · Web</div>
+        <p class="text-sm slate mt-3">LiDAR-enabled, AEC-grade exports, professional workflow. The default for interior + architectural work.</p>
+        <div class="rule my-4"></div>
+        <div class="text-xs space-y-1.5">
+          <div><strong class="ink">Cost:</strong> $199 AUD/yr Pro</div>
+          <div><strong class="ink">Best for:</strong> Interiors, architectural, with LiDAR iPhone</div>
+          <div><strong class="ink">Output:</strong> .splat .ply .glb .fbx .obj</div>
+          <div><strong class="ink">Processing:</strong> Cloud 5–10 min</div>
+        </div>
+        <div class="mt-4 pill pill-green">✓ AU-friendly workflow</div>
+      </div>
+
+      <!-- POSTSHOT -->
+      <div class="app-card card p-6">
+        <div class="corner-badge" style="background:#FFB81C; color:#000;">HIGHEST QUALITY</div>
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center text-white font-bold mb-3" style="background:#0F172A;">PS</div>
+        <h3 class="text-xl font-bold ink">Postshot (Jawset)</h3>
+        <div class="text-xs slate mt-1 mono">Windows desktop</div>
+        <p class="text-sm slate mt-3">Local desktop processing. Highest quality output. Privacy-safe (no cloud upload). The professional tool when quality matters.</p>
+        <div class="rule my-4"></div>
+        <div class="text-xs space-y-1.5">
+          <div><strong class="ink">Cost:</strong> Free trial · ~$300 AUD one-time</div>
+          <div><strong class="ink">Best for:</strong> Premium client work, large scenes</div>
+          <div><strong class="ink">Output:</strong> .splat .ksplat .ply</div>
+          <div><strong class="ink">Processing:</strong> Desktop 30–90 min</div>
+        </div>
+        <div class="mt-4 pill pill-gold">⭐ Hero tier delivery</div>
+      </div>
+
+      <!-- LUMA -->
+      <div class="app-card card p-6">
+        <div class="corner-badge" style="background:#10B981; color:#fff;">SPEED</div>
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center text-white font-bold mb-3" style="background:#7C3AED;">L</div>
+        <h3 class="text-xl font-bold ink">Luma AI</h3>
+        <div class="text-xs slate mt-1 mono">iOS · Android · Web</div>
+        <p class="text-sm slate mt-3">Best visual quality among consumer apps. Fastest cloud processing. Works on any phone (no LiDAR needed). Good backup capture.</p>
+        <div class="rule my-4"></div>
+        <div class="text-xs space-y-1.5">
+          <div><strong class="ink">Cost:</strong> Free tier generous · paid optional</div>
+          <div><strong class="ink">Best for:</strong> Outdoor scenes, no-LiDAR backup, fast turnaround</div>
+          <div><strong class="ink">Output:</strong> .splat web-viewer link</div>
+          <div><strong class="ink">Processing:</strong> Cloud 3–5 min</div>
+        </div>
+        <div class="mt-4 pill pill-cyan">🔁 Backup app</div>
+      </div>
+
+      <!-- SCANIVERSE -->
+      <div class="app-card card p-6">
+        <div class="corner-badge" style="background:#94A3B8; color:#fff;">FREE</div>
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center text-white font-bold mb-3" style="background:#475569;">S</div>
+        <h3 class="text-xl font-bold ink">Scaniverse (Niantic)</h3>
+        <div class="text-xs slate mt-1 mono">iOS only · LiDAR</div>
+        <p class="text-sm slate mt-3">Completely free, LiDAR-enabled, Niantic-backed. Solid quality for the price. Use for portfolio scans + scrap captures.</p>
+        <div class="rule my-4"></div>
+        <div class="text-xs space-y-1.5">
+          <div><strong class="ink">Cost:</strong> Free</div>
+          <div><strong class="ink">Best for:</strong> Personal portfolio, learning, scrap captures</div>
+          <div><strong class="ink">Output:</strong> .splat .ply</div>
+          <div><strong class="ink">Processing:</strong> 3–5 min</div>
+        </div>
+        <div class="mt-4 pill pill-green">$0 fallback</div>
+      </div>
+
+    </div>
+
+    <div class="card p-7 mt-8">
+      <div class="text-xs uppercase font-bold tracking-wider slate">Stack recommendation by job type</div>
+      <h3 class="text-xl font-bold ink mt-1">Which app for which job</h3>
+      <table class="w-full table-clean mt-5">
+        <thead>
+          <tr>
+            <th>Job</th>
+            <th>Capture app</th>
+            <th>Processing</th>
+            <th>Why</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Mid-tier realtor listing ($500–800)</td><td>Polycam</td><td>Polycam cloud</td><td>Fast turnaround, integrated workflow, good enough quality</td></tr>
+          <tr><td>Premium realtor listing ($1,200+)</td><td>Polycam capture</td><td>Postshot desktop</td><td>Highest quality delivery, justifies the price tag</td></tr>
+          <tr><td>Architect site capture</td><td>Polycam (LiDAR)</td><td>Postshot desktop</td><td>Architect imports .ply to Twinmotion · quality matters · privacy preferred</td></tr>
+          <tr><td>Display home / builder portfolio</td><td>Polycam (LiDAR)</td><td>Postshot desktop</td><td>Long-term asset · hero quality · multi-export formats</td></tr>
+          <tr><td>Outdoor / wide grounds / streetscape</td><td>Luma AI or Polycam + drone</td><td>Cloud (faster)</td><td>Phone-only outdoor benefits from Luma's tuning</td></tr>
+          <tr><td>Quick portfolio test scan</td><td>Scaniverse</td><td>On-device</td><td>Free, fast, no commitment</td></tr>
+          <tr><td>Large venue / multi-room (commercial)</td><td>Insta360 X4 + Polycam</td><td>Postshot desktop</td><td>360° efficient for big spaces, Postshot handles the file size</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- CAPTURE TECHNIQUE -->
+<section class="navy-bg py-20 relative overflow-hidden">
+  <div class="grain"></div>
+  <div class="absolute inset-0 pattern-dots opacity-30"></div>
+  <div class="max-w-[1240px] mx-auto px-6 relative">
+    <div class="pill pill-dark">03 · Capture technique</div>
+    <h2 class="serif text-5xl mt-4 text-white">The capture is 80% of the result.</h2>
+    <p class="mt-3 text-slate-300 text-lg max-w-[760px]">Bad capture = no fix in post. These are the non-negotiable rules every pro splat capture follows.</p>
+
+    <!-- Pre-shoot checklist -->
+    <div class="card-dark p-7 mt-10">
+      <div class="grid md:grid-cols-2 gap-10">
+        <div>
+          <div class="text-xs uppercase font-bold tracking-wider text-cyan-300">PRE-SHOOT · ON ARRIVAL</div>
+          <h3 class="text-2xl font-bold text-white mt-1">15-minute setup checklist</h3>
+          <div class="mt-5 space-y-3 text-sm">
+            <div class="check-row"><div class="check-tick">✓</div><div><strong class="text-white">Charge phone to 80%+</strong><br><span class="text-slate-400">Capture eats battery. 30% will fail mid-scan.</span></div></div>
+            <div class="check-row"><div class="check-tick">✓</div><div><strong class="text-white">Clear storage 10GB+</strong><br><span class="text-slate-400">A room-scale Polycam scan = 2–5GB temp files.</span></div></div>
+            <div class="check-row"><div class="check-tick">✓</div><div><strong class="text-white">Vendor removes personal items</strong><br><span class="text-slate-400">Family photos, prescription bottles, mail. Vendor walks through 20min before you arrive.</span></div></div>
+            <div class="check-row"><div class="check-tick">✓</div><div><strong class="text-white">Open or close blinds consistently</strong><br><span class="text-slate-400">Pick one. Don't mix half-up, half-down — confuses light bake.</span></div></div>
+            <div class="check-row"><div class="check-tick">✓</div><div><strong class="text-white">Turn off ceiling fans + standing fans</strong><br><span class="text-slate-400">Anything moving = ghosting in the splat.</span></div></div>
+            <div class="check-row"><div class="check-tick">✓</div><div><strong class="text-white">Pets out of the house</strong><br><span class="text-slate-400">Dog wandering = artefacts. Cat behind couch = artefacts.</span></div></div>
+            <div class="check-row"><div class="check-tick">✓</div><div><strong class="text-white">Lights ON in every room</strong><br><span class="text-slate-400">Consistent light. Even dim is better than mixed.</span></div></div>
+            <div class="check-row"><div class="check-tick">✓</div><div><strong class="text-white">Lock exposure on phone</strong><br><span class="text-slate-400">Tap-and-hold to lock. Auto-exposure causes flicker between frames.</span></div></div>
+          </div>
+        </div>
+        <div>
+          <div class="text-xs uppercase font-bold tracking-wider text-cyan-300">WEATHER & LIGHTING (for exteriors)</div>
+          <h3 class="text-2xl font-bold text-white mt-1">The good vs bad day</h3>
+          <div class="mt-5 space-y-3 text-sm">
+            <div class="check-row"><div class="check-tick">✓</div><div><strong class="text-white">Overcast cloud cover</strong><br><span class="text-slate-400">Best capture conditions. Even diffuse light = consistent splat.</span></div></div>
+            <div class="check-row"><div class="check-tick">✓</div><div><strong class="text-white">Slightly cloudy, before 10am or after 4pm</strong><br><span class="text-slate-400">Soft directional light, no harsh shadows. Aussie golden hour is real.</span></div></div>
+            <div class="check-row"><div class="check-cross">✗</div><div><strong class="text-white">Direct midday sun</strong><br><span class="text-slate-400">Harsh shadows that shift as you walk. Splat bakes in inconsistent shadows.</span></div></div>
+            <div class="check-row"><div class="check-cross">✗</div><div><strong class="text-white">Partly cloudy / changeable</strong><br><span class="text-slate-400">Light changes mid-capture = flicker. Worse than overcast.</span></div></div>
+            <div class="check-row"><div class="check-cross">✗</div><div><strong class="text-white">Mixed indoor/outdoor lighting</strong><br><span class="text-slate-400">Window glare baked in. Hard to fix in post.</span></div></div>
+            <div class="check-row"><div class="check-cross">✗</div><div><strong class="text-white">Wind &gt; 15km/h</strong><br><span class="text-slate-400">Trees, plants, fences move. Outdoor scenes ghost.</span></div></div>
+            <div class="check-row"><div class="check-cross">✗</div><div><strong class="text-white">Rain (even drizzle)</strong><br><span class="text-slate-400">Wet reflective surfaces confuse photogrammetry. Reschedule.</span></div></div>
+            <div class="check-row"><div class="check-cross">✗</div><div><strong class="text-white">Approaching storms</strong><br><span class="text-slate-400">Pressure-related light shifts even before rain. AU summer afternoon = high risk.</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Walking technique -->
+    <div class="grid md:grid-cols-12 gap-6 mt-10">
+      <div class="md:col-span-7 card-dark p-7">
+        <div class="text-xs uppercase font-bold tracking-wider text-cyan-300">DURING CAPTURE · the walk</div>
+        <h3 class="text-2xl font-bold text-white mt-1">Movement rules (the 5cm rule)</h3>
+        <div class="mt-5 space-y-4 text-sm">
+          <div class="flex gap-4">
+            <div class="step-num" style="background:rgba(0,212,255,.18); color:#9FD9FF;">1</div>
+            <div><strong class="text-white">Move &lt; 5 cm/second.</strong><br><span class="text-slate-400">Slower than feels natural. Motion blur is the #1 cause of failed scans.</span></div>
+          </div>
+          <div class="flex gap-4">
+            <div class="step-num" style="background:rgba(0,212,255,.18); color:#9FD9FF;">2</div>
+            <div><strong class="text-white">70–80% overlap between adjacent frames.</strong><br><span class="text-slate-400">Means: each step shows a lot of the same content as the previous step. The AI needs the overlap to triangulate.</span></div>
+          </div>
+          <div class="flex gap-4">
+            <div class="step-num" style="background:rgba(0,212,255,.18); color:#9FD9FF;">3</div>
+            <div><strong class="text-white">Capture from 3 heights: low (knee), mid (chest), high (above head).</strong><br><span class="text-slate-400">Single height = bad reconstruction. Multiple heights = full geometry.</span></div>
+          </div>
+          <div class="flex gap-4">
+            <div class="step-num" style="background:rgba(0,212,255,.18); color:#9FD9FF;">4</div>
+            <div><strong class="text-white">100–200 frames per object. 200–500+ for a room.</strong><br><span class="text-slate-400">Whole house: 1,500–3,500 frames typical. Phone storage matters.</span></div>
+          </div>
+          <div class="flex gap-4">
+            <div class="step-num" style="background:rgba(0,212,255,.18); color:#9FD9FF;">5</div>
+            <div><strong class="text-white">Spiral or grid pattern, not random.</strong><br><span class="text-slate-400">Outdoor: spiral around the building. Indoor: grid the rooms — corner to corner, then revisit each side.</span></div>
+          </div>
+          <div class="flex gap-4">
+            <div class="step-num" style="background:rgba(0,212,255,.18); color:#9FD9FF;">6</div>
+            <div><strong class="text-white">Don't stop. Continuous movement.</strong><br><span class="text-slate-400">Standing still = repeated frames = the AI doesn't learn parallax.</span></div>
+          </div>
+          <div class="flex gap-4">
+            <div class="step-num" style="background:rgba(0,212,255,.18); color:#9FD9FF;">7</div>
+            <div><strong class="text-white">Cover every angle of every feature.</strong><br><span class="text-slate-400">A pendant light over a dining table — circle it. A fireplace — view from left, centre, right. Whatever you don't capture, the splat will guess at.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="md:col-span-5">
+        <div class="card-dark p-7 glow">
+          <div class="text-xs uppercase font-bold tracking-wider text-cyan-300">TIME PER ROOM</div>
+          <h3 class="text-xl font-bold text-white mt-1">Realistic timing</h3>
+          <table class="w-full mt-4 text-sm">
+            <tbody class="text-slate-300">
+              <tr><td class="py-2">Bedroom / bathroom</td><td class="text-right text-cyan-300 mono font-bold">3–5 min</td></tr>
+              <tr><td class="py-2">Kitchen / dining</td><td class="text-right text-cyan-300 mono font-bold">5–8 min</td></tr>
+              <tr><td class="py-2">Living / lounge</td><td class="text-right text-cyan-300 mono font-bold">6–10 min</td></tr>
+              <tr><td class="py-2">Outdoor / backyard</td><td class="text-right text-cyan-300 mono font-bold">8–15 min</td></tr>
+              <tr><td class="py-2">Streetscape (drive-by)</td><td class="text-right text-cyan-300 mono font-bold">5–10 min</td></tr>
+            </tbody>
+          </table>
+          <div class="rule-dark my-5"></div>
+          <div class="text-xs uppercase font-bold tracking-wider text-cyan-300">FULL JOB SIZING</div>
+          <div class="mt-3 space-y-2 text-sm">
+            <div class="flex justify-between"><span class="text-slate-300">2-bed apartment</span><span class="text-white font-bold">20–30 min</span></div>
+            <div class="flex justify-between"><span class="text-slate-300">3-bed house + yard</span><span class="text-white font-bold">35–55 min</span></div>
+            <div class="flex justify-between"><span class="text-slate-300">5-bed + pool + garage</span><span class="text-white font-bold">60–90 min</span></div>
+            <div class="flex justify-between"><span class="text-slate-300">Empty block + streetscape</span><span class="text-white font-bold">20–35 min</span></div>
+            <div class="flex justify-between"><span class="text-slate-300">Display home (full)</span><span class="text-white font-bold">45–75 min</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSING -->
+<section class="py-20 bg-white">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="pill pill-cyan">04 · Processing pipeline</div>
+    <h2 class="serif text-5xl mt-4 ink">From raw frames to web-ready splat.</h2>
+
+    <div class="grid md:grid-cols-2 gap-8 mt-10">
+      <!-- CLOUD -->
+      <div class="card p-7">
+        <div class="flex items-center justify-between">
+          <div class="pill pill-green">CLOUD · fast</div>
+          <div class="text-xs slate font-bold uppercase tracking-wider">3–10 min</div>
+        </div>
+        <h3 class="text-2xl font-bold ink mt-3">Polycam / Luma cloud</h3>
+        <p class="text-sm slate mt-2">Default for daily volume work. Tap "Process" in the app, scan finishes in 3–10 min, splat is ready to publish.</p>
+        <div class="rule my-5"></div>
+        <ol class="space-y-2 text-sm slate list-decimal pl-5">
+          <li>Finish capture in Polycam.</li>
+          <li>Tap "Process" → choose <span class="kbd">Gaussian Splat</span> mode.</li>
+          <li>Wait 5–10 min for cloud to return result.</li>
+          <li>Preview in-app, decide if you'll keep or recapture.</li>
+          <li>If keeping: export .splat for web, .ply for delivery, .glb for AEC clients.</li>
+        </ol>
+        <div class="rule my-5"></div>
+        <div class="text-xs space-y-1">
+          <div class="flex justify-between"><span class="slate">Pros:</span><span class="ink font-bold">Fast · no local compute · phone-only</span></div>
+          <div class="flex justify-between"><span class="slate">Cons:</span><span class="ink font-bold">Quality cap · no tuning · cloud privacy</span></div>
+        </div>
+      </div>
+
+      <!-- DESKTOP -->
+      <div class="card p-7">
+        <div class="flex items-center justify-between">
+          <div class="pill pill-orange">DESKTOP · hero tier</div>
+          <div class="text-xs slate font-bold uppercase tracking-wider">30–90 min</div>
+        </div>
+        <h3 class="text-2xl font-bold ink mt-3">Postshot (Windows)</h3>
+        <p class="text-sm slate mt-2">For premium client work where quality justifies the time. Local processing, tunable, no cloud upload.</p>
+        <div class="rule my-5"></div>
+        <ol class="space-y-2 text-sm slate list-decimal pl-5">
+          <li>Export Polycam capture as video or frame sequence (or shoot direct from DSLR/mirrorless).</li>
+          <li>Open Postshot → New Project → Import frames.</li>
+          <li>Click <span class="kbd">Process</span> — runs SfM (Structure from Motion). 5–15 min.</li>
+          <li>Inspect camera positions — should form a clean spiral/grid. If chaotic, recapture.</li>
+          <li>Set target Gaussian count: <strong>1M for object</strong>, <strong>3–5M for a room</strong>, <strong>8–15M for whole house</strong>.</li>
+          <li>Click <span class="kbd">Start Training</span>. 30–90 min depending on scene + GPU.</li>
+          <li>Watch live preview converge. Stop training when quality plateaus.</li>
+          <li>Export <span class="kbd">.splat</span>, <span class="kbd">.ksplat</span>, <span class="kbd">.ply</span>.</li>
+        </ol>
+        <div class="rule my-5"></div>
+        <div class="text-xs space-y-1">
+          <div class="flex justify-between"><span class="slate">Pros:</span><span class="ink font-bold">Best quality · local · privacy-safe · tunable</span></div>
+          <div class="flex justify-between"><span class="slate">Cons:</span><span class="ink font-bold">Windows only · GPU-bound · slower</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Performance graph -->
+    <div class="card p-7 mt-10">
+      <div class="text-xs uppercase font-bold tracking-wider slate">Processing time vs quality · room-scale scene</div>
+      <h3 class="text-xl font-bold ink mt-1">The trade-off curve</h3>
+      <div class="mt-5" style="height:300px;"><canvas id="timeQuality"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- POST PROCESSING -->
+<section class="py-20" style="background:var(--paper2);">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="pill pill-cyan">05 · Post-processing</div>
+    <h2 class="serif text-5xl mt-4 ink">Cleanup in SuperSplat. 15 minutes per scene.</h2>
+    <p class="mt-3 text-lg slate max-w-[760px]">Every scan needs cleanup. SuperSplat (web, free, MIT licence) is the editor. No installation.</p>
+
+    <div class="grid md:grid-cols-2 gap-6 mt-10">
+      <div class="card p-6">
+        <div class="step-num text-white" style="background:var(--navy);">1</div>
+        <h3 class="text-lg font-bold ink mt-3">Open splat in SuperSplat</h3>
+        <p class="text-sm slate mt-2">Drag-drop your .ply or .splat file onto <span class="kbd">supersplat.com</span>. Browser-based, no upload to remote server.</p>
+      </div>
+      <div class="card p-6">
+        <div class="step-num text-white" style="background:var(--navy);">2</div>
+        <h3 class="text-lg font-bold ink mt-3">Bound the scene</h3>
+        <p class="text-sm slate mt-2">Use the bounding box tool to crop out garbage on the edges — neighbours' fences, sky artefacts, floaters.</p>
+      </div>
+      <div class="card p-6">
+        <div class="step-num text-white" style="background:var(--navy);">3</div>
+        <h3 class="text-lg font-bold ink mt-3">Floater cleanup</h3>
+        <p class="text-sm slate mt-2">Use the "Delete by region" + "Delete outliers" tools to remove the cloud of floating Gaussians around mirrors, glass, and thin objects.</p>
+      </div>
+      <div class="card p-6">
+        <div class="step-num text-white" style="background:var(--navy);">4</div>
+        <h3 class="text-lg font-bold ink mt-3">Privacy mask</h3>
+        <p class="text-sm slate mt-2">Remove vendor's family photos, prescription bottles, mail, computer screens. Delete the Gaussians, then save.</p>
+      </div>
+      <div class="card p-6">
+        <div class="step-num text-white" style="background:var(--navy);">5</div>
+        <h3 class="text-lg font-bold ink mt-3">Add camera tour</h3>
+        <p class="text-sm slate mt-2">Define keyframes for an auto-flythrough (hero shot for socials). 4–8 keyframes is enough for a 30–60 second video.</p>
+      </div>
+      <div class="card p-6">
+        <div class="step-num text-white" style="background:var(--navy);">6</div>
+        <h3 class="text-lg font-bold ink mt-3">Publish</h3>
+        <p class="text-sm slate mt-2">Publish to <span class="kbd">superspl.at</span> (free hosted) OR export and self-host the open-source PlayCanvas viewer on your domain.</p>
+      </div>
+    </div>
+
+    <div class="callout-blue mt-8">
+      <div class="font-bold ink">Pro tip: build a SuperSplat "house template" workflow</div>
+      <p class="text-sm slate mt-2">After 10 scans you'll spot the same cleanup tasks repeating. Save a SuperSplat scene preset with your default bounding region size + camera tour structure. New scan in &lt; 8 min instead of 15.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DELIVERY -->
+<section class="navy-bg py-20 relative overflow-hidden">
+  <div class="grain"></div>
+  <div class="max-w-[1240px] mx-auto px-6 relative">
+    <div class="pill pill-dark">06 · Delivery & hosting</div>
+    <h2 class="serif text-5xl mt-4 text-white">How to actually hand the work over.</h2>
+
+    <div class="grid md:grid-cols-3 gap-6 mt-10">
+
+      <div class="card-dark p-6">
+        <div class="text-xs uppercase font-bold tracking-wider text-cyan-300">OPTION A · Free hosted</div>
+        <h3 class="text-2xl font-bold text-white mt-2">superspl.at</h3>
+        <p class="text-sm text-slate-400 mt-2">PlayCanvas's free hosting. One-click publish from SuperSplat editor. Optional "unlisted" mode for client privacy.</p>
+        <div class="rule-dark my-4"></div>
+        <ul class="text-xs space-y-1.5 text-slate-300">
+          <li>· $0 cost</li>
+          <li>· Hands client a superspl.at/xyz link</li>
+          <li>· No control over branding or domain</li>
+          <li>· Default = listed in public gallery</li>
+          <li>· Best for: realtor one-offs · early portfolio</li>
+        </ul>
+      </div>
+
+      <div class="card-dark p-6" style="border-color:rgba(0,212,255,.35);">
+        <div class="text-xs uppercase font-bold tracking-wider text-cyan-300">OPTION B · Self-hosted</div>
+        <h3 class="text-2xl font-bold text-white mt-2">Your domain + open viewer</h3>
+        <p class="text-sm text-slate-400 mt-2">Export SuperSplat open-source viewer + splat file. Upload to Cloudflare Pages or Netlify (free). Link is <span class="kbd">tours.far3d.com.au/listing-1234</span>.</p>
+        <div class="rule-dark my-4"></div>
+        <ul class="text-xs space-y-1.5 text-slate-300">
+          <li>· $0 hosting (Cloudflare Pages free tier)</li>
+          <li>· Your domain · your branding · your logo</li>
+          <li>· Iframe-embeds into agent websites</li>
+          <li>· QR code → branded landing page</li>
+          <li>· Best for: retainer clients · agency partners</li>
+        </ul>
+        <div class="pill pill-cyan mt-3">⭐ Recommended for business growth</div>
+      </div>
+
+      <div class="card-dark p-6">
+        <div class="text-xs uppercase font-bold tracking-wider text-cyan-300">OPTION C · File handoff (architect)</div>
+        <h3 class="text-2xl font-bold text-white mt-2">.ply + .splat files only</h3>
+        <p class="text-sm text-slate-400 mt-2">Architect/builder doesn't want hosted link — they want the files to import into Twinmotion / UE5 / Blender themselves.</p>
+        <div class="rule-dark my-4"></div>
+        <ul class="text-xs space-y-1.5 text-slate-300">
+          <li>· WeTransfer / Dropbox link (file size 200–800MB typical)</li>
+          <li>· .ply (universal) + .splat (web)</li>
+          <li>· Optional: .ksplat for Three.js</li>
+          <li>· 12-month link expiry</li>
+          <li>· Best for: architect / AEC professional clients</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="card-dark p-7 mt-8" style="border-color:rgba(0,212,255,.35);">
+      <div class="grid md:grid-cols-12 gap-6 items-center">
+        <div class="md:col-span-7">
+          <div class="text-xs uppercase font-bold tracking-wider text-cyan-300">Bonus deliverables — bundle these in your premium tier</div>
+          <h3 class="text-2xl font-bold text-white mt-2">Five "extras" that 5x perceived value</h3>
+        </div>
+        <div class="md:col-span-5 grid grid-cols-2 gap-3 text-sm">
+          <div class="p-3 rounded-lg" style="background:rgba(0,212,255,.06);"><div class="font-bold text-white text-xs">60s flythrough video</div><div class="text-xs text-slate-400 mt-1">For Insta/TikTok</div></div>
+          <div class="p-3 rounded-lg" style="background:rgba(0,212,255,.06);"><div class="font-bold text-white text-xs">QR code poster</div><div class="text-xs text-slate-400 mt-1">For signboard</div></div>
+          <div class="p-3 rounded-lg" style="background:rgba(0,212,255,.06);"><div class="font-bold text-white text-xs">Floor plan extraction</div><div class="text-xs text-slate-400 mt-1">From Polycam LiDAR</div></div>
+          <div class="p-3 rounded-lg" style="background:rgba(0,212,255,.06);"><div class="font-bold text-white text-xs">8 hero stills</div><div class="text-xs text-slate-400 mt-1">For listing carousel</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TROUBLESHOOTING -->
+<section class="py-20 bg-white">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="pill pill-red">07 · Troubleshooting</div>
+    <h2 class="serif text-5xl mt-4 ink">When the splat looks wrong.</h2>
+    <p class="mt-3 text-lg slate max-w-[760px]">Every scan has issues. Knowing the failure mode tells you the fix. The eight most common problems and their counters.</p>
+
+    <div class="grid md:grid-cols-2 gap-6 mt-10">
+
+      <div class="card p-6">
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold flex-none" style="background:#EF4444;">!</div>
+          <div>
+            <h3 class="text-lg font-bold ink">Floating geometry around glass / mirrors</h3>
+            <p class="text-sm slate mt-1">3DGS doesn't model reflections well. Bathroom mirrors, glass splashbacks, infinity pools = floaters.</p>
+            <div class="rule my-3"></div>
+            <div class="text-xs font-bold uppercase slate mb-1">Fix</div>
+            <p class="text-sm slate">(1) During capture: photograph mirrors from 4+ angles to give the AI more parallax data. (2) In post: SuperSplat → Delete Gaussians inside the mirror plane manually. (3) Worst case: mask the mirror region with a flat panel texture in delivery video.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-6">
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold flex-none" style="background:#EF4444;">!</div>
+          <div>
+            <h3 class="text-lg font-bold ink">Sausage-shaped pool fences / power lines</h3>
+            <p class="text-sm slate mt-1">Thin objects (pool fence balusters, power lines, plant stems, light cables) bloat into thick blobs.</p>
+            <div class="rule my-3"></div>
+            <div class="text-xs font-bold uppercase slate mb-1">Fix</div>
+            <p class="text-sm slate">(1) Capture closer to thin objects (1–2m range, more parallax). (2) In Postshot: increase Gaussian count target (8M+ for scenes with lots of thin elements). (3) In SuperSplat: delete fattest Gaussians manually if blatant.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-6">
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold flex-none" style="background:#EF4444;">!</div>
+          <div>
+            <h3 class="text-lg font-bold ink">White walls drift / ghost</h3>
+            <p class="text-sm slate mt-1">Featureless surfaces (new-build white walls, AU rental palette) give SfM nothing to lock onto.</p>
+            <div class="rule my-3"></div>
+            <div class="text-xs font-bold uppercase slate mb-1">Fix</div>
+            <p class="text-sm slate">(1) Use Polycam with LiDAR — depth data compensates. (2) Capture obliquely to the wall, not face-on. (3) Stand-mount art is a friend — features for the AI.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-6">
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold flex-none" style="background:#EF4444;">!</div>
+          <div>
+            <h3 class="text-lg font-bold ink">Ghost people / pets in the scan</h3>
+            <p class="text-sm slate mt-1">Anything moving during capture leaves smeared remnants.</p>
+            <div class="rule my-3"></div>
+            <div class="text-xs font-bold uppercase slate mb-1">Fix</div>
+            <p class="text-sm slate">(1) Always recapture empty. No people. No pets. (2) If pet ghosts present, SuperSplat manual delete. (3) Plants in a breeze — close door/window, re-shoot.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-6">
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold flex-none" style="background:#FFB81C;">!</div>
+          <div>
+            <h3 class="text-lg font-bold ink">Black holes in textureless ceilings</h3>
+            <p class="text-sm slate mt-1">Ceilings rarely get captured properly — phone usually pointed forward.</p>
+            <div class="rule my-3"></div>
+            <div class="text-xs font-bold uppercase slate mb-1">Fix</div>
+            <p class="text-sm slate">Add a dedicated "ceiling pass" — slowly walk each room with phone tilted up. Sounds silly, works.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-6">
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold flex-none" style="background:#FFB81C;">!</div>
+          <div>
+            <h3 class="text-lg font-bold ink">Light bleed / flicker between rooms</h3>
+            <p class="text-sm slate mt-1">Lock exposure failure. Auto-adjust between bright kitchen and dark hallway = flicker.</p>
+            <div class="rule my-3"></div>
+            <div class="text-xs font-bold uppercase slate mb-1">Fix</div>
+            <p class="text-sm slate">Tap-and-hold to lock exposure BEFORE you start each pass. Re-lock when transitioning between very different rooms. Best: capture each room as a separate scene + merge in SuperSplat.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-6">
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold flex-none" style="background:#FFB81C;">!</div>
+          <div>
+            <h3 class="text-lg font-bold ink">Splat is "too big" — slow on phones</h3>
+            <p class="text-sm slate mt-1">First scan can land at 600–900MB. Won't load on mobile.</p>
+            <div class="rule my-3"></div>
+            <div class="text-xs font-bold uppercase slate mb-1">Fix</div>
+            <p class="text-sm slate">Postshot has a "compress" output option. Use the SuperSplat compressed .ply format. Target: under 200MB for a 3-bed house, under 100MB for a single room.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-6">
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold flex-none" style="background:#FFB81C;">!</div>
+          <div>
+            <h3 class="text-lg font-bold ink">Outdoor splat looks washed out</h3>
+            <p class="text-sm slate mt-1">Common in midday sun. Highlights blow out, shadows lose detail.</p>
+            <div class="rule my-3"></div>
+            <div class="text-xs font-bold uppercase slate mb-1">Fix</div>
+            <p class="text-sm slate">Reschedule for overcast or golden hour. If client won't reschedule: lock exposure to slightly underexpose, lift in Postshot's exposure setting after training.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ECONOMICS -->
+<section class="py-20" style="background:var(--paper2);">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="pill pill-cyan">08 · Time + price economics</div>
+    <h2 class="serif text-5xl mt-4 ink">What an hour of your time is worth.</h2>
+
+    <div class="grid md:grid-cols-12 gap-8 mt-10">
+      <div class="md:col-span-7">
+        <div class="card overflow-hidden">
+          <table class="w-full table-clean">
+            <thead>
+              <tr><th>Job type</th><th>Capture</th><th>Processing</th><th>Cleanup</th><th>Total hours</th><th>Price (AUD)</th><th>$/hr</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Basic realtor listing</td><td>30m</td><td>10m (cloud)</td><td>15m</td><td><strong>~1h</strong></td><td>$500–700</td><td class="text-cyan-700 font-bold">$500–700</td></tr>
+              <tr><td>Premium realtor listing</td><td>45m</td><td>60m (Postshot)</td><td>30m</td><td><strong>~2.5h</strong></td><td>$1,200–1,500</td><td class="text-cyan-700 font-bold">$480–600</td></tr>
+              <tr><td>Architect site scan</td><td>30m</td><td>60m (Postshot)</td><td>20m</td><td><strong>~2h</strong></td><td>$2,500–3,500</td><td class="text-cyan-700 font-bold">$1,250–1,750</td></tr>
+              <tr><td>Architect full pack (CAD integrated)</td><td>1h</td><td>90m</td><td>1h + 1h CAD work</td><td><strong>~4.5h</strong></td><td>$5,000–7,500</td><td class="text-cyan-700 font-bold">$1,100–1,650</td></tr>
+              <tr><td>Display home portfolio</td><td>1h</td><td>90m</td><td>1h</td><td><strong>~3.5h</strong></td><td>$5,000–8,000</td><td class="text-cyan-700 font-bold">$1,400–2,300</td></tr>
+              <tr><td>Construction monthly capture</td><td>30m</td><td>30m</td><td>15m</td><td><strong>~1.5h</strong></td><td>$1,500/mo retainer</td><td class="text-cyan-700 font-bold">$1,000/hr</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout-blue mt-5">
+          <strong class="ink">Travel time + meeting time is real.</strong> Add 30–90 min of travel to every job. Add 1hr for any new-client meeting. Build that into your $/hr calculation. If you're driving 90 min for a $500 job, your real rate is $200/hr not $500/hr.
+        </div>
+      </div>
+
+      <div class="md:col-span-5">
+        <div class="card p-6">
+          <div class="text-xs uppercase font-bold tracking-wider slate">$/hr by job type</div>
+          <h3 class="text-xl font-bold ink mt-1">Where time pays best</h3>
+          <div class="mt-5" style="height:320px;"><canvas id="rateChart"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KIT TOTAL -->
+<section class="navy-bg py-20 relative overflow-hidden">
+  <div class="grain"></div>
+  <div class="max-w-[1240px] mx-auto px-6 relative">
+    <div class="pill pill-dark">09 · Total kit cost</div>
+    <h2 class="serif text-5xl mt-4 text-white">Day 1 cap-ex breakdown (AUD).</h2>
+    <p class="mt-3 text-slate-300 text-lg max-w-[760px]">Real numbers. What you actually spend to start vs scale.</p>
+
+    <div class="grid md:grid-cols-3 gap-6 mt-10">
+
+      <div class="card-dark p-7">
+        <div class="text-xs uppercase font-bold tracking-wider text-cyan-300">SCENARIO A · You have iPhone Pro already</div>
+        <h3 class="text-2xl font-bold text-white mt-2">Total: $260 AUD</h3>
+        <div class="rule-dark my-4"></div>
+        <ul class="text-sm space-y-2 text-slate-300">
+          <li class="flex justify-between"><span>Polycam Pro annual</span><span class="mono text-white">$199</span></li>
+          <li class="flex justify-between"><span>Domain + hosting (yr)</span><span class="mono text-white">$60</span></li>
+          <li class="flex justify-between"><span>Postshot trial (free)</span><span class="mono text-white">$0</span></li>
+          <li class="flex justify-between"><span>SuperSplat (free)</span><span class="mono text-white">$0</span></li>
+        </ul>
+        <div class="rule-dark my-4"></div>
+        <p class="text-xs text-slate-400">Most realistic starting position. You've got the phone. Just need software + portfolio domain. Profitable after 1 paid listing.</p>
+      </div>
+
+      <div class="card-dark p-7" style="border-color:rgba(0,212,255,.35);">
+        <div class="text-xs uppercase font-bold tracking-wider text-cyan-300">SCENARIO B · Mid-scale starter</div>
+        <h3 class="text-2xl font-bold text-white mt-2">Total: ~$1,950 AUD</h3>
+        <div class="rule-dark my-4"></div>
+        <ul class="text-sm space-y-2 text-slate-300">
+          <li class="flex justify-between"><span>iPhone 15 Pro (if buying)</span><span class="mono text-white">~$1,400 (refurb)</span></li>
+          <li class="flex justify-between"><span>Polycam Pro annual</span><span class="mono text-white">$199</span></li>
+          <li class="flex justify-between"><span>Postshot license</span><span class="mono text-white">$300</span></li>
+          <li class="flex justify-between"><span>Domain + hosting (yr)</span><span class="mono text-white">$60</span></li>
+        </ul>
+        <div class="rule-dark my-4"></div>
+        <p class="text-xs text-slate-400">If starting fresh. Pays back after ~2 mid-tier listings or 1 architect project.</p>
+      </div>
+
+      <div class="card-dark p-7">
+        <div class="text-xs uppercase font-bold tracking-wider text-cyan-300">SCENARIO C · Full pro rig</div>
+        <h3 class="text-2xl font-bold text-white mt-2">Total: ~$5,800 AUD</h3>
+        <div class="rule-dark my-4"></div>
+        <ul class="text-sm space-y-2 text-slate-300">
+          <li class="flex justify-between"><span>iPhone 16 Pro Max</span><span class="mono text-white">$2,199</span></li>
+          <li class="flex justify-between"><span>iPad Pro 12.9"</span><span class="mono text-white">$1,899</span></li>
+          <li class="flex justify-between"><span>DJI Mini 4 Pro drone</span><span class="mono text-white">$1,099</span></li>
+          <li class="flex justify-between"><span>DJI Osmo Mobile 6 gimbal</span><span class="mono text-white">$249</span></li>
+          <li class="flex justify-between"><span>Postshot + Polycam Pro</span><span class="mono text-white">$499</span></li>
+          <li class="flex justify-between"><span>Domain + hosting + misc</span><span class="mono text-white">$120</span></li>
+        </ul>
+        <div class="rule-dark my-4"></div>
+        <p class="text-xs text-slate-400">After year 1 revenue justifies it. Pays back after 3 architect projects or 8 premium listings.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="py-12 bg-white border-t border-slate-200">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="grid md:grid-cols-3 gap-8 text-sm">
+      <div>
+        <div class="font-bold ink">Report 03 · Technical Capture Workflow</div>
+        <div class="text-xs slate mt-2 mono">Field manual · prepared May 2026 · keep this open Saturday mornings</div>
+        <div class="text-xs slate mt-4">This report sits alongside <a href="01_realtor_agency_outreach.html" class="text-cyan-700 underline">Report 01 (Realtor)</a> and <a href="02_architect_builder_angle.html" class="text-cyan-700 underline">Report 02 (Architect)</a>.</div>
+      </div>
+      <div>
+        <div class="font-bold ink mb-2">Sources cited</div>
+        <ul class="space-y-1 text-xs slate">
+          <li>· Polyvia3D — Mobile capture guide 2026</li>
+          <li>· James Roha — Student guide to 3DGS capture 2026</li>
+          <li>· Swyvl — Postshot / Polycam / Luma workflow</li>
+          <li>· THE FUTURE 3D — Software comparison 2026</li>
+          <li>· THE FUTURE 3D — Postshot review</li>
+          <li>· PlayCanvas SuperSplat docs + MIT licence</li>
+          <li>· KIRI Engine — comparison of 3D scanner apps</li>
+          <li>· Radiance Fields — Splatking iPhone capture</li>
+        </ul>
+      </div>
+      <div>
+        <div class="font-bold ink mb-2">What's next</div>
+        <ul class="space-y-1 text-xs slate">
+          <li>· Capture your house this weekend</li>
+          <li>· Walk through the SuperSplat editor</li>
+          <li>· Publish your first portfolio splat</li>
+          <li>· Sit with cousin Sunday · pick lead persona</li>
+          <li>· Read Report 01 + 02 for the sales side</li>
+        </ul>
+      </div>
+    </div>
+    <div class="rule my-8"></div>
+    <div class="text-xs slate text-center">Internal venture memo · not for distribution outside Fil + cousin</div>
+  </div>
+</footer>
+
+<script>
+  Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
+  Chart.defaults.font.size = 12;
+  Chart.defaults.color = '#475569';
+
+  new Chart(document.getElementById('timeQuality'),{
+    type:'scatter',
+    data:{
+      datasets:[
+        { label:'Scaniverse (free)', data:[{x:4, y:5.5}], backgroundColor:'#94A3B8', pointRadius:14, pointHoverRadius:18 },
+        { label:'Luma AI (cloud)', data:[{x:5, y:7.5}], backgroundColor:'#7C3AED', pointRadius:14, pointHoverRadius:18 },
+        { label:'Polycam Pro (cloud + LiDAR)', data:[{x:8, y:8}], backgroundColor:'#0284C7', pointRadius:16, pointHoverRadius:20 },
+        { label:'Postshot (desktop, default)', data:[{x:45, y:9}], backgroundColor:'#FFB81C', pointRadius:16, pointHoverRadius:20 },
+        { label:'Postshot (desktop, max tuned)', data:[{x:90, y:9.7}], backgroundColor:'#FF6B35', pointRadius:18, pointHoverRadius:22 }
+      ]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins:{ legend:{ position:'right', labels:{ boxWidth:12, padding:8 } }, tooltip:{ callbacks:{ label:c=>`${c.dataset.label}: ${c.parsed.x}min, quality ${c.parsed.y}/10` } } },
+      scales:{
+        x:{ title:{ display:true, text:'Processing time (min, log-ish)' }, ticks:{ callback:v=>v+'m' }, grid:{ color:'rgba(0,0,0,.05)' }, min:0, max:100 },
+        y:{ title:{ display:true, text:'Output quality (subjective /10)' }, min:4, max:10, grid:{ color:'rgba(0,0,0,.05)' } }
+      }
+    }
+  });
+
+  new Chart(document.getElementById('rateChart'),{
+    type:'bar',
+    data:{
+      labels:['Realtor basic','Realtor premium','Architect site','Architect full','Display home','Construction retainer'],
+      datasets:[{ label:'AUD / hour worked', data:[600, 540, 1500, 1375, 1850, 1000], backgroundColor:['#94A3B8','#94A3B8','#00D4FF','#00D4FF','#FFB81C','#FF6B35'], borderRadius:6 }]
+    },
+    options:{
+      indexAxis:'y', responsive:true, maintainAspectRatio:false,
+      plugins:{ legend:{ display:false }, tooltip:{ callbacks:{ label:c=>'$'+c.parsed.x+'/hr AUD' } } },
+      scales:{
+        x:{ ticks:{ callback:v=>'$'+v }, grid:{ color:'rgba(0,0,0,.05)' } },
+        y:{ grid:{ display:false } }
+      }
+    }
+  });
+</script>
+
+</body>
+</html>

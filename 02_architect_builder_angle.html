@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Report 02 — Architect & Builder Angle (AU) · 3DGS Service Venture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root{
+    --navy:#0A1628; --navy2:#0F1F35; --navy3:#16294A;
+    --cyan:#00D4FF; --cyan2:#3DDFFF; --orange:#FF6B35; --gold:#FFB81C;
+    --paper:#FAFAF7; --paper2:#F2F1EC; --ink:#0F172A; --slate:#475569;
+    --mute:#94A3B8; --line:#E2E8F0; --green:#10B981; --red:#EF4444;
+    --terra:#8B3A1F; --moss:#3F5E3F;
+  }
+  *{ -webkit-font-smoothing:antialiased; }
+  html,body{ background:var(--paper); color:var(--ink); font-family:'Inter',system-ui,sans-serif; }
+  .serif{ font-family:'Instrument Serif',Georgia,serif; font-weight:400; letter-spacing:-0.01em; }
+  .mono{ font-family:'JetBrains Mono',ui-monospace,monospace; }
+  .ink{ color:var(--ink); } .slate{ color:var(--slate); } .mute{ color:var(--mute); }
+  .navy-bg{ background:var(--navy); color:#E6EAF2; }
+  .grad-hero-2{
+    background:
+      radial-gradient(1000px 600px at 90% 0%, rgba(255,184,28,.18), transparent 60%),
+      radial-gradient(900px 600px at 0% 100%, rgba(0,212,255,.16), transparent 60%),
+      linear-gradient(180deg,#0A1628 0%, #0F1F35 60%, #16294A 100%);
+  }
+  .grain::before{
+    content:""; position:absolute; inset:0; pointer-events:none; opacity:.06; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+  .num{ font-variant-numeric: tabular-nums; }
+  .h-headline{ font-family:'Inter',sans-serif; font-weight:900; letter-spacing:-0.03em; line-height:0.95; }
+  .pill{ display:inline-flex; align-items:center; gap:.4rem; padding:.3rem .65rem; border-radius:999px; font-size:.72rem; font-weight:600; letter-spacing:.02em; text-transform:uppercase; }
+  .pill-dark{ background:rgba(255,255,255,.06); color:#9FD9FF; border:1px solid rgba(0,212,255,.25); }
+  .pill-cyan{ background:rgba(0,212,255,.12); color:#0a7ea8; border:1px solid rgba(0,212,255,.35); }
+  .pill-gold{ background:rgba(255,184,28,.14); color:#7a5a0a; border:1px solid rgba(255,184,28,.40); }
+  .pill-orange{ background:rgba(255,107,53,.12); color:#a8420f; border:1px solid rgba(255,107,53,.35); }
+  .pill-green{ background:rgba(16,185,129,.12); color:#0b6e4f; border:1px solid rgba(16,185,129,.35); }
+  .card{ background:#fff; border:1px solid var(--line); border-radius:18px; }
+  .card-dark{ background:linear-gradient(160deg,#0F1F35 0%, #0A1628 100%); border:1px solid rgba(255,255,255,.08); border-radius:18px; color:#E6EAF2; }
+  .stat{ font-feature-settings:"tnum"; font-weight:800; letter-spacing:-0.04em; }
+  .rule{ height:1px; background:linear-gradient(90deg,transparent, rgba(0,0,0,.12), transparent); }
+  .rule-dark{ height:1px; background:linear-gradient(90deg,transparent, rgba(255,255,255,.18), transparent); }
+  .table-clean th{ text-align:left; font-size:.72rem; text-transform:uppercase; letter-spacing:.06em; color:#64748B; font-weight:700; padding:.65rem .8rem; border-bottom:1px solid var(--line); }
+  .table-clean td{ padding:.85rem .8rem; border-bottom:1px solid var(--line); font-size:.92rem; vertical-align:top; }
+  .table-clean tr:last-child td{ border-bottom:0; }
+  .table-clean tr:hover td{ background:#FAFAF7; }
+  .callout{ background:linear-gradient(180deg,#FFF7ED 0%, #FFFBEB 100%); border:1px solid #FED7AA; border-left:4px solid #EA580C; padding:1.2rem 1.4rem; border-radius:12px; }
+  .callout-blue{ background:linear-gradient(180deg,#EFF9FF 0%, #F0F9FF 100%); border:1px solid #BAE6FD; border-left:4px solid #0284C7; padding:1.2rem 1.4rem; border-radius:12px; }
+  .callout-gold{ background:linear-gradient(180deg,#FFFBEB 0%, #FEFCE8 100%); border:1px solid #FDE68A; border-left:4px solid #F59E0B; padding:1.2rem 1.4rem; border-radius:12px; }
+  .callout-dark{ background:linear-gradient(180deg,rgba(255,184,28,.06), rgba(255,184,28,.02)); border:1px solid rgba(255,184,28,.25); border-left:4px solid var(--gold); padding:1.2rem 1.4rem; border-radius:12px; color:#E6EAF2; }
+  .glow{ box-shadow: 0 0 0 1px rgba(255,184,28,.2), 0 10px 40px -10px rgba(255,184,28,.25); }
+  .kbd{ font-family:'JetBrains Mono',monospace; font-size:.78rem; padding:2px 6px; background:#0F172A; color:#E2E8F0; border-radius:4px; }
+  .marker{ display:inline-block; width:8px; height:8px; border-radius:2px; margin-right:.5rem; vertical-align:middle; }
+  .grad-text{ background:linear-gradient(90deg,#FFD884 0%, #FFE7C7 50%, #C9F2FF 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .gridlines{ background-image:linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 24px 24px; }
+  .persona-card{ background:#fff; border:1px solid var(--line); border-radius:18px; padding:1.6rem; position:relative; overflow:hidden; }
+  .persona-card .accent{ position:absolute; top:0; left:0; right:0; height:4px; }
+  .step-num{ width:32px; height:32px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px; }
+  @media print{
+    .no-print{ display:none !important; }
+    body{ background:#fff; }
+    .navy-bg, .card-dark, .grad-hero-2{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .page-break{ break-before:page; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="no-print sticky top-0 z-50 backdrop-blur bg-white/80 border-b border-slate-200">
+  <div class="max-w-[1240px] mx-auto px-6 h-14 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-7 h-7 rounded-md flex items-center justify-center" style="background:var(--navy);">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="6" cy="6" r="3" fill="#00D4FF"/><circle cx="17" cy="9" r="4" fill="#FF6B35"/><circle cx="10" cy="17" r="3.5" fill="#FFB81C"/></svg>
+      </div>
+      <div class="text-sm font-bold tracking-tight">3DGS Service Venture · AU</div>
+      <span class="pill pill-gold">Report 02 / 03</span>
+    </div>
+    <div class="flex items-center gap-1 text-sm">
+      <a href="index.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 text-slate-600">Index</a>
+      <a href="01_realtor_agency_outreach.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 text-slate-600">Realtor</a>
+      <a href="02_architect_builder_angle.html" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white">Architect</a>
+      <a href="03_technical_capture_workflow.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 text-slate-600">Workflow</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="grad-hero-2 text-white relative overflow-hidden">
+  <div class="grain"></div>
+  <div class="absolute inset-0 gridlines opacity-30 pointer-events-none"></div>
+  <div class="max-w-[1240px] mx-auto px-6 pt-16 pb-20 relative">
+    <div class="pill pill-dark mb-6" style="border-color:rgba(255,184,28,.35); color:#FFE7A8;"><span>★ Strategic recommendation</span><span>·</span><span>Higher margin · longer moat</span></div>
+    <h1 class="h-headline text-5xl md:text-7xl text-white max-w-[940px]">The architect &amp; builder lane.</h1>
+    <h2 class="serif text-3xl md:text-5xl mt-4 grad-text max-w-[940px]">Lower volume. Higher margin. Doesn't commoditise.</h2>
+    <p class="mt-7 text-lg md:text-xl text-slate-300 max-w-[780px] leading-relaxed">
+      Realtors are the obvious 3DGS market. Architects, custom builders, project home builders, and off-the-plan
+      apartment developers are the better one. Bigger tickets, longer relationships, harder to commoditise,
+      and the workflow gap is real — 3DGS site capture feeding photoreal pre-build visualisation doesn't exist
+      at scale in Australia yet.
+    </p>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12">
+      <div class="card-dark p-5" style="border-color:rgba(255,184,28,.18);">
+        <div class="text-xs font-semibold tracking-wider uppercase" style="color:#FFD27A;">Project ticket size</div>
+        <div class="stat text-4xl mt-2">$3–15K</div>
+        <div class="text-xs text-slate-400 mt-1">per project · vs $500–1,500 realtor listing</div>
+      </div>
+      <div class="card-dark p-5" style="border-color:rgba(255,184,28,.18);">
+        <div class="text-xs font-semibold tracking-wider uppercase" style="color:#FFD27A;">AIA members AU</div>
+        <div class="stat text-4xl mt-2">14,500</div>
+        <div class="text-xs text-slate-400 mt-1">Architects · plus ~5K+ BDAA building designers</div>
+      </div>
+      <div class="card-dark p-5" style="border-color:rgba(255,184,28,.18);">
+        <div class="text-xs font-semibold tracking-wider uppercase" style="color:#FFD27A;">KDR share AU</div>
+        <div class="stat text-4xl mt-2">19.2%</div>
+        <div class="text-xs text-slate-400 mt-1">of all dwelling approvals · 2019–2025</div>
+      </div>
+      <div class="card-dark p-5" style="border-color:rgba(255,184,28,.18);">
+        <div class="text-xs font-semibold tracking-wider uppercase" style="color:#FFD27A;">Build timeline</div>
+        <div class="stat text-4xl mt-2">12–15mo</div>
+        <div class="text-xs text-slate-400 mt-1">Many billing touchpoints per project</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY THIS BEATS REALTORS -->
+<section class="py-20 bg-white">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="pill pill-gold">01 · Why this beats the realtor lane</div>
+    <h2 class="serif text-5xl mt-4 ink">Five reasons we should lead with builders.</h2>
+
+    <div class="grid md:grid-cols-12 gap-8 mt-10">
+      <div class="md:col-span-7">
+        <div class="card overflow-hidden">
+          <table class="w-full table-clean">
+            <thead>
+              <tr><th>Dimension</th><th>Realtor lane</th><th>Architect / builder lane</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong class="ink">Ticket per project</strong></td>
+                <td>$500 – $1,500 / listing</td>
+                <td><strong style="color:#0b6e4f;">$3,000 – $15,000</strong> / project</td>
+              </tr>
+              <tr>
+                <td><strong class="ink">Decision speed</strong></td>
+                <td>Days–weeks · multiple stakeholders</td>
+                <td>One conversation with the principal architect or marketing manager</td>
+              </tr>
+              <tr>
+                <td><strong class="ink">Repeat rate</strong></td>
+                <td>One listing per home, then over</td>
+                <td>Every project, every quarter, ongoing</td>
+              </tr>
+              <tr>
+                <td><strong class="ink">Existing budget line</strong></td>
+                <td>Squeezed into VPA · vendor scrutinises</td>
+                <td>Marketing line · already $50–250K/yr at mid-large builder</td>
+              </tr>
+              <tr>
+                <td><strong class="ink">Competition (AU)</strong></td>
+                <td>Heavy · Domain, BoxBrownie, Little Hinges, Matterport</td>
+                <td>Almost none doing 3DGS-into-UE5/Twinmotion at scale</td>
+              </tr>
+              <tr>
+                <td><strong class="ink">Commoditisation risk (24mo)</strong></td>
+                <td>High · platforms ship native 3D</td>
+                <td>Low · workflow is bespoke per architect/builder</td>
+              </tr>
+              <tr>
+                <td><strong class="ink">Margin per hour worked</strong></td>
+                <td>$100–250/hr</td>
+                <td><strong style="color:#0b6e4f;">$300–800/hr</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="md:col-span-5">
+        <div class="callout-gold">
+          <div class="font-bold ink text-lg mb-2">The strategic frame</div>
+          <p class="text-slate slate text-sm leading-relaxed">
+            Realtor work is <strong>cashflow</strong>. Architect work is <strong>compounding moat</strong>.
+            One architect contact → 8 projects/year → introductions to their builder + landscape architect +
+            interior designer + property developer clients. The relationship is the asset.
+          </p>
+        </div>
+        <div class="card p-6 mt-4">
+          <div class="text-xs uppercase font-bold tracking-wider slate">Hours per dollar comparison</div>
+          <h3 class="text-xl font-bold ink mt-1">Where your time actually pays</h3>
+          <div class="mt-5" style="height:240px;"><canvas id="hourRate"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE WORKFLOW -->
+<section class="navy-bg py-20 relative overflow-hidden">
+  <div class="grain"></div>
+  <div class="max-w-[1240px] mx-auto px-6 relative">
+    <div class="pill pill-dark" style="border-color:rgba(255,184,28,.35); color:#FFE7A8;">02 · The workflow that doesn't exist at scale yet</div>
+    <h2 class="serif text-5xl mt-4 text-white">Photoreal site context → unbuilt house dropped in.</h2>
+    <p class="mt-3 text-slate-300 text-lg max-w-[760px]">This is the move that turns 3DGS from "fancier tour tech" into a category-creating offer for the Australian building industry.</p>
+
+    <div class="mt-12 grid md:grid-cols-5 gap-4">
+
+      <div class="card-dark p-6">
+        <div class="step-num" style="background:#00D4FF; color:#000;">1</div>
+        <h4 class="font-bold mt-4 text-white">Site scan</h4>
+        <p class="text-xs text-slate-400 mt-2">You walk the empty block, neighbours, streetscape, fence lines, trees, slope, sun angle. iPhone Pro + LiDAR. 20–40 min.</p>
+        <div class="mt-3 text-xs mono" style="color:#9FD9FF;">~30 min on-site</div>
+      </div>
+
+      <div class="card-dark p-6">
+        <div class="step-num" style="background:#3DDFFF; color:#000;">2</div>
+        <h4 class="font-bold mt-4 text-white">Process to .splat</h4>
+        <p class="text-xs text-slate-400 mt-2">Polycam cloud (5–10 min) or Postshot desktop (30–90 min, higher quality). Output: web-ready Gaussian Splat scene.</p>
+        <div class="mt-3 text-xs mono" style="color:#9FD9FF;">~45 min compute</div>
+      </div>
+
+      <div class="card-dark p-6">
+        <div class="step-num" style="background:#FFB81C; color:#000;">3</div>
+        <h4 class="font-bold mt-4 text-white">Hand to architect</h4>
+        <p class="text-xs text-slate-400 mt-2">Architect imports the splat into <span class="kbd">Twinmotion</span> or <span class="kbd">Unreal Engine 5.6+</span> — both have <strong>native 3DGS import</strong> shipped 2025.</p>
+        <div class="mt-3 text-xs mono" style="color:#FFE7A8;">native import 2025</div>
+      </div>
+
+      <div class="card-dark p-6">
+        <div class="step-num" style="background:#FF6B35; color:#fff;">4</div>
+        <h4 class="font-bold mt-4 text-white">Drop in the unbuilt house</h4>
+        <p class="text-xs text-slate-400 mt-2">Architect's <span class="kbd">Revit</span> / <span class="kbd">ArchiCAD</span> / <span class="kbd">SketchUp</span> model is positioned inside the splat. Real sun, real shadows from real neighbouring trees.</p>
+        <div class="mt-3 text-xs mono" style="color:#FFE7A8;">CAD → photoreal</div>
+      </div>
+
+      <div class="card-dark p-6">
+        <div class="step-num" style="background:#EF4444; color:#fff;">5</div>
+        <h4 class="font-bold mt-4 text-white">Client walkthrough</h4>
+        <p class="text-xs text-slate-400 mt-2">Client walks through their unbuilt house ON the actual site, with the actual neighbour's gum tree casting actual shadow on the actual driveway. Sale closes.</p>
+        <div class="mt-3 text-xs mono" style="color:#FFE7A8;">conversion event</div>
+      </div>
+
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6 mt-10">
+      <div class="callout-dark">
+        <div class="font-bold text-white mb-2">What every architect shows clients TODAY</div>
+        <ul class="space-y-1 text-sm text-slate-300">
+          <li>· Flat 2D PDF renders (looks fake, no site context)</li>
+          <li>· Basic Lumion / Twinmotion render with generic background trees</li>
+          <li>· 3D printed model at scale (impressive but static)</li>
+          <li>· Expensive bespoke VR walkthrough ($10–30K, slow turnaround)</li>
+        </ul>
+      </div>
+      <div class="callout-dark" style="border-color:rgba(255,184,28,.35);">
+        <div class="font-bold text-white mb-2">What you let them show TOMORROW</div>
+        <ul class="space-y-1 text-sm text-slate-300">
+          <li>★ Their CAD model dropped into a photoreal scan of the actual block</li>
+          <li>★ Client walks through it on iPad in the architect's office</li>
+          <li>★ Same scene exported to web link they can show their family that night</li>
+          <li>★ Updated every design revision in 1–2 days</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-10 card-dark p-7">
+      <div class="text-xs uppercase tracking-wider font-bold" style="color:#FFD27A;">Tools the architect already pays for (= zero adoption friction)</div>
+      <div class="grid md:grid-cols-4 gap-4 mt-4 text-sm">
+        <div><div class="font-bold text-white">Revit (Autodesk)</div><div class="text-slate-400 text-xs mt-1">Dominant in mid-large AU practices</div></div>
+        <div><div class="font-bold text-white">ArchiCAD</div><div class="text-slate-400 text-xs mt-1">Common in residential boutiques</div></div>
+        <div><div class="font-bold text-white">SketchUp</div><div class="text-slate-400 text-xs mt-1">Almost universal for early concept</div></div>
+        <div><div class="font-bold text-white">Twinmotion (free) / UE 5.6+</div><div class="text-slate-400 text-xs mt-1">Both ship native 3DGS import 2025</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AU LANDSCAPE -->
+<section class="py-20" style="background:var(--paper2);">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="pill pill-cyan">03 · The Australian buyer landscape</div>
+    <h2 class="serif text-5xl mt-4 ink">Four buyer types. Four pitches.</h2>
+    <p class="mt-3 text-lg slate max-w-[760px]">Don't pitch "architects" as one segment. Four very different decision-makers, four different pricing levels, four different sales motions.</p>
+
+    <div class="mt-10 grid md:grid-cols-2 gap-6">
+
+      <!-- Persona 1 -->
+      <div class="persona-card">
+        <div class="accent" style="background:linear-gradient(90deg,#00D4FF,#3DDFFF);"></div>
+        <div class="flex justify-between items-start mb-4">
+          <div>
+            <div class="pill pill-cyan">A · Custom residential architect</div>
+            <h3 class="text-2xl font-bold mt-3 ink">"Suzy from Suzy Architects"</h3>
+          </div>
+          <div class="text-right">
+            <div class="text-xs uppercase font-bold tracking-wider slate">Ticket</div>
+            <div class="font-bold ink text-lg">$2.5–5K</div>
+            <div class="text-xs slate">per project</div>
+          </div>
+        </div>
+        <p class="text-sm slate leading-relaxed">Small studio, 3–15 staff, $1.5M–8M build budgets. Owner-operator design lead. Personally signs off all client deliverables. Hates Lumion renders. Loves craft. Reads Architecture AU.</p>
+        <div class="rule my-4"></div>
+        <div class="grid grid-cols-2 gap-3 text-xs">
+          <div><div class="font-bold slate uppercase">Where to find</div><div class="ink mt-1">Architecture AU listings, AIA member directory, Houzz Pro, Instagram (#sydneyarchitect, #melbournearchitect)</div></div>
+          <div><div class="font-bold slate uppercase">Pitch frame</div><div class="ink mt-1">"Pay me $3K per project, I scan the site, you import into your existing Twinmotion — your client presentation is unbeatable"</div></div>
+        </div>
+        <div class="mt-4 p-3 rounded-lg bg-cyan-50 border border-cyan-200 text-xs slate">
+          <strong>Volume:</strong> 8–15 projects/yr per architect · capture 5 architects = 40–75 projects/yr = $120–375K
+        </div>
+      </div>
+
+      <!-- Persona 2 -->
+      <div class="persona-card">
+        <div class="accent" style="background:linear-gradient(90deg,#FFB81C,#FF6B35);"></div>
+        <div class="flex justify-between items-start mb-4">
+          <div>
+            <div class="pill pill-gold">B · Project home builder (volume)</div>
+            <h3 class="text-2xl font-bold mt-3 ink">"Metricon · Coral · Henley"</h3>
+          </div>
+          <div class="text-right">
+            <div class="text-xs uppercase font-bold tracking-wider slate">Ticket</div>
+            <div class="font-bold ink text-lg">$5–15K</div>
+            <div class="text-xs slate">per display home</div>
+          </div>
+        </div>
+        <p class="text-sm slate leading-relaxed">Largest residential builders in AU. Metricon is HIA #1 ten years running. Maintain physical display home villages (Coral has 31 in QLD, Brighton 29, Metricon 27). Each display home costs $50K–200K/yr to maintain.</p>
+        <div class="rule my-4"></div>
+        <div class="grid grid-cols-2 gap-3 text-xs">
+          <div><div class="font-bold slate uppercase">Decision maker</div><div class="ink mt-1">Marketing Director / Digital Lead at head office. Not designers. Not architects.</div></div>
+          <div><div class="font-bold slate uppercase">Pitch frame</div><div class="ink mt-1">"Scan ONCE per display home design. Swap façade and interior options digitally. Show every variation without building 50 display villages."</div></div>
+        </div>
+        <div class="mt-4 p-3 rounded-lg" style="background:#FFFBEB; border:1px solid #FDE68A; color:#7a5a0a;">
+          <strong>The unlock:</strong> ONE Metricon contract = 30+ display home designs × $5K = $150K. Plus annual refresh retainer.
+        </div>
+      </div>
+
+      <!-- Persona 3 -->
+      <div class="persona-card">
+        <div class="accent" style="background:linear-gradient(90deg,#FF6B35,#EF4444);"></div>
+        <div class="flex justify-between items-start mb-4">
+          <div>
+            <div class="pill pill-orange">C · Off-the-plan apartment developer</div>
+            <h3 class="text-2xl font-bold mt-3 ink">"Mirvac · Lendlease · Stockland"</h3>
+          </div>
+          <div class="text-right">
+            <div class="text-xs uppercase font-bold tracking-wider slate">Ticket</div>
+            <div class="font-bold ink text-lg">$10–30K</div>
+            <div class="text-xs slate">per phase</div>
+          </div>
+        </div>
+        <p class="text-sm slate leading-relaxed">Major developers selling apartments before they exist. Spend $5–20M per project on marketing. Display suites cost $200K–$2M to build. Marketing + sales are months ahead of construction.</p>
+        <div class="rule my-4"></div>
+        <div class="grid grid-cols-2 gap-3 text-xs">
+          <div><div class="font-bold slate uppercase">Decision maker</div><div class="ink mt-1">Head of Marketing · Sales Director · Display Suite Manager · Diva Works-type fit-out agency</div></div>
+          <div><div class="font-bold slate uppercase">Pitch frame</div><div class="ink mt-1">"Capture the construction site monthly. Buyers walking through your display suite can see THIS week's site progress, not a 2-year-old artist render."</div></div>
+        </div>
+        <div class="mt-4 p-3 rounded-lg" style="background:#FFF7ED; border:1px solid #FED7AA; color:#a8420f;">
+          <strong>Recurring revenue:</strong> Monthly site capture retainer $1.5K–3K/mo per project × multi-year build = $40–120K per project over its lifecycle.
+        </div>
+      </div>
+
+      <!-- Persona 4 -->
+      <div class="persona-card">
+        <div class="accent" style="background:linear-gradient(90deg,#3F5E3F,#8B3A1F);"></div>
+        <div class="flex justify-between items-start mb-4">
+          <div>
+            <div class="pill pill-green">D · KDR custom builder / building designer</div>
+            <h3 class="text-2xl font-bold mt-3 ink">"BDAA member · suburban specialist"</h3>
+          </div>
+          <div class="text-right">
+            <div class="text-xs uppercase font-bold tracking-wider slate">Ticket</div>
+            <div class="font-bold ink text-lg">$1.5–3.5K</div>
+            <div class="text-xs slate">per project</div>
+          </div>
+        </div>
+        <p class="text-sm slate leading-relaxed">Knockdown-rebuild specialist. Sydney $480–900K builds, Melbourne $400K–1.5M. Vendor is emotional (lived on the block for 20 years). 19.2% of AU dwelling approvals are KDR. Build timeline 12–15 months.</p>
+        <div class="rule my-4"></div>
+        <div class="grid grid-cols-2 gap-3 text-xs">
+          <div><div class="font-bold slate uppercase">Decision maker</div><div class="ink mt-1">Builder owner-operator · Building designer · Sales rep</div></div>
+          <div><div class="font-bold slate uppercase">Pitch frame</div><div class="ink mt-1">"Scan the existing house AND the new design dropped in. Vendor sees the goodbye + hello in one walkthrough. Closes them on the build."</div></div>
+        </div>
+        <div class="mt-4 p-3 rounded-lg" style="background:#F7F5F0; border:1px solid #D6D3D1; color:#3F5E3F;">
+          <strong>Bonus:</strong> Builder pays for site scan + final-stage progress scan = 2 paid touchpoints per project. 30 projects/yr per builder relationship.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TOP BUILDERS / TARGET LIST -->
+<section class="py-20 bg-white">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="pill pill-gold">04 · The specific target list</div>
+    <h2 class="serif text-5xl mt-4 ink">Top 12 Australian builders, ranked by display home pipeline.</h2>
+    <p class="mt-3 text-lg slate max-w-[760px]">Source: HIA Housing 100 + ProductReview AU + OpenLot Australia 2026 rankings. QLD display home count shown — strong proxy for marketing budget.</p>
+
+    <div class="grid md:grid-cols-12 gap-6 mt-10">
+      <div class="md:col-span-7 card overflow-hidden">
+        <table class="w-full table-clean">
+          <thead>
+            <tr><th>Builder</th><th>Founded</th><th>QLD display homes</th><th>National scale</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong class="ink">Metricon Homes</strong></td><td>1976</td><td>27</td><td>HIA #1 ten consecutive years · widest design library in AU</td></tr>
+            <tr><td><strong class="ink">Coral Homes</strong></td><td>1990</td><td><span class="font-bold">31</span></td><td>QLD leader · expanding NSW</td></tr>
+            <tr><td><strong class="ink">Brighton Homes</strong></td><td>2009</td><td>29</td><td>QLD/NSW focus · premium-leaning project</td></tr>
+            <tr><td><strong class="ink">Burbank Homes</strong></td><td>1983</td><td>15</td><td>VIC focus · affordable functional design</td></tr>
+            <tr><td><strong class="ink">Simonds Homes</strong></td><td>1949</td><td>15</td><td>One of AU's oldest · VIC volume</td></tr>
+            <tr><td><strong class="ink">Henley Homes</strong></td><td>1989</td><td>—</td><td>VIC focus · energy efficiency premium</td></tr>
+            <tr><td><strong class="ink">Carlisle Homes</strong></td><td>2002</td><td>—</td><td>VIC · marketing-strong KDR division</td></tr>
+            <tr><td><strong class="ink">Porter Davis (in admin)</strong></td><td>—</td><td>—</td><td>Skip — collapsed 2023, ongoing wind-down</td></tr>
+            <tr><td><strong class="ink">Carmel Homes</strong></td><td>—</td><td>—</td><td>Melbourne KDR specialist</td></tr>
+            <tr><td><strong class="ink">8 Homes</strong></td><td>—</td><td>—</td><td>Melbourne KDR boutique</td></tr>
+            <tr><td><strong class="ink">Xircon Homes</strong></td><td>—</td><td>—</td><td>Melbourne custom · high-end KDR</td></tr>
+            <tr><td><strong class="ink">Varcon</strong></td><td>—</td><td>—</td><td>Melbourne KDR · medium-volume</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="md:col-span-5">
+        <div class="card p-6 mb-4">
+          <div class="text-xs uppercase tracking-wider font-bold slate">Display home builder weighting · QLD 2026</div>
+          <h3 class="text-lg font-bold ink mt-1">Why we pitch builders by display home count</h3>
+          <div class="mt-4" style="height:260px;"><canvas id="builderBar"></canvas></div>
+        </div>
+        <div class="callout">
+          <div class="font-bold ink mb-1">Why display home count matters</div>
+          <p class="text-sm slate">Each physical display home costs $50K–$200K/yr to maintain + occupy land. A builder showing 30 display designs is paying $1.5M–$6M/yr just to keep them open. <strong>3DGS replaces 5–15 of those with digital walkthroughs.</strong> That's the savings narrative your pitch leans on.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout-gold mt-8">
+      <div class="font-bold ink text-lg">Off-the-plan apartment developer target list</div>
+      <div class="grid md:grid-cols-5 gap-4 mt-3 text-sm">
+        <div><div class="font-bold ink">Mirvac</div><div class="text-xs slate">ASX-listed · large mixed-use, "amenity-first" Melbourne</div></div>
+        <div><div class="font-bold ink">Lendlease</div><div class="text-xs slate">Global · master-planned communities</div></div>
+        <div><div class="font-bold ink">Stockland</div><div class="text-xs slate">Retirement + masterplanned · Stockland Aura</div></div>
+        <div><div class="font-bold ink">Frasers Property</div><div class="text-xs slate">Sydney mid-density</div></div>
+        <div><div class="font-bold ink">Billbergia</div><div class="text-xs slate">2026 #1 per industry list · NSW focus</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KDR MARKET SIZING -->
+<section class="py-20" style="background:var(--paper2);">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="pill pill-cyan">05 · KDR market sizing</div>
+    <h2 class="serif text-5xl mt-4 ink">Knockdown-rebuild is the volume builder lane.</h2>
+
+    <div class="grid md:grid-cols-12 gap-8 mt-10">
+      <div class="md:col-span-5">
+        <div class="card p-6">
+          <div class="text-xs uppercase font-bold tracking-wider slate">KDR share of dwelling approvals</div>
+          <div class="stat text-7xl ink mt-2">19.2<span class="text-3xl mute">%</span></div>
+          <div class="text-sm slate mt-1">All AU dwelling approvals · July 2019 – June 2025</div>
+          <div class="rule my-5"></div>
+          <p class="text-sm slate">Translation: 1 in 5 new homes built in Australia is a knockdown-rebuild. Sydney/Melbourne middle-ring is where the volume sits. Vendors are emotional, builders need every closing tool they can get.</p>
+        </div>
+      </div>
+      <div class="md:col-span-7">
+        <div class="card p-6">
+          <div class="text-xs uppercase font-bold tracking-wider slate">KDR cost range by market</div>
+          <div class="grid md:grid-cols-2 gap-6 mt-4">
+            <div>
+              <div class="font-bold ink text-lg">Sydney KDR</div>
+              <div class="num text-2xl font-bold ink mt-1">$480K – $900K+</div>
+              <div class="text-xs slate">Standard to mid-range build</div>
+              <div class="rule my-3"></div>
+              <div class="text-xs slate">Demand drivers: limited land · rising prices · "improve in place" instead of move suburb</div>
+            </div>
+            <div>
+              <div class="font-bold ink text-lg">Melbourne KDR</div>
+              <div class="num text-2xl font-bold ink mt-1">$400K – $1.5M+</div>
+              <div class="text-xs slate">$2,100–$3,900 per m² standard · $5K+/m² premium</div>
+              <div class="rule my-3"></div>
+              <div class="text-xs slate">Demand drivers: scarce inner-suburb land · unlocking existing block value · 12–15 mo build timeline</div>
+            </div>
+          </div>
+          <div class="callout-blue mt-6">
+            <div class="font-bold ink mb-1">Why KDR is your best persona-D play</div>
+            <p class="text-sm slate">Every KDR project needs (a) site capture of the existing house BEFORE demolition (sentimental + legal record), (b) ongoing progress capture during 12–15mo build, (c) handover capture for portfolio. <strong>Three paid touchpoints per project</strong>, at $1.5K–3.5K each. 30 KDR/yr per medium builder = $130–315K per builder relationship.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING MODELS -->
+<section class="navy-bg py-20 relative overflow-hidden">
+  <div class="grain"></div>
+  <div class="max-w-[1240px] mx-auto px-6 relative">
+    <div class="pill pill-dark" style="border-color:rgba(255,184,28,.35); color:#FFE7A8;">06 · Pricing models</div>
+    <h2 class="serif text-5xl mt-4 text-white">Pricing menu for the architect / builder lane.</h2>
+    <p class="mt-3 text-slate-300 text-lg max-w-[760px]">Project-based for first contact. Retainer for the second. Per-stage for the long ones.</p>
+
+    <div class="grid md:grid-cols-3 gap-6 mt-10">
+
+      <div class="card-dark p-7">
+        <div class="text-xs uppercase font-bold tracking-wider" style="color:#FFD27A;">Tier 1 — Site context only</div>
+        <h3 class="text-3xl font-bold text-white mt-2">$1,500 – $3,000</h3>
+        <p class="text-sm text-slate-400 mt-3">One-off site scan, delivered as .splat + .ply files for the architect's Twinmotion / UE / Blender. No render, no walkthrough video.</p>
+        <div class="rule-dark my-5"></div>
+        <div class="text-xs uppercase font-bold tracking-wider" style="color:#9FD9FF;">Best for</div>
+        <p class="text-sm text-slate-300 mt-1">Custom residential architects who'll do their own render work · KDR builders with internal viz teams</p>
+        <div class="rule-dark my-5"></div>
+        <ul class="text-xs space-y-2 text-slate-300">
+          <li>· 30–45 min on-site capture</li>
+          <li>· Postshot processed (highest quality)</li>
+          <li>· 2 file formats delivered</li>
+          <li>· 48-hour turnaround</li>
+        </ul>
+      </div>
+
+      <div class="card-dark p-7" style="border-color:rgba(255,184,28,.35); box-shadow: 0 0 0 1px rgba(255,184,28,.2), 0 10px 40px -10px rgba(255,184,28,.25);">
+        <div class="flex justify-between items-start">
+          <div>
+            <div class="text-xs uppercase font-bold tracking-wider" style="color:#FFD27A;">Tier 2 — Full presentation pack</div>
+            <h3 class="text-3xl font-bold text-white mt-2">$3,500 – $7,500</h3>
+          </div>
+          <div class="pill pill-gold">⭐ Best margin</div>
+        </div>
+        <p class="text-sm text-slate-400 mt-3">Site scan + CAD model integration + camera-tour video + web-embed link. Architect hands the link to client; client walks through unbuilt house in browser.</p>
+        <div class="rule-dark my-5"></div>
+        <div class="text-xs uppercase font-bold tracking-wider" style="color:#9FD9FF;">Best for</div>
+        <p class="text-sm text-slate-300 mt-1">Project home builders selling specific design × site combinations · KDR builders pitching premium vendor</p>
+        <div class="rule-dark my-5"></div>
+        <ul class="text-xs space-y-2 text-slate-300">
+          <li>· Site capture + neighbour streetscape</li>
+          <li>· Imports architect's CAD model into the splat</li>
+          <li>· 60-second flythrough video for socials</li>
+          <li>· Hosted web link valid 12 months</li>
+          <li>· One revision included</li>
+        </ul>
+      </div>
+
+      <div class="card-dark p-7">
+        <div class="text-xs uppercase font-bold tracking-wider" style="color:#FFD27A;">Tier 3 — Progress + handover</div>
+        <h3 class="text-3xl font-bold text-white mt-2">$8,000 – $15,000</h3>
+        <p class="text-sm text-slate-400 mt-3">Multi-stage capture across the build lifecycle. Site → design → mid-build → handover. Becomes a permanent portfolio asset for builder + handover gift for client.</p>
+        <div class="rule-dark my-5"></div>
+        <div class="text-xs uppercase font-bold tracking-wider" style="color:#9FD9FF;">Best for</div>
+        <p class="text-sm text-slate-300 mt-1">Premium custom builders · luxury KDR · off-the-plan apartment developers · masterplanned community sales offices</p>
+        <div class="rule-dark my-5"></div>
+        <ul class="text-xs space-y-2 text-slate-300">
+          <li>· 4 scheduled site captures over 12–15 months</li>
+          <li>· All deliverables hosted</li>
+          <li>· Final builder portfolio bundle</li>
+          <li>· Monthly upload schedule</li>
+          <li>· Three revisions across stages</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- RETAINER -->
+    <div class="card-dark p-8 mt-8" style="border-color:rgba(0,212,255,.35);">
+      <div class="grid md:grid-cols-12 gap-8 items-center">
+        <div class="md:col-span-7">
+          <div class="pill pill-dark">Retainer · the sticky model</div>
+          <h3 class="text-3xl font-bold text-white mt-3">"All your projects, every quarter, capped at 12."</h3>
+          <p class="mt-4 text-slate-300 leading-relaxed">
+            After the first project lands and the architect/builder loves the workflow, flip them to a retainer.
+            Monthly fee covers up to 12 projects/year (most won't max it).
+            The relationship becomes recurring; you stop selling each time.
+          </p>
+        </div>
+        <div class="md:col-span-5 grid grid-cols-2 gap-4">
+          <div class="text-center p-5 rounded-xl" style="background:rgba(0,212,255,.06); border:1px solid rgba(0,212,255,.18);">
+            <div class="text-xs uppercase tracking-wider font-bold" style="color:#9FD9FF;">Custom architect</div>
+            <div class="stat text-3xl text-white mt-1">$2,500/mo</div>
+            <div class="text-xs text-slate-400 mt-1">~8 projects/yr</div>
+          </div>
+          <div class="text-center p-5 rounded-xl" style="background:rgba(255,184,28,.06); border:1px solid rgba(255,184,28,.25);">
+            <div class="text-xs uppercase tracking-wider font-bold" style="color:#FFD27A;">Volume builder</div>
+            <div class="stat text-3xl text-white mt-1">$6,500/mo</div>
+            <div class="text-xs text-slate-400 mt-1">~30 captures/yr</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUTREACH PLAN -->
+<section class="py-20 bg-white">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="pill pill-gold">07 · Outreach plan</div>
+    <h2 class="serif text-5xl mt-4 ink">How to actually land your first 5 architect/builder clients.</h2>
+    <p class="mt-3 text-lg slate max-w-[760px]">Architect lane sells different to realtors. No cold-call. Relationship-led. Portfolio-first.</p>
+
+    <div class="grid md:grid-cols-2 gap-8 mt-12">
+
+      <div class="card p-7">
+        <div class="pill pill-cyan mb-3">Stage 1 · Build undeniable portfolio</div>
+        <h3 class="text-xl font-bold ink">3 hero captures, free, before any pitch.</h3>
+        <ul class="mt-4 space-y-2 text-sm slate">
+          <li>1. Scan ONE architect's recently completed project pro-bono. Pick a project that's already been photographed for magazines. Offer rights to use it on their website + your portfolio.</li>
+          <li>2. Scan ONE empty inner-city block in Sydney/Melb that's about to be developed. Show how a generic 3-bed render drops into the real site.</li>
+          <li>3. Scan ONE display home in QLD/VIC project home village. Demonstrate the "swap façade" workflow even if just static stills.</li>
+        </ul>
+        <div class="callout-blue mt-4 text-sm">
+          <strong>Why pro-bono first:</strong> Architects only refer to people whose work they trust. One free capture of a portfolio-grade project gets you the credibility for 10 paid pitches.
+        </div>
+      </div>
+
+      <div class="card p-7">
+        <div class="pill pill-gold mb-3">Stage 2 · Get on the architect dinner circuit</div>
+        <h3 class="text-xl font-bold ink">Where AU architects actually meet.</h3>
+        <ul class="mt-4 space-y-2 text-sm slate">
+          <li>· <strong>AIA local chapter events</strong> — every state has monthly events. ~$50/event guest fee. Bring a 12.9" iPad with your portfolio loaded.</li>
+          <li>· <strong>National Architecture Conference</strong> (annual, AIA) — primary networking moment</li>
+          <li>· <strong>Sherman Centre for Culture and Ideas</strong> (Sydney) — design events, architect-heavy</li>
+          <li>· <strong>OPEN HOUSE events</strong> in Sydney, Melbourne, Brisbane, Perth, Adelaide — annual architecture open-day, every architect attends</li>
+          <li>· <strong>BDAA events</strong> — for building designers (~5K+ AU members)</li>
+          <li>· <strong>Houzz Pro AU</strong> — directory + community for residential design</li>
+          <li>· <strong>Instagram</strong> — surprisingly load-bearing. #sydneyarchitect, #melbournearchitect, #residentialdesignau — DM with a free splat link</li>
+        </ul>
+      </div>
+
+      <div class="card p-7">
+        <div class="pill pill-orange mb-3">Stage 3 · The first pitch meeting</div>
+        <h3 class="text-xl font-bold ink">30-minute architect coffee meeting structure.</h3>
+        <ul class="mt-4 space-y-2 text-sm slate">
+          <li><strong>Min 0–5:</strong> No pitching. Ask about their current project pipeline. What did they show last client?</li>
+          <li><strong>Min 5–10:</strong> Show your portfolio splat on iPad. Hand it over. Let them touch.</li>
+          <li><strong>Min 10–20:</strong> Show the workflow: "I send you the splat as a .ply file. You import to Twinmotion. Your CAD model drops in. Here, look at this example."</li>
+          <li><strong>Min 20–25:</strong> Pricing — be specific, not coy. "$2,500 site context. $5K full presentation. Retainer $2,500/mo if you want to use it across all projects."</li>
+          <li><strong>Min 25–30:</strong> The ask. "Got any active site you want me to scan this week for free? See if the workflow fits."</li>
+        </ul>
+      </div>
+
+      <div class="card p-7">
+        <div class="pill pill-green mb-3">Stage 4 · The builder pitch (different)</div>
+        <h3 class="text-xl font-bold ink">Selling to Metricon / Coral / Mirvac.</h3>
+        <ul class="mt-4 space-y-2 text-sm slate">
+          <li><strong>Decision maker:</strong> Marketing Director or Digital/Innovation Lead at head office. NOT designers. NOT salespeople.</li>
+          <li><strong>Channel:</strong> LinkedIn outreach to Marketing Director with a 90-second Loom of your portfolio.</li>
+          <li><strong>Hook:</strong> Cost savings, not technology novelty. "Your 30 display homes cost ~$3M/yr. I can replicate 10 of them digitally so you can retire the physical builds without losing the sales tool."</li>
+          <li><strong>Proof:</strong> Bring one display home scanned pro-bono.</li>
+          <li><strong>Close:</strong> Trial pricing on 3 display homes. Then network deal.</li>
+          <li><strong>Patience:</strong> Builder sales cycle is 3–6 months. Architect sales cycle is 2–6 weeks. Plan accordingly.</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- 90-day -->
+    <div class="card-dark p-8 mt-10">
+      <div class="text-xs uppercase font-bold tracking-wider" style="color:#FFD27A;">90-day architect/builder lane plan</div>
+      <h3 class="text-3xl font-bold text-white mt-2">First 13 weeks, week-by-week.</h3>
+      <div class="grid md:grid-cols-4 gap-5 mt-8 text-sm">
+        <div>
+          <div class="font-bold text-white mb-2">W1–2 · Kit</div>
+          <ul class="space-y-1 text-slate-300 text-xs">
+            <li>· iPhone 15/16 Pro + LiDAR</li>
+            <li>· Polycam Pro + Postshot</li>
+            <li>· Twinmotion (free) installed</li>
+            <li>· Sample CAD model from Free3D</li>
+            <li>· Test full workflow end-to-end</li>
+          </ul>
+        </div>
+        <div>
+          <div class="font-bold text-white mb-2">W3–4 · Portfolio</div>
+          <ul class="space-y-1 text-slate-300 text-xs">
+            <li>· 3 pro-bono scans (mate's renovation, empty block, finished project)</li>
+            <li>· Portfolio site live</li>
+            <li>· One workflow demo video</li>
+            <li>· LinkedIn profile architect-aligned</li>
+          </ul>
+        </div>
+        <div>
+          <div class="font-bold text-white mb-2">W5–8 · First contacts</div>
+          <ul class="space-y-1 text-slate-300 text-xs">
+            <li>· 15 architects DM'd via Instagram</li>
+            <li>· 1 AIA chapter event attended</li>
+            <li>· 5 coffee meetings booked</li>
+            <li>· 1 free scan delivered to architect</li>
+            <li>· 3 LinkedIn DMs to builder marketing heads</li>
+          </ul>
+        </div>
+        <div>
+          <div class="font-bold text-white mb-2">W9–13 · First $$$</div>
+          <ul class="space-y-1 text-slate-300 text-xs">
+            <li>· 2 paid architect projects @ $3K = $6K</li>
+            <li>· 1 builder trial pitch in flight</li>
+            <li>· 1 KDR builder relationship started</li>
+            <li>· Day 90 target: $8–15K booked + 1 retainer in negotiation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKFLOW DIAGRAM (SVG) -->
+<section class="py-20" style="background:var(--paper2);">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="pill pill-cyan">08 · The handoff</div>
+    <h2 class="serif text-5xl mt-4 ink">What you actually deliver to an architect.</h2>
+    <p class="mt-3 text-lg slate max-w-[760px]">When the architect says "yes, let's do it on the next project" — here's exactly what gets handed over.</p>
+
+    <div class="card p-8 mt-10">
+      <svg viewBox="0 0 1200 360" class="w-full" style="max-height:380px;">
+        <!-- background -->
+        <rect x="0" y="0" width="1200" height="360" fill="#FAFAF7"/>
+        <!-- nodes -->
+        <g font-family="Inter, sans-serif">
+          <!-- 1 -->
+          <rect x="20" y="120" width="200" height="120" rx="14" fill="#0A1628"/>
+          <text x="120" y="155" text-anchor="middle" fill="#FFD27A" font-size="11" font-weight="700" letter-spacing="1.4">YOU</text>
+          <text x="120" y="180" text-anchor="middle" fill="white" font-size="16" font-weight="700">Site scan</text>
+          <text x="120" y="205" text-anchor="middle" fill="#94A3B8" font-size="11">iPhone Pro + LiDAR</text>
+          <text x="120" y="222" text-anchor="middle" fill="#94A3B8" font-size="11">~30 min on-site</text>
+          <!-- arrow 1 -->
+          <line x1="220" y1="180" x2="290" y2="180" stroke="#00D4FF" stroke-width="2"/>
+          <polygon points="295,180 285,175 285,185" fill="#00D4FF"/>
+          <!-- 2 -->
+          <rect x="295" y="120" width="200" height="120" rx="14" fill="#fff" stroke="#00D4FF" stroke-width="2"/>
+          <text x="395" y="155" text-anchor="middle" fill="#0a7ea8" font-size="11" font-weight="700" letter-spacing="1.4">DELIVERY</text>
+          <text x="395" y="180" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="700">.ply + .splat files</text>
+          <text x="395" y="200" text-anchor="middle" fill="#475569" font-size="11">+ flythrough video preview</text>
+          <text x="395" y="217" text-anchor="middle" fill="#475569" font-size="11">+ hosted web preview link</text>
+          <!-- arrow 2 -->
+          <line x1="495" y1="180" x2="565" y2="180" stroke="#00D4FF" stroke-width="2"/>
+          <polygon points="570,180 560,175 560,185" fill="#00D4FF"/>
+          <!-- 3 -->
+          <rect x="570" y="120" width="200" height="120" rx="14" fill="#fff" stroke="#FFB81C" stroke-width="2"/>
+          <text x="670" y="155" text-anchor="middle" fill="#7a5a0a" font-size="11" font-weight="700" letter-spacing="1.4">ARCHITECT</text>
+          <text x="670" y="180" text-anchor="middle" fill="#0F172A" font-size="14" font-weight="700">Imports to Twinmotion</text>
+          <text x="670" y="200" text-anchor="middle" fill="#475569" font-size="11">Drops in Revit / ArchiCAD</text>
+          <text x="670" y="217" text-anchor="middle" fill="#475569" font-size="11">/ SketchUp model</text>
+          <!-- arrow 3 -->
+          <line x1="770" y1="180" x2="840" y2="180" stroke="#FF6B35" stroke-width="2"/>
+          <polygon points="845,180 835,175 835,185" fill="#FF6B35"/>
+          <!-- 4 -->
+          <rect x="845" y="120" width="200" height="120" rx="14" fill="#0A1628"/>
+          <text x="945" y="155" text-anchor="middle" fill="#FFD27A" font-size="11" font-weight="700" letter-spacing="1.4">CLIENT</text>
+          <text x="945" y="180" text-anchor="middle" fill="white" font-size="14" font-weight="700">Walks through unbuilt</text>
+          <text x="945" y="198" text-anchor="middle" fill="white" font-size="14" font-weight="700">home on real site</text>
+          <text x="945" y="220" text-anchor="middle" fill="#94A3B8" font-size="11">iPad in office or web at home</text>
+        </g>
+        <!-- callout labels -->
+        <text x="120" y="280" text-anchor="middle" fill="#475569" font-size="11" font-family="JetBrains Mono">YOUR DAY: ~2h</text>
+        <text x="395" y="280" text-anchor="middle" fill="#475569" font-size="11" font-family="JetBrains Mono">48-HR DELIVERY</text>
+        <text x="670" y="280" text-anchor="middle" fill="#475569" font-size="11" font-family="JetBrains Mono">THEIR EXISTING TOOL</text>
+        <text x="945" y="280" text-anchor="middle" fill="#475569" font-size="11" font-family="JetBrains Mono">CONVERSION EVENT</text>
+
+        <text x="600" y="55" text-anchor="middle" fill="#0F172A" font-size="18" font-weight="800" font-family="Inter">From iPhone capture to closed sale — the 4-step handoff</text>
+        <text x="600" y="78" text-anchor="middle" fill="#475569" font-size="12" font-family="Inter">Architect uses tools they already pay for. Zero new software needed on their side.</text>
+      </svg>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-5 mt-8 text-sm">
+      <div class="callout-blue">
+        <div class="font-bold ink mb-1">Files you deliver</div>
+        <ul class="text-slate-700 slate space-y-1">
+          <li>· <span class="kbd">.ply</span> — universal, opens in everything</li>
+          <li>· <span class="kbd">.splat</span> — web-optimised, smaller</li>
+          <li>· <span class="kbd">.ksplat</span> — Three.js web renderers</li>
+          <li>· 60-second flythrough <span class="kbd">.mp4</span></li>
+          <li>· Hosted preview link (12mo valid)</li>
+        </ul>
+      </div>
+      <div class="callout-blue">
+        <div class="font-bold ink mb-1">Their import is one click</div>
+        <p class="slate">Twinmotion 2025+ has native 3DGS import. Unreal Engine 5.6+ has native 3DGS import. Blender has a 3DGS importer plugin. Architect doesn't need to learn anything new.</p>
+      </div>
+      <div class="callout-blue">
+        <div class="font-bold ink mb-1">What you DON'T do</div>
+        <p class="slate">You're NOT doing the architect's render work. You're NOT modelling the unbuilt house. You're the site context specialist. Stay narrow. Charge for what you do, not what they could do themselves.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VERDICT -->
+<section class="navy-bg py-20 relative overflow-hidden">
+  <div class="grain"></div>
+  <div class="max-w-[1240px] mx-auto px-6 relative">
+    <div class="grid md:grid-cols-12 gap-10 items-center">
+      <div class="md:col-span-7">
+        <div class="pill pill-dark" style="border-color:rgba(255,184,28,.35); color:#FFE7A8;">VERDICT · ARCHITECT/BUILDER LANE</div>
+        <h2 class="serif text-5xl text-white mt-4">This is where the real business lives.</h2>
+        <p class="mt-6 text-lg text-slate-300 leading-relaxed">
+          The realtor lane is your cashflow and brand-building lane (Report 01). The architect/builder lane
+          is your <strong class="text-amber-300">moat</strong>. Higher ticket, longer relationships, real workflow value,
+          almost no AU competition currently doing the 3DGS-into-Twinmotion/UE5 workflow at scale, and the
+          buyer types (architects, custom builders, project home builders, off-the-plan developers) all have
+          existing marketing budgets that you slot into without negotiating new spend.
+        </p>
+        <p class="mt-4 text-lg text-slate-300 leading-relaxed">
+          Strategic recommendation: <strong style="color:#FFD27A;">90 days on realtor cashflow, 90 days simultaneously building architect portfolio.</strong>
+          End of year 1 the architect lane should be your majority revenue.
+        </p>
+      </div>
+      <div class="md:col-span-5">
+        <div class="card-dark p-7 glow">
+          <div class="text-xs uppercase font-bold tracking-wider" style="color:#FFD27A;">Year 1 realistic target</div>
+          <div class="stat text-6xl text-white mt-2">$140K</div>
+          <div class="text-sm text-slate-400">~30 architect projects + 2 builder trials · alongside realtor cashflow</div>
+          <div class="rule-dark my-6"></div>
+          <div class="text-xs uppercase font-bold tracking-wider" style="color:#FFD27A;">Year 2 stretch target</div>
+          <div class="stat text-6xl text-white mt-2">$520K</div>
+          <div class="text-sm text-slate-400">2 retainer architects + 1 builder retainer + 1 off-the-plan developer + 40 projects</div>
+          <div class="rule-dark my-6"></div>
+          <div class="flex items-center gap-3">
+            <span class="pill pill-green">✓ Compounds</span>
+            <span class="text-sm text-slate-300">Every relationship refers 2–3 more. Year 3 = $1M+ realistic if executed.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER / SOURCES -->
+<footer class="py-12 bg-white border-t border-slate-200">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="grid md:grid-cols-3 gap-8 text-sm">
+      <div>
+        <div class="font-bold ink">Report 02 · Architect & Builder Angle</div>
+        <div class="text-xs slate mt-2 mono">AU market · prepared May 2026 · for venture review with cousin</div>
+        <div class="text-xs slate mt-4">This report sits alongside <a href="01_realtor_agency_outreach.html" class="text-cyan-700 underline">Report 01 (Realtor Outreach)</a> and <a href="03_technical_capture_workflow.html" class="text-cyan-700 underline">Report 03 (Capture Workflow)</a>.</div>
+      </div>
+      <div>
+        <div class="font-bold ink mb-2">Sources cited</div>
+        <ul class="space-y-1 text-xs slate">
+          <li>· Australian Institute of Architects — 14,500 members</li>
+          <li>· HIA Housing 100 2024–25 (Metricon #1)</li>
+          <li>· ProductReview AU + OpenLot rankings 2026</li>
+          <li>· ABS dwelling approvals · KDR 19.2% Jul 2019 – Jun 2025</li>
+          <li>· Buildana / BPB / Xircon Homes — KDR cost guides 2026</li>
+          <li>· Mirvac / Stockland / Lendlease developer pages</li>
+          <li>· bm-3d.com, entermeadow, 4dpipeline — 3DGS arch viz</li>
+          <li>· Twinmotion / Unreal Engine 5.6 release notes (native 3DGS)</li>
+        </ul>
+      </div>
+      <div>
+        <div class="font-bold ink mb-2">Practical next steps</div>
+        <ul class="space-y-1 text-xs slate">
+          <li>· Read Report 03 for the technical workflow</li>
+          <li>· Pick ONE persona to lead with (recommend: A — custom architect)</li>
+          <li>· Build the portfolio scans this weekend</li>
+          <li>· Attend the next AIA event in your city · book it in calendar today</li>
+        </ul>
+      </div>
+    </div>
+    <div class="rule my-8"></div>
+    <div class="text-xs slate text-center">Internal venture memo · not for distribution outside Fil + cousin</div>
+  </div>
+</footer>
+
+<script>
+  Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
+  Chart.defaults.font.size = 12;
+  Chart.defaults.color = '#475569';
+
+  new Chart(document.getElementById('hourRate'),{
+    type:'bar',
+    data:{
+      labels:['Realtor listing','Architect project','Builder retainer','Developer multi-stage'],
+      datasets:[{ label:'$ per hour worked', data:[180, 420, 580, 720], backgroundColor:['#94A3B8','#00D4FF','#FFB81C','#FF6B35'], borderRadius:6 }]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins:{ legend:{ display:false }, tooltip:{ callbacks:{ label:c=>'$'+c.parsed.y+'/hr' } } },
+      scales:{
+        y:{ ticks:{ callback:v=>'$'+v }, grid:{ color:'rgba(0,0,0,.05)' } },
+        x:{ grid:{ display:false } }
+      }
+    }
+  });
+
+  new Chart(document.getElementById('builderBar'),{
+    type:'bar',
+    data:{
+      labels:['Coral','Brighton','Metricon','Burbank','Simonds'],
+      datasets:[{ label:'QLD display homes', data:[31,29,27,15,15], backgroundColor:['#FFB81C','#FF6B35','#00D4FF','#3DDFFF','#94A3B8'], borderRadius:6 }]
+    },
+    options:{
+      indexAxis:'y', responsive:true, maintainAspectRatio:false,
+      plugins:{ legend:{ display:false } },
+      scales:{
+        x:{ ticks:{ stepSize:5 }, grid:{ color:'rgba(0,0,0,.05)' } },
+        y:{ grid:{ display:false } }
+      }
+    }
+  });
+</script>
+
+</body>
+</html>

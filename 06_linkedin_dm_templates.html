@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>LinkedIn + Instagram DM templates · 3DGS Venture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root{
+    --navy:#0A1628; --cyan:#00D4FF; --orange:#FF6B35; --gold:#FFB81C;
+    --paper:#FAFAF7; --ink:#0F172A; --slate:#475569; --line:#E2E8F0;
+    --linkedin:#0A66C2; --instagram:#C13584;
+  }
+  *{ -webkit-font-smoothing:antialiased; }
+  html,body{ background:var(--paper); color:var(--ink); font-family:'Inter',system-ui,sans-serif; }
+  .serif{ font-family:'Instrument Serif',Georgia,serif; font-weight:400; letter-spacing:-0.01em; }
+  .mono{ font-family:'JetBrains Mono',ui-monospace,monospace; }
+  .ink{ color:var(--ink); } .slate{ color:var(--slate); }
+  .navy-bg{ background:var(--navy); color:#E6EAF2; }
+  .grad-hero{
+    background:
+      radial-gradient(900px 600px at 100% 0%, rgba(10,102,194,.18), transparent 60%),
+      radial-gradient(800px 500px at 0% 100%, rgba(193,53,132,.16), transparent 60%),
+      linear-gradient(180deg,#06101E 0%, #0A1628 60%, #0F1F35 100%);
+  }
+  .grain::before{
+    content:""; position:absolute; inset:0; pointer-events:none; opacity:.06; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+  .pill{ display:inline-flex; align-items:center; gap:.4rem; padding:.3rem .65rem; border-radius:999px; font-size:.72rem; font-weight:600; letter-spacing:.02em; text-transform:uppercase; }
+  .pill-dark{ background:rgba(255,255,255,.06); color:#9FD9FF; border:1px solid rgba(0,212,255,.25); }
+  .pill-cyan{ background:rgba(0,212,255,.12); color:#0a7ea8; border:1px solid rgba(0,212,255,.35); }
+  .pill-gold{ background:rgba(255,184,28,.14); color:#7a5a0a; border:1px solid rgba(255,184,28,.40); }
+  .pill-li{ background:rgba(10,102,194,.10); color:#0A66C2; border:1px solid rgba(10,102,194,.30); }
+  .pill-ig{ background:rgba(193,53,132,.10); color:#C13584; border:1px solid rgba(193,53,132,.30); }
+  .pill-green{ background:rgba(16,185,129,.12); color:#0b6e4f; border:1px solid rgba(16,185,129,.35); }
+  .card{ background:#fff; border:1px solid var(--line); border-radius:18px; }
+  .card-dark{ background:linear-gradient(160deg,#0F1F35 0%, #0A1628 100%); border:1px solid rgba(255,255,255,.08); border-radius:18px; color:#E6EAF2; }
+  .h-headline{ font-family:'Inter',sans-serif; font-weight:900; letter-spacing:-0.03em; line-height:0.95; }
+  .grad-text{ background:linear-gradient(90deg,#9FD9FF 0%, #E0F2FE 50%, #FBCFE8 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .rule{ height:1px; background:linear-gradient(90deg,transparent, rgba(0,0,0,.12), transparent); }
+  .rule-dark{ height:1px; background:linear-gradient(90deg,transparent, rgba(255,255,255,.18), transparent); }
+  .kbd{ font-family:'JetBrains Mono',monospace; font-size:.78rem; padding:2px 6px; background:#0F172A; color:#E2E8F0; border-radius:4px; }
+  .chat-bubble{ background:#F1F5F9; border-radius:18px 18px 18px 4px; padding:.9rem 1.1rem; max-width:520px; font-size:.92rem; line-height:1.55; color:#0F172A; position:relative; }
+  .chat-bubble.them{ background:#E0E7FF; }
+  .chat-bubble.platform-li{ border-left:3px solid #0A66C2; }
+  .chat-bubble.platform-ig{ border-left:3px solid #C13584; }
+  .chat-meta{ font-size:.68rem; color:#64748B; margin:.3rem 0 .8rem .3rem; font-family:'JetBrains Mono',monospace; }
+  .template-card{ background:#fff; border:1px solid var(--line); border-radius:18px; overflow:hidden; }
+  .template-header{ padding:1.2rem 1.4rem; background:linear-gradient(180deg,#FAFAF7,#fff); border-bottom:1px solid var(--line); }
+  .template-body{ padding:1.4rem; }
+  .copy-btn{ font-size:.7rem; padding:.4rem .7rem; background:#0F172A; color:#fff; border:0; border-radius:6px; cursor:pointer; font-weight:600; }
+  .copy-btn:hover{ background:#1E293B; }
+  .callout-blue{ background:linear-gradient(180deg,#EFF9FF 0%, #F0F9FF 100%); border:1px solid #BAE6FD; border-left:4px solid #0284C7; padding:1.2rem 1.4rem; border-radius:12px; }
+  .callout{ background:linear-gradient(180deg,#FFF7ED 0%, #FFFBEB 100%); border:1px solid #FED7AA; border-left:4px solid #EA580C; padding:1.2rem 1.4rem; border-radius:12px; }
+  .gridlines{ background-image:linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 24px 24px; }
+  @media print{
+    .no-print{ display:none !important; }
+    body{ background:#fff; }
+    .navy-bg, .card-dark, .grad-hero{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="no-print sticky top-0 z-50 backdrop-blur bg-white/80 border-b border-slate-200">
+  <div class="max-w-[1240px] mx-auto px-6 h-14 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-7 h-7 rounded-md flex items-center justify-center" style="background:var(--navy);">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="6" cy="6" r="3" fill="#00D4FF"/><circle cx="17" cy="9" r="4" fill="#FF6B35"/><circle cx="10" cy="17" r="3.5" fill="#FFB81C"/></svg>
+      </div>
+      <div class="text-sm font-bold tracking-tight">3DGS Service Venture · AU</div>
+      <span class="pill pill-cyan">Tool 06 · LinkedIn / IG DMs</span>
+    </div>
+    <div class="flex items-center gap-1 text-sm">
+      <a href="index.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 text-slate-600">Index</a>
+      <a href="01_realtor_agency_outreach.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 text-slate-600">Realtor</a>
+      <a href="02_architect_builder_angle.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 text-slate-600">Architect</a>
+      <a href="03_technical_capture_workflow.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 text-slate-600">Workflow</a>
+      <a href="05_cold_outreach_scripts.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 text-slate-600">Scripts</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="grad-hero text-white relative overflow-hidden">
+  <div class="grain"></div>
+  <div class="absolute inset-0 gridlines opacity-25 pointer-events-none"></div>
+  <div class="max-w-[1240px] mx-auto px-6 pt-14 pb-16 relative">
+    <div class="pill pill-dark mb-5"><span>📨 Digital cold-touch</span><span>·</span><span>LinkedIn + Instagram DMs</span></div>
+    <h1 class="h-headline text-4xl md:text-6xl text-white max-w-[920px]">DM templates that don't read like spam.</h1>
+    <h2 class="serif text-2xl md:text-4xl mt-3 grad-text max-w-[920px]">Seven personas. Each with a different message structure.</h2>
+    <p class="mt-6 text-slate-300 text-base md:text-lg max-w-[760px] leading-relaxed">
+      The mistake every cold DM makes: the same message to architects, builders, agents, and developers.
+      Each persona has different stakes, vocabulary, decision-making style, and pattern-matching.
+      Send them the same thing and you lose 6 out of 7. Send them tailored and you book meetings.
+    </p>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-10">
+      <div class="card-dark p-4">
+        <div class="text-xs text-cyan-300 font-semibold tracking-wider uppercase">Realistic reply rate</div>
+        <div class="text-3xl font-bold mt-1">15–25%</div>
+        <div class="text-xs text-slate-400 mt-1">If targeted + visual</div>
+      </div>
+      <div class="card-dark p-4">
+        <div class="text-xs text-cyan-300 font-semibold tracking-wider uppercase">DM-to-meeting</div>
+        <div class="text-3xl font-bold mt-1">5–10%</div>
+        <div class="text-xs text-slate-400 mt-1">Of all sent · 2 weeks</div>
+      </div>
+      <div class="card-dark p-4">
+        <div class="text-xs text-cyan-300 font-semibold tracking-wider uppercase">Daily cap</div>
+        <div class="text-3xl font-bold mt-1">~25 DMs</div>
+        <div class="text-xs text-slate-400 mt-1">LinkedIn limits + quality drift</div>
+      </div>
+      <div class="card-dark p-4">
+        <div class="text-xs text-cyan-300 font-semibold tracking-wider uppercase">Premium feature</div>
+        <div class="text-3xl font-bold mt-1">$30/mo</div>
+        <div class="text-xs text-slate-400 mt-1">LinkedIn Premium · worth it</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE 4 RULES -->
+<section class="py-12 bg-white">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="pill pill-cyan">Four rules · violate any and the DM becomes spam</div>
+    <h2 class="serif text-3xl mt-3 ink">Before any DM goes out.</h2>
+
+    <div class="grid md:grid-cols-4 gap-4 mt-7">
+      <div class="card p-5">
+        <div class="text-2xl font-bold ink">1</div>
+        <h3 class="font-bold ink mt-2">Specific to them</h3>
+        <p class="text-sm slate mt-2">Reference their recent project, post, listing, award, or company by name. Never "I came across your profile". If you didn't actually look at it, don't pretend.</p>
+      </div>
+      <div class="card p-5">
+        <div class="text-2xl font-bold ink">2</div>
+        <h3 class="font-bold ink mt-2">Visual in first message</h3>
+        <p class="text-sm slate mt-2">Always send a link to a working splat in the FIRST message. Text-only intro = 80% ignore rate. Splat link = curiosity tax paid.</p>
+      </div>
+      <div class="card p-5">
+        <div class="text-2xl font-bold ink">3</div>
+        <h3 class="font-bold ink mt-2">One ask · one stage</h3>
+        <p class="text-sm slate mt-2">Never ask for a meeting, sale, free scan AND introductions in one DM. Pick the single next step appropriate to where the conversation actually is.</p>
+      </div>
+      <div class="card p-5">
+        <div class="text-2xl font-bold ink">4</div>
+        <h3 class="font-bold ink mt-2">No tech name in opener</h3>
+        <p class="text-sm slate mt-2">"Gaussian Splatting" in the first line = scroll past. Show the visual. Name the tech ONLY if they ask. Lead with what it does, not what it is.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEMPLATE 1 — CUSTOM ARCHITECT -->
+<section class="py-12" style="background:#F2F1EC;">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="flex justify-between items-start flex-wrap gap-4 mb-6">
+      <div>
+        <div class="flex items-center gap-2 mb-2">
+          <span class="pill pill-gold">★ Persona A</span>
+          <span class="pill pill-ig">Instagram preferred</span>
+          <span class="pill pill-li">LinkedIn backup</span>
+        </div>
+        <h2 class="serif text-3xl ink">Custom residential architect.</h2>
+        <p class="text-sm slate mt-1">Small studio · owner-operator design lead · 3–15 staff · Houzz-active · Instagram is their primary marketing channel</p>
+      </div>
+      <button class="copy-btn no-print" onclick="copyTemplate('t1')">Copy template</button>
+    </div>
+
+    <div class="template-card" id="t1">
+      <div class="template-header flex justify-between flex-wrap gap-3">
+        <div>
+          <div class="text-xs uppercase font-bold tracking-wider slate">Touch 1 · IG DM (or LinkedIn message)</div>
+          <p class="text-sm mt-1 ink"><strong>Send to:</strong> The architect personally · not the studio account</p>
+        </div>
+        <div class="text-xs slate mono">~80 words · plain text · one link</div>
+      </div>
+      <div class="template-body">
+        <div class="chat-bubble platform-ig">
+          Hey [Name] — saw your [Project name / Suburb house / award piece] in [magazine / on your feed last week]. The way you handled the [specific detail: courtyard transition / north-facing glass / split-level] is sharp.
+          <br><br>
+          Quick offer — I run a site-context capture service called [your brand]. We capture the actual block + neighbours + streetscape as a photoreal 3D scene (loads in browser, drops into Twinmotion / UE5 / Blender natively). Architects use it as the site context for client presentations.
+          <br><br>
+          Live sample: [splat link] — drag to look around.
+          <br><br>
+          If it looks useful, happy to do a free scan of one of your active sites this week — see if the workflow lands. No pitch needed.
+        </div>
+        <div class="chat-meta">Tip: send Tuesday or Wednesday morning · reply rates 2x higher than weekend</div>
+      </div>
+
+      <div class="rule mx-6"></div>
+
+      <div class="template-body">
+        <div class="text-xs uppercase font-bold tracking-wider slate mb-3">Touch 2 · If they reply "interesting"</div>
+        <div class="chat-bubble platform-ig">
+          Cheers [Name] — happy to walk through it properly. Two options:
+          <br><br>
+          1) Coffee near your studio, 30 minutes, I bring the iPad
+          <br>2) Pick one of your active sites and I'll just go scan it this week — you decide afterwards if the workflow fits
+          <br><br>
+          Either works. Which suits?
+        </div>
+      </div>
+
+      <div class="rule mx-6"></div>
+
+      <div class="template-body">
+        <div class="text-xs uppercase font-bold tracking-wider slate mb-3">Touch 3 · No reply after 5 working days</div>
+        <div class="chat-bubble platform-ig">
+          Hey [Name] — quick bump. Realised I sent the link without context for how it'd fit your workflow. Here's a 90-second screen recording of the same splat being dropped into Twinmotion with a CAD model on top: [video link]
+          <br><br>
+          Last touch from me — if it's not useful right now, all good, won't keep nudging.
+        </div>
+        <div class="chat-meta">After this: stop. Don't message again. If they want to engage, they will.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEMPLATE 2 — BUILDING DESIGNER -->
+<section class="py-12 bg-white">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="flex justify-between items-start flex-wrap gap-4 mb-6">
+      <div>
+        <div class="flex items-center gap-2 mb-2">
+          <span class="pill pill-gold">Persona B</span>
+          <span class="pill pill-li">LinkedIn preferred</span>
+          <span class="pill pill-ig">IG backup</span>
+        </div>
+        <h2 class="serif text-3xl ink">Building designer (BDAA member).</h2>
+        <p class="text-sm slate mt-1">Often solo or 2–4 staff · residential focus · price-sensitive vs registered architects · uses SketchUp / ArchiCAD / Vectorworks</p>
+      </div>
+      <button class="copy-btn no-print" onclick="copyTemplate('t2')">Copy template</button>
+    </div>
+
+    <div class="template-card" id="t2">
+      <div class="template-header flex justify-between flex-wrap gap-3">
+        <div>
+          <div class="text-xs uppercase font-bold tracking-wider slate">Touch 1 · LinkedIn message after connection</div>
+          <p class="text-sm mt-1 ink"><strong>Send to:</strong> Owner-operator building designer · BDAA member</p>
+        </div>
+        <div class="text-xs slate mono">~90 words · cost-oriented framing</div>
+      </div>
+      <div class="template-body">
+        <div class="chat-bubble platform-li">
+          Hi [Name] — thanks for connecting. Saw [their recent project / their LinkedIn post / their BDAA listing]. The [specific detail] caught my eye.
+          <br><br>
+          Quick reason for reaching out — I run a 3D site-context capture service called [your brand]. We scan the actual block + surrounding streetscape as photoreal 3D, hand you a file that drops into your existing SketchUp / ArchiCAD / Vectorworks workflow. Site context for client presentations, before you've started concept.
+          <br><br>
+          Live example: [splat link]
+          <br><br>
+          Pricing's $1,500–$3,000 per site — built for building designers, not enterprise architects. Free scan on one of your next active sites if you want to see what it does to your client meeting close rate. Worth a chat?
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEMPLATE 3 — PROJECT HOME BUILDER -->
+<section class="py-12" style="background:#F2F1EC;">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="flex justify-between items-start flex-wrap gap-4 mb-6">
+      <div>
+        <div class="flex items-center gap-2 mb-2">
+          <span class="pill pill-gold">Persona C · HIGH-TICKET</span>
+          <span class="pill pill-li">LinkedIn only</span>
+        </div>
+        <h2 class="serif text-3xl ink">Project home builder · marketing director.</h2>
+        <p class="text-sm slate mt-1">Metricon, Coral Homes, Brighton, Henley, Simonds, Burbank, Carlisle, Xircon · enterprise budget, longer sales cycle (3–6 months)</p>
+      </div>
+      <button class="copy-btn no-print" onclick="copyTemplate('t3')">Copy template</button>
+    </div>
+
+    <div class="template-card" id="t3">
+      <div class="template-header flex justify-between flex-wrap gap-3">
+        <div>
+          <div class="text-xs uppercase font-bold tracking-wider slate">Touch 1 · LinkedIn message · cost narrative</div>
+          <p class="text-sm mt-1 ink"><strong>Send to:</strong> Marketing Director / Head of Digital · NOT designers · NOT salespeople</p>
+        </div>
+        <div class="text-xs slate mono">~110 words · numbers-led</div>
+      </div>
+      <div class="template-body">
+        <div class="chat-bubble platform-li">
+          Hi [Name] — saw the [recent campaign / display village opening / award]. Quick reason for reaching out.
+          <br><br>
+          [Their company] runs roughly [estimate from research: e.g. 27 display homes across QLD]. Each one costs roughly $50K–$200K per year to maintain + occupy the land. That's $1.5M–$5M annually before the marketing budget kicks in.
+          <br><br>
+          I run a 3D site-capture service called [your brand]. We can replicate any of your physical display homes as a photoreal 3D walkthrough that buyers explore on their phone — same look, same fit-out, no land, no maintenance. Live example of the capture quality: [splat link]
+          <br><br>
+          Worth 15 minutes on Zoom in the next fortnight? Goal is to share how three pilot scans on your top-selling designs could displace 5–10 physical display homes from the budget over 24 months.
+        </div>
+        <div class="chat-meta">Tip: research the actual display home count + estimate per-home cost · specificity is the lever</div>
+      </div>
+
+      <div class="rule mx-6"></div>
+
+      <div class="template-body">
+        <div class="text-xs uppercase font-bold tracking-wider slate mb-3">If they reply "send me info"</div>
+        <div class="chat-bubble platform-li">
+          Will do. Sending three things:
+          <br><br>
+          1) Two more live captures so you can see range of scene types: [link 1] [link 2]
+          <br>2) Two-page cost-comparison brief: [PDF]
+          <br>3) Three pilot scope options, $5–15K each, with deliverable scope
+          <br><br>
+          Quick Zoom Thursday or Friday morning would beat email-tennis. Open?
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEMPLATE 4 — OFF-THE-PLAN DEVELOPER -->
+<section class="py-12 bg-white">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="flex justify-between items-start flex-wrap gap-4 mb-6">
+      <div>
+        <div class="flex items-center gap-2 mb-2">
+          <span class="pill pill-gold">Persona D · TOP-OF-MARKET</span>
+          <span class="pill pill-li">LinkedIn only</span>
+        </div>
+        <h2 class="serif text-3xl ink">Off-the-plan apartment developer.</h2>
+        <p class="text-sm slate mt-1">Mirvac, Lendlease, Stockland, Frasers, Billbergia · head of marketing / sales director / display suite manager · 5–20M marketing budgets per project</p>
+      </div>
+      <button class="copy-btn no-print" onclick="copyTemplate('t4')">Copy template</button>
+    </div>
+
+    <div class="template-card" id="t4">
+      <div class="template-header flex justify-between flex-wrap gap-3">
+        <div>
+          <div class="text-xs uppercase font-bold tracking-wider slate">Touch 1 · LinkedIn message · time-sensitive frame</div>
+          <p class="text-sm mt-1 ink"><strong>Send to:</strong> Head of Marketing / Sales Director / Display Suite Manager · or via Diva Works-type fit-out partner</p>
+        </div>
+        <div class="text-xs slate mono">~120 words · case-led</div>
+      </div>
+      <div class="template-body">
+        <div class="chat-bubble platform-li">
+          Hi [Name] — congrats on the [project name / recent launch / amenity-first piece in apartments.com.au]. The [specific detail about the project] is well-considered.
+          <br><br>
+          Quick reason for reaching out. Off-the-plan buyers walking into your display suite today see a static artist-render of the building they're buying into — created 18+ months ago, before the site even started. The mismatch between the render and "what does it look like today, this week" is one of the biggest objections at the close.
+          <br><br>
+          I run a 3D site-capture service called [your brand]. Monthly captures of your construction site become a navigable photoreal 3D scene buyers can walk through inside the display suite. "Here's the actual progress as of last Tuesday."
+          <br><br>
+          Live capture example: [splat link]
+          <br><br>
+          Worth 20 minutes? Three pricing tiers, $1.5K–$3K/month per project for monthly capture cycle.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEMPLATE 5 — KDR BUILDER -->
+<section class="py-12" style="background:#F2F1EC;">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="flex justify-between items-start flex-wrap gap-4 mb-6">
+      <div>
+        <div class="flex items-center gap-2 mb-2">
+          <span class="pill pill-gold">Persona E</span>
+          <span class="pill pill-li">LinkedIn or direct email</span>
+        </div>
+        <h2 class="serif text-3xl ink">Knockdown-rebuild specialist builder.</h2>
+        <p class="text-sm slate mt-1">Owner-operator · Sydney inner-west / Melbourne middle-ring focus · 15–40 builds/yr · emotional vendor sells</p>
+      </div>
+      <button class="copy-btn no-print" onclick="copyTemplate('t5')">Copy template</button>
+    </div>
+
+    <div class="template-card" id="t5">
+      <div class="template-header flex justify-between flex-wrap gap-3">
+        <div>
+          <div class="text-xs uppercase font-bold tracking-wider slate">Touch 1 · LinkedIn or email · emotional-close framing</div>
+          <p class="text-sm mt-1 ink"><strong>Send to:</strong> Builder owner-operator · Sales Manager</p>
+        </div>
+        <div class="text-xs slate mono">~85 words · close-rate-led</div>
+      </div>
+      <div class="template-body">
+        <div class="chat-bubble platform-li">
+          Hi [Name] — saw [their recent KDR project / Carmel / 8 Homes case study / their LinkedIn build-update post]. Quick reason for reaching out.
+          <br><br>
+          KDR vendors are emotional — they've lived on the block for 20 years. The hardest part of your sales close is bridging "the house they're losing" to "the house they're getting".
+          <br><br>
+          I run a 3D capture service for builders called [your brand]. We scan the existing house first (sentimental record vendor keeps forever), then deliver a photoreal scene with their NEW design dropped in on the actual site, with the actual neighbour's gum tree. One walkthrough = the goodbye + hello + closing emotion in five minutes.
+          <br><br>
+          Live capture: [splat link] · Worth 15 minutes by phone next week?
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEMPLATE 6 — REALTOR PRINCIPAL -->
+<section class="py-12 bg-white">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="flex justify-between items-start flex-wrap gap-4 mb-6">
+      <div>
+        <div class="flex items-center gap-2 mb-2">
+          <span class="pill pill-cyan">Persona F</span>
+          <span class="pill pill-li">LinkedIn preferred</span>
+        </div>
+        <h2 class="serif text-3xl ink">Real estate office principal.</h2>
+        <p class="text-sm slate mt-1">Belle, McGrath, boutique indies first · franchise office principal · marketing decision-maker for their office</p>
+      </div>
+      <button class="copy-btn no-print" onclick="copyTemplate('t6')">Copy template</button>
+    </div>
+
+    <div class="template-card" id="t6">
+      <div class="template-header flex justify-between flex-wrap gap-3">
+        <div>
+          <div class="text-xs uppercase font-bold tracking-wider slate">Touch 1 · LinkedIn · Domain inflection lever</div>
+          <p class="text-sm mt-1 ink"><strong>Send to:</strong> Office Principal · or top-GCI agent direct</p>
+        </div>
+        <div class="text-xs slate mono">~100 words · stakes-led</div>
+      </div>
+      <div class="template-body">
+        <div class="chat-bubble platform-li">
+          Hi [Name] — saw [their recent sale in suburb / their LinkedIn auction-result post / their office's recent campaign]. Quick reason for the DM.
+          <br><br>
+          Domain rolls out 3D tours across 1,700+ suburbs from 1 July. After that, 3D is default Domain delivery, no differentiator. Agents who already run a step-better 3D product BEFORE July keep the differentiator past that line.
+          <br><br>
+          I run a 3D listing service called [your brand]. Same price line as your current Matterport ($700–$1,500 per listing on VPA), photoreal quality (loads at 100fps on a phone), captured with an iPhone in 30 minutes. Live sample: [splat link].
+          <br><br>
+          Free scan on your next premium listing — no obligation. If your vendor likes it, we go paid from there. Worth 10 minutes face-to-face on the iPad this week?
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEMPLATE 7 — TOP GCI AGENT -->
+<section class="py-12" style="background:#F2F1EC;">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="flex justify-between items-start flex-wrap gap-4 mb-6">
+      <div>
+        <div class="flex items-center gap-2 mb-2">
+          <span class="pill pill-cyan">Persona G · HIGH-TICKET REALTOR</span>
+          <span class="pill pill-li">LinkedIn</span>
+          <span class="pill pill-ig">Instagram</span>
+        </div>
+        <h2 class="serif text-3xl ink">Top-GCI personal agent.</h2>
+        <p class="text-sm slate mt-1">McGrath / Belle / boutique top performer · controls own marketing budget · $3M+ GCI · personal brand, not franchise template</p>
+      </div>
+      <button class="copy-btn no-print" onclick="copyTemplate('t7')">Copy template</button>
+    </div>
+
+    <div class="template-card" id="t7">
+      <div class="template-header flex justify-between flex-wrap gap-3">
+        <div>
+          <div class="text-xs uppercase font-bold tracking-wider slate">Touch 1 · LinkedIn or IG · ego + competitive frame</div>
+          <p class="text-sm mt-1 ink"><strong>Send to:</strong> Personal agent · NOT office principal</p>
+        </div>
+        <div class="text-xs slate mono">~75 words · concise</div>
+      </div>
+      <div class="template-body">
+        <div class="chat-bubble platform-li">
+          [Name] — your [recent sale / luxury listing / award] caught my eye.
+          <br><br>
+          You already run Matterport on your premium listings. I run the next-gen of that — photoreal 3D walkthroughs that load instantly on a phone. Quality genuinely a step above. Same VPA price.
+          <br><br>
+          Sample: [splat link to a luxury listing capture]
+          <br><br>
+          Top agents in [Sydney / Melbourne / Brisbane] are starting to use it as a differentiator at the listing presentation. Worth being one of the first 5 in your network.
+          <br><br>
+          Free scan on your next listing. No obligation. Direct.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMON MISTAKES -->
+<section class="py-16 bg-white">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="pill pill-orange">Spam patterns · avoid these</div>
+    <h2 class="serif text-4xl mt-3 ink">Eight ways the DM goes straight to ignore.</h2>
+
+    <div class="grid md:grid-cols-2 gap-5 mt-8">
+      <div class="callout">
+        <div class="font-bold ink mb-1">✗ "Hope this finds you well"</div>
+        <p class="text-sm slate">Auto-flag for "boilerplate cold outreach". Cut it. Start with the specific reference.</p>
+      </div>
+      <div class="callout">
+        <div class="font-bold ink mb-1">✗ "I came across your profile"</div>
+        <p class="text-sm slate">Lazy. They know you didn't. Reference an actual project, post, or listing — by name.</p>
+      </div>
+      <div class="callout">
+        <div class="font-bold ink mb-1">✗ Wall of text · no link</div>
+        <p class="text-sm slate">Visual product = always link in first message. Words alone do not convey what a splat looks like.</p>
+      </div>
+      <div class="callout">
+        <div class="font-bold ink mb-1">✗ Three asks in one DM</div>
+        <p class="text-sm slate">Meeting, sale, referrals, intros — all in one message = none. One concrete next step per touch.</p>
+      </div>
+      <div class="callout">
+        <div class="font-bold ink mb-1">✗ "Synergy / cutting-edge / revolutionary"</div>
+        <p class="text-sm slate">Buzzword density inversely correlates with reply rate. Australian English, plain, direct.</p>
+      </div>
+      <div class="callout">
+        <div class="font-bold ink mb-1">✗ Auto-pasted same DM to 50 people</div>
+        <p class="text-sm slate">LinkedIn ranking flags identical messages. 25/day cap with manual personalisation wins over 100/day templated.</p>
+      </div>
+      <div class="callout">
+        <div class="font-bold ink mb-1">✗ Following up daily</div>
+        <p class="text-sm slate">Touch 1 → wait 5 working days → Touch 2 → wait 7 working days → Touch 3 → STOP. Three touches max.</p>
+      </div>
+      <div class="callout">
+        <div class="font-bold ink mb-1">✗ Apologising for the DM</div>
+        <p class="text-sm slate">"Sorry to reach out cold" — weak frame. You're offering value. Behave like it. Don't open by lowering your own status.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PIPELINE / WORKFLOW -->
+<section class="navy-bg py-16 relative overflow-hidden">
+  <div class="grain"></div>
+  <div class="max-w-[1240px] mx-auto px-6 relative">
+    <div class="pill pill-dark">DM operations</div>
+    <h2 class="serif text-4xl mt-3 text-white">Run this as a daily ritual.</h2>
+
+    <div class="grid md:grid-cols-4 gap-5 mt-8">
+      <div class="card-dark p-5">
+        <div class="text-xs uppercase font-bold tracking-wider text-cyan-300">9:00am</div>
+        <h3 class="text-lg font-bold text-white mt-1">Research block · 30 min</h3>
+        <p class="text-sm text-slate-400 mt-2">5 targets researched. Their projects, recent posts, decision context. Build the personalisation hooks for the day's batch.</p>
+      </div>
+      <div class="card-dark p-5">
+        <div class="text-xs uppercase font-bold tracking-wider text-cyan-300">9:30am</div>
+        <h3 class="text-lg font-bold text-white mt-1">Send block · 45 min</h3>
+        <p class="text-sm text-slate-400 mt-2">5 Touch-1 DMs (new). 5 Touch-2 DMs (5-day followups). 5 Touch-3 DMs (12-day followups). 15 total.</p>
+      </div>
+      <div class="card-dark p-5">
+        <div class="text-xs uppercase font-bold tracking-wider text-cyan-300">10:15am</div>
+        <h3 class="text-lg font-bold text-white mt-1">Reply block · 30 min</h3>
+        <p class="text-sm text-slate-400 mt-2">Reply to overnight responses. Book meetings if appropriate. Send pricing one-pager if "send me info".</p>
+      </div>
+      <div class="card-dark p-5">
+        <div class="text-xs uppercase font-bold tracking-wider text-cyan-300">10:45am</div>
+        <h3 class="text-lg font-bold text-white mt-1">Track block · 15 min</h3>
+        <p class="text-sm text-slate-400 mt-2">Update CRM/spreadsheet. Note objection patterns. Update template wording if a phrase isn't working.</p>
+      </div>
+    </div>
+
+    <div class="card-dark p-7 mt-8" style="border-color:rgba(0,212,255,.3);">
+      <div class="grid md:grid-cols-12 gap-6 items-center">
+        <div class="md:col-span-7">
+          <div class="text-xs uppercase font-bold tracking-wider text-cyan-300">Weekly cadence target</div>
+          <h3 class="text-2xl font-bold text-white mt-1">75 Touch-1 DMs · 25 Touch-2 · 25 Touch-3 per week</h3>
+          <p class="text-sm text-slate-300 mt-3 leading-relaxed">
+            At ~15% reply rate that's ~11 fresh conversations per week.
+            At ~6% meeting-book rate that's ~5 booked meetings per week.
+            At ~30% paid-conversion from meetings that's ~1.5 paid jobs per week from DMs alone.
+            Add walk-in + phone + referrals on top.
+          </p>
+        </div>
+        <div class="md:col-span-5 grid grid-cols-2 gap-3">
+          <div class="text-center p-4 rounded-xl" style="background:rgba(0,212,255,.06);">
+            <div class="text-xs uppercase tracking-wider font-bold text-cyan-300">75/wk</div>
+            <div class="text-2xl font-bold text-white mt-1">Touch 1</div>
+          </div>
+          <div class="text-center p-4 rounded-xl" style="background:rgba(255,184,28,.06);">
+            <div class="text-xs uppercase tracking-wider font-bold" style="color:#FFD27A;">~5/wk</div>
+            <div class="text-2xl font-bold text-white mt-1">Meetings</div>
+          </div>
+          <div class="text-center p-4 rounded-xl" style="background:rgba(16,185,129,.06);">
+            <div class="text-xs uppercase tracking-wider font-bold" style="color:#5CD9A4;">~1.5/wk</div>
+            <div class="text-2xl font-bold text-white mt-1">Paid jobs</div>
+          </div>
+          <div class="text-center p-4 rounded-xl" style="background:rgba(255,107,53,.06);">
+            <div class="text-xs uppercase tracking-wider font-bold" style="color:#FFB596;">~$1.2K</div>
+            <div class="text-2xl font-bold text-white mt-1">Avg ticket</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout-blue mt-6" style="background:rgba(0,212,255,.06); border-color:rgba(0,212,255,.3); color:#E6EAF2;">
+      <div class="font-bold text-white mb-1">LinkedIn Premium ($30 AUD/mo) is worth it</div>
+      <p class="text-sm text-slate-300">Higher DM caps · InMail credits · advanced search filters by company size + role + suburb · who-viewed-your-profile. For 25 DMs/day cadence on 5 days/week, basic LinkedIn throttles. Premium unblocks. Sales Navigator ($120/mo) only worth it once you're scaling past 100 DMs/wk consistently.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="py-12 bg-white border-t border-slate-200">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="grid md:grid-cols-3 gap-8 text-sm">
+      <div>
+        <div class="font-bold ink">Tool 06 · LinkedIn + Instagram DM templates</div>
+        <div class="text-xs slate mt-2 mono">Seven personas · three-touch sequences · operations playbook · prepared May 2026</div>
+      </div>
+      <div>
+        <div class="font-bold ink mb-2">Use this with</div>
+        <ul class="space-y-1 text-xs slate">
+          <li>· <a href="05_cold_outreach_scripts.html" class="text-cyan-700 underline">Tool 05 — Cold scripts</a> (phone + walk-in follow-up)</li>
+          <li>· <a href="02_architect_builder_angle.html" class="text-cyan-700 underline">Report 02 — Architect angle</a> (personas A–E rationale)</li>
+          <li>· <a href="01_realtor_agency_outreach.html" class="text-cyan-700 underline">Report 01 — Realtor angle</a> (personas F–G rationale)</li>
+          <li>· <a href="04_one_page_summary.html" class="text-cyan-700 underline">04 — One-page summary</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="font-bold ink mb-2">Operational rules</div>
+        <ul class="space-y-1 text-xs slate">
+          <li>· 25 DMs/day cap · quality > volume</li>
+          <li>· 3-touch sequence max · then stop</li>
+          <li>· Always link splat in Touch 1</li>
+          <li>· Always reference specific project / post / sale</li>
+          <li>· Track reply rate per persona — adjust templates monthly</li>
+        </ul>
+      </div>
+    </div>
+    <div class="rule my-8"></div>
+    <div class="text-xs slate text-center">Internal venture tool · not for distribution outside Fil + cousin</div>
+  </div>
+</footer>
+
+<script>
+function copyTemplate(id){
+  const el = document.getElementById(id);
+  const bubbles = el.querySelectorAll('.chat-bubble');
+  const text = Array.from(bubbles).map((b,i)=>`--- Touch ${i+1} ---\n${b.innerText}`).join('\n\n');
+  navigator.clipboard.writeText(text).then(()=>{ event.target.textContent = 'Copied ✓'; setTimeout(()=>event.target.textContent='Copy template', 1800); });
+}
+</script>
+
+</body>
+</html>

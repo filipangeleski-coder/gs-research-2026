@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Report 01 — Realtor Agency Outreach (AU) · 3DGS Service Venture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root{
+    --navy:#0A1628; --navy2:#0F1F35; --navy3:#16294A;
+    --cyan:#00D4FF; --cyan2:#3DDFFF; --orange:#FF6B35; --gold:#FFB81C;
+    --paper:#FAFAF7; --paper2:#F2F1EC; --ink:#0F172A; --slate:#475569;
+    --mute:#94A3B8; --line:#E2E8F0; --green:#10B981; --red:#EF4444;
+  }
+  *{ -webkit-font-smoothing:antialiased; }
+  html,body{ background:var(--paper); color:var(--ink); font-family:'Inter',system-ui,sans-serif; }
+  .serif{ font-family:'Instrument Serif',Georgia,serif; font-weight:400; letter-spacing:-0.01em; }
+  .mono{ font-family:'JetBrains Mono',ui-monospace,monospace; }
+  .ink{ color:var(--ink); } .slate{ color:var(--slate); } .mute{ color:var(--mute); }
+  .navy-bg{ background:var(--navy); color:#E6EAF2; }
+  .grad-hero{
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(0,212,255,.18), transparent 60%),
+      radial-gradient(900px 500px at 10% 110%, rgba(255,107,53,.16), transparent 60%),
+      linear-gradient(180deg,#06101E 0%, #0A1628 60%, #0F1F35 100%);
+  }
+  .grain::before{
+    content:""; position:absolute; inset:0; pointer-events:none; opacity:.06; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+  .num{ font-variant-numeric: tabular-nums; }
+  .h-headline{ font-family:'Inter',sans-serif; font-weight:900; letter-spacing:-0.03em; line-height:0.95; }
+  .pill{ display:inline-flex; align-items:center; gap:.4rem; padding:.3rem .65rem; border-radius:999px; font-size:.72rem; font-weight:600; letter-spacing:.02em; text-transform:uppercase; }
+  .pill-dark{ background:rgba(255,255,255,.06); color:#9FD9FF; border:1px solid rgba(0,212,255,.25); }
+  .pill-cyan{ background:rgba(0,212,255,.12); color:#0a7ea8; border:1px solid rgba(0,212,255,.35); }
+  .pill-orange{ background:rgba(255,107,53,.12); color:#a8420f; border:1px solid rgba(255,107,53,.35); }
+  .pill-green{ background:rgba(16,185,129,.12); color:#0b6e4f; border:1px solid rgba(16,185,129,.35); }
+  .pill-red{ background:rgba(239,68,68,.10); color:#a01d1d; border:1px solid rgba(239,68,68,.30); }
+  .card{ background:#fff; border:1px solid var(--line); border-radius:18px; }
+  .card-dark{ background:linear-gradient(160deg,#0F1F35 0%, #0A1628 100%); border:1px solid rgba(255,255,255,.08); border-radius:18px; color:#E6EAF2; }
+  .stat{ font-feature-settings:"tnum"; font-weight:800; letter-spacing:-0.04em; }
+  .rule{ height:1px; background:linear-gradient(90deg,transparent, rgba(0,0,0,.12), transparent); }
+  .rule-dark{ height:1px; background:linear-gradient(90deg,transparent, rgba(255,255,255,.18), transparent); }
+  .table-clean th{ text-align:left; font-size:.72rem; text-transform:uppercase; letter-spacing:.06em; color:#64748B; font-weight:700; padding:.65rem .8rem; border-bottom:1px solid var(--line); }
+  .table-clean td{ padding:.85rem .8rem; border-bottom:1px solid var(--line); font-size:.92rem; vertical-align:top; }
+  .table-clean tr:last-child td{ border-bottom:0; }
+  .table-clean tr:hover td{ background:#FAFAF7; }
+  .marker{ display:inline-block; width:8px; height:8px; border-radius:2px; margin-right:.5rem; vertical-align:middle; }
+  .callout{ background:linear-gradient(180deg,#FFF7ED 0%, #FFFBEB 100%); border:1px solid #FED7AA; border-left:4px solid #EA580C; padding:1.2rem 1.4rem; border-radius:12px; }
+  .callout-blue{ background:linear-gradient(180deg,#EFF9FF 0%, #F0F9FF 100%); border:1px solid #BAE6FD; border-left:4px solid #0284C7; padding:1.2rem 1.4rem; border-radius:12px; }
+  .callout-dark{ background:linear-gradient(180deg,rgba(0,212,255,.06), rgba(0,212,255,.02)); border:1px solid rgba(0,212,255,.25); border-left:4px solid var(--cyan); padding:1.2rem 1.4rem; border-radius:12px; color:#E6EAF2; }
+  .stat-card{ background:#fff; border:1px solid var(--line); border-radius:16px; padding:1.4rem 1.5rem; }
+  .glow{ box-shadow: 0 0 0 1px rgba(0,212,255,.2), 0 10px 40px -10px rgba(0,212,255,.25); }
+  .kbd{ font-family:'JetBrains Mono',monospace; font-size:.78rem; padding:2px 6px; background:#0F172A; color:#E2E8F0; border-radius:4px; }
+  .timeline-dot{ width:14px; height:14px; border-radius:999px; background:var(--cyan); box-shadow:0 0 0 4px rgba(0,212,255,.18); }
+  .timeline-line{ background:linear-gradient(180deg,var(--cyan),var(--orange)); }
+  .badge-no{ color:#a01d1d; }
+  .badge-yes{ color:#0b6e4f; }
+  .grad-text{ background:linear-gradient(90deg,var(--cyan2) 0%, #C9F2FF 60%, #FFE7C7 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .gridlines{ background-image:linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 24px 24px; }
+  @media print{
+    .no-print{ display:none !important; }
+    body{ background:#fff; }
+    .navy-bg, .card-dark, .grad-hero{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .page-break{ break-before:page; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="no-print sticky top-0 z-50 backdrop-blur bg-white/80 border-b border-slate-200">
+  <div class="max-w-[1240px] mx-auto px-6 h-14 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-7 h-7 rounded-md flex items-center justify-center" style="background:var(--navy);">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="6" cy="6" r="3" fill="#00D4FF"/><circle cx="17" cy="9" r="4" fill="#FF6B35"/><circle cx="10" cy="17" r="3.5" fill="#FFB81C"/></svg>
+      </div>
+      <div class="text-sm font-bold tracking-tight">3DGS Service Venture · AU</div>
+      <span class="pill pill-cyan">Report 01 / 03</span>
+    </div>
+    <div class="flex items-center gap-1 text-sm">
+      <a href="index.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 text-slate-600">Index</a>
+      <a href="01_realtor_agency_outreach.html" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white">Realtor</a>
+      <a href="02_architect_builder_angle.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 text-slate-600">Architect</a>
+      <a href="03_technical_capture_workflow.html" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 text-slate-600">Workflow</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="grad-hero text-white relative overflow-hidden">
+  <div class="grain"></div>
+  <div class="absolute inset-0 gridlines opacity-30 pointer-events-none"></div>
+  <div class="max-w-[1240px] mx-auto px-6 pt-16 pb-20 relative">
+    <div class="pill pill-dark mb-6"><span>📍 Australian market focus</span><span>·</span><span>May 2026</span></div>
+    <h1 class="h-headline text-5xl md:text-7xl text-white max-w-[900px]">The realtor agency play.</h1>
+    <h2 class="serif text-3xl md:text-5xl mt-4 grad-text max-w-[900px]">Volume lane. Tight window. Domain ships 1&nbsp;July&nbsp;2026.</h2>
+    <p class="mt-7 text-lg md:text-xl text-slate-300 max-w-[760px] leading-relaxed">
+      The realtor lane is the obvious 3DGS play in Australia — biggest pool of buyers, clearest pricing comp (Matterport),
+      vendor-funded marketing already in the workflow. It is also the most contested and shortest-window opportunity in this venture.
+      This report sizes it, names the players, and gives you a 90-day move plan.
+    </p>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12">
+      <div class="card-dark p-5">
+        <div class="text-xs text-cyan-300 font-semibold tracking-wider uppercase">AU agency franchise industry</div>
+        <div class="stat text-4xl mt-2">$12.0B</div>
+        <div class="text-xs text-slate-400 mt-1">2026 · IBISWorld · 840 businesses</div>
+      </div>
+      <div class="card-dark p-5">
+        <div class="text-xs text-cyan-300 font-semibold tracking-wider uppercase">Typical VPA per listing</div>
+        <div class="stat text-4xl mt-2">$3–10K</div>
+        <div class="text-xs text-slate-400 mt-1">Mid-tier to premium · vendor-paid</div>
+      </div>
+      <div class="card-dark p-5">
+        <div class="text-xs text-cyan-300 font-semibold tracking-wider uppercase">Domain 3D rollout</div>
+        <div class="stat text-4xl mt-2">1,700+</div>
+        <div class="text-xs text-slate-400 mt-1">Suburbs · from 1 July 2026 · Platinum Edge</div>
+      </div>
+      <div class="card-dark p-5">
+        <div class="text-xs text-cyan-300 font-semibold tracking-wider uppercase">Open window</div>
+        <div class="stat text-4xl mt-2">~6–12 mo</div>
+        <div class="text-xs text-slate-400 mt-1">Before incumbents ship 3DGS at scale</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE INFLECTION -->
+<section class="py-20 bg-white">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="grid md:grid-cols-12 gap-10">
+      <div class="md:col-span-5">
+        <div class="pill pill-orange">⚠ The thing your cousin needs to know first</div>
+        <h2 class="serif text-5xl mt-4 ink">The Domain 1&nbsp;July&nbsp;2026 inflection.</h2>
+        <p class="mt-5 text-lg slate leading-relaxed">
+          Domain announced a nationwide rollout of 3D property tours from 1 July 2026,
+          across <strong>more than 1,700 suburbs</strong> in Sydney, Melbourne, Brisbane,
+          Perth, Adelaide and the Gold Coast, available through participating agents on the
+          <strong>Platinum Edge subscription</strong>. Delivery: in-house photographers and
+          licensed drone operators, embedded as <em>core platform infrastructure</em>.
+        </p>
+        <p class="mt-4 text-lg slate leading-relaxed">
+          Translation: Domain is verticalising. They are not opening this up to third-party
+          3DGS providers. realestate.com.au is still using approved external providers
+          (<span class="kbd">Kuula</span>, <span class="kbd">iGUIDE</span>, <span class="kbd">Matterport</span>)
+          but that is unlikely to last more than 12–18 months once Domain proves the volume play.
+        </p>
+        <div class="callout mt-6">
+          <div class="font-semibold ink mb-1">What it means for you</div>
+          <div class="text-sm slate leading-relaxed">
+            You cannot win the volume lane long-term competing on portal-embedded tours.
+            You CAN win the next 6–12 months by being faster, cheaper, and visibly better
+            than Matterport — and you CAN win permanently in segments Domain will not cover
+            (off-market, luxury, vendor-direct, architect/builder, commercial).
+          </div>
+        </div>
+      </div>
+      <div class="md:col-span-7">
+        <div class="card p-6">
+          <div class="text-xs font-bold tracking-wider uppercase slate">Adoption timeline · AU real estate 3D tours</div>
+          <h3 class="text-2xl font-bold mt-1 ink">The window is closing fast</h3>
+          <div class="mt-6" style="height:340px;"><canvas id="timelineChart"></canvas></div>
+          <div class="rule mt-6"></div>
+          <div class="grid grid-cols-3 gap-4 mt-5 text-xs">
+            <div><span class="marker" style="background:#94A3B8"></span>Matterport (incumbent)</div>
+            <div><span class="marker" style="background:#00D4FF"></span>Domain 3D / Platinum Edge</div>
+            <div><span class="marker" style="background:#FF6B35"></span>Your 3DGS window</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE MARKET -->
+<section class="navy-bg py-20 relative overflow-hidden">
+  <div class="grain"></div>
+  <div class="max-w-[1240px] mx-auto px-6 relative">
+    <div class="grid md:grid-cols-12 gap-10">
+      <div class="md:col-span-4">
+        <div class="pill pill-dark">02 · Market sizing</div>
+        <h2 class="serif text-5xl mt-4 text-white">Where the money already flows.</h2>
+        <p class="mt-5 text-slate-300 text-lg leading-relaxed">
+          Australian vendors already pay for premium marketing. The model is called
+          <strong class="text-cyan-300">Vendor-Paid Advertising (VPA)</strong> — and it is
+          functionally a budget envelope your service slots straight into.
+        </p>
+        <ul class="mt-6 space-y-3 text-slate-300 text-sm">
+          <li class="flex gap-3"><span class="text-cyan-300 font-bold">✓</span> Vendor pays VPA <em>upfront</em> (or finance ~6–7% interest), separate from agent commission</li>
+          <li class="flex gap-3"><span class="text-cyan-300 font-bold">✓</span> Payable whether the property sells or not</li>
+          <li class="flex gap-3"><span class="text-cyan-300 font-bold">✓</span> Mid-tier package: $3,000–$5,500. Premium: $10,000+</li>
+          <li class="flex gap-3"><span class="text-cyan-300 font-bold">✓</span> Includes: photo, video, floorplan, signboard, social, database, portal premium placement</li>
+        </ul>
+      </div>
+      <div class="md:col-span-8">
+        <div class="card-dark p-6 glow">
+          <div class="grid md:grid-cols-2 gap-6">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-cyan-300">Typical VPA breakdown (mid-tier ~$5K)</div>
+              <h3 class="text-2xl font-bold mt-1 text-white">Your slot is the photo + 3D + video stack</h3>
+              <div class="mt-6" style="height:320px;"><canvas id="vpaPie"></canvas></div>
+            </div>
+            <div class="border-l border-white/10 pl-6">
+              <div class="text-xs font-bold uppercase tracking-wider text-cyan-300">The actual money you're targeting</div>
+              <h3 class="text-2xl font-bold mt-1 text-white">Photo + 3D = $1,200–$2,500 per listing</h3>
+              <p class="mt-3 text-slate-300 leading-relaxed text-sm">
+                You aren't asking the vendor for "new" money. You're asking the agency to
+                <em>reallocate</em> the photo + 3D portion of an existing VPA budget away from
+                a Matterport contractor and toward you. The agency doesn't pay; the vendor doesn't
+                feel it. The agency just gets a better-looking listing.
+              </p>
+              <div class="rule-dark my-6"></div>
+              <div class="space-y-3 text-sm">
+                <div class="flex justify-between"><span class="text-slate-300">Existing Matterport spend</span><span class="num font-bold text-white">$700–$1,800</span></div>
+                <div class="flex justify-between"><span class="text-slate-300">Your 3DGS slot</span><span class="num font-bold text-cyan-300">$600–$1,500</span></div>
+                <div class="flex justify-between"><span class="text-slate-300">Photo bundle (often same vendor)</span><span class="num font-bold text-white">$400–$900</span></div>
+                <div class="flex justify-between"><span class="text-slate-300">Floorplan + drone exterior</span><span class="num font-bold text-white">$200–$500</span></div>
+              </div>
+              <div class="mt-6 p-4 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-sm text-cyan-100">
+                <strong>Bundle play:</strong> sell the WHOLE photo+3D+floorplan stack and you collect $1,500–$3,500 per listing instead of slot-fighting on the 3D line alone.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE FRANCHISE LANDSCAPE -->
+<section class="py-20 bg-paper" style="background:var(--paper2);">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="flex justify-between items-end mb-10 flex-wrap gap-4">
+      <div>
+        <div class="pill pill-cyan">03 · Franchise landscape</div>
+        <h2 class="serif text-5xl mt-4 ink">Who you actually pitch to.</h2>
+        <p class="mt-3 text-lg slate max-w-[640px]">Five franchise groups carry the load. Each has a different decision-maker, sales motion, and price tolerance.</p>
+      </div>
+      <div class="text-xs slate mono">Source: IBISWorld 2026 · Property Noise AU · Franchise Buyer · Entry Education</div>
+    </div>
+
+    <div class="card overflow-hidden">
+      <table class="w-full table-clean">
+        <thead>
+          <tr>
+            <th>Franchise</th>
+            <th>Offices (AU)</th>
+            <th>Strength</th>
+            <th>Decision maker for marketing</th>
+            <th>Best entry move</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="font-bold ink">Ray White</div><div class="text-xs slate">Est. 1902 · #1 by volume</div></td>
+            <td><span class="num font-bold">1,000+</span><div class="text-xs slate">$95B+ p.a. sold</div></td>
+            <td>Scale. Default benchmark. Every other group is chasing them.</td>
+            <td>Office Principal (each franchise is independent) · Marketing Manager at network level for centralised pilots</td>
+            <td>Land ONE principal in a high-volume suburb. Case-study that office. Use it as a wedge into the network.</td>
+          </tr>
+          <tr>
+            <td><div class="font-bold ink">LJ Hooker</div><div class="text-xs slate">Est. 1928 · National heritage</div></td>
+            <td><span class="num font-bold">700+</span><div class="text-xs slate">Every state & territory</div></td>
+            <td>Geographic spread. Older agent demographic, less tech-greedy.</td>
+            <td>Office Principal · State Marketing Manager</td>
+            <td>Pitch as "Matterport upgrade at same VPA cost". Conservative buyers like familiar framing.</td>
+          </tr>
+          <tr>
+            <td><div class="font-bold ink">McGrath</div><div class="text-xs slate">Est. 1988 · ASX-listed</div></td>
+            <td><span class="num font-bold">~100+</span><div class="text-xs slate">Premium metro</div></td>
+            <td>Sydney/Melb/Bris luxury. Punches above weight. Highest $/sale.</td>
+            <td>Office Principal · Personal Agent (top GCI agents have their own marketing budget)</td>
+            <td><strong>This is the highest-ticket lane.</strong> McGrath agents care about differentiation more than price. Pitch luxury VPA $8–12K listings.</td>
+          </tr>
+          <tr>
+            <td><div class="font-bold ink">Belle Property</div><div class="text-xs slate">Relaunched franchise 2007</div></td>
+            <td><span class="num font-bold">170+</span><div class="text-xs slate">NSW/VIC/QLD/SA/WA/TAS/ACT</div></td>
+            <td>Premium-leaning, design-conscious. Brand strength in marketing-savvy listings.</td>
+            <td>Office Principal · State Director · Marketing Lead</td>
+            <td>Best fit for your craft positioning. Belle agents are visual storytellers. Lead with portfolio not price.</td>
+          </tr>
+          <tr>
+            <td><div class="font-bold ink">Harcourts</div><div class="text-xs slate">NZ-AU peer to Ray White</div></td>
+            <td><span class="num font-bold">~250+ AU</span><div class="text-xs slate">Top-5 by network</div></td>
+            <td>Trans-Tasman. Strong in mid-market suburban Australia.</td>
+            <td>Office Principal · BDM</td>
+            <td>Volume play. Compete on bundle price + turnaround time.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-4 mt-8">
+      <div class="callout-blue">
+        <div class="font-semibold ink mb-1">Independents (~50% of AU agencies)</div>
+        <div class="text-sm slate">840 agency businesses in AU. Top 5 franchises cover roughly half. The other half is independents and boutiques — often the FASTER decision makers, no franchise marketing template to override.</div>
+      </div>
+      <div class="callout-blue">
+        <div class="font-semibold ink mb-1">Each franchise office is independent</div>
+        <div class="text-sm slate">Even Ray White and LJ Hooker offices are individually owned. The decision maker is the <strong>Office Principal</strong>, not "head office". You pitch 50 principals, not 5 franchises.</div>
+      </div>
+      <div class="callout-blue">
+        <div class="font-semibold ink mb-1">Top GCI agents have their own budget</div>
+        <div class="text-sm slate">A McGrath agent writing $3M+ GCI/yr controls their own marketing spend. Direct-to-agent (not principal) is often the fastest sale in premium suburbs.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3DGS vs MATTERPORT -->
+<section class="py-20 navy-bg relative overflow-hidden">
+  <div class="grain"></div>
+  <div class="max-w-[1240px] mx-auto px-6 relative">
+    <div class="pill pill-dark">04 · The differentiator</div>
+    <h2 class="serif text-5xl mt-4 text-white">3DGS vs Matterport — the comparison you'll do 100 times.</h2>
+    <p class="mt-3 text-slate-300 max-w-[760px] text-lg">Memorise this table. Every conversation with an agency principal lands here within 10 minutes.</p>
+
+    <div class="grid md:grid-cols-12 gap-8 mt-10">
+      <div class="md:col-span-7 card-dark p-2">
+        <table class="w-full table-clean" style="color:#E2E8F0;">
+          <thead>
+            <tr><th style="color:#9FD9FF;">Dimension</th><th style="color:#9FD9FF;">Matterport (incumbent)</th><th style="color:#9FD9FF;">3DGS (you)</th></tr>
+          </thead>
+          <tbody style="color:#CBD5E1;">
+            <tr><td><strong style="color:#fff;">Capture hardware</strong></td><td>Pro2 camera $3K+, or iPhone Pro</td><td>iPhone Pro / Android LiDAR — free if owned</td></tr>
+            <tr><td><strong style="color:#fff;">Capture time on-site</strong></td><td>60–120 min, tripod-based</td><td>15–45 min, walk-through</td></tr>
+            <tr><td><strong style="color:#fff;">Visual realism</strong></td><td>Mesh-based dollhouse, plasticky on close-up</td><td>Photoreal — true light, shadow, depth, materials</td></tr>
+            <tr><td><strong style="color:#fff;">Hosting</strong></td><td>$20/month per scan on Matterport cloud</td><td>Free on superspl.at, or self-host (MIT licence)</td></tr>
+            <tr><td><strong style="color:#fff;">File format</strong></td><td>Proprietary, locked to Matterport</td><td>Open — Khronos glTF extension ratifies Q2 2026</td></tr>
+            <tr><td><strong style="color:#fff;">Mobile web FPS</strong></td><td>~30 fps, loading bars</td><td>100+ fps, instant flythrough</td></tr>
+            <tr><td><strong style="color:#fff;">Portal compatibility</strong></td><td>Direct embed on realestate.com.au + Domain</td><td>External link only on REA (for now); Domain proprietary</td></tr>
+            <tr><td><strong style="color:#fff;">AU vendor price (mid-tier home)</strong></td><td>$700–$1,800</td><td>$600–$1,500</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="md:col-span-5">
+        <div class="callout-dark mb-4">
+          <div class="font-bold text-white mb-2">Your winning sentence</div>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            "Same price as the Matterport you're paying for now. Captured in 30 minutes with an iPhone.
+            Loads on a buyer's phone in 2 seconds at 100fps. Looks like they're standing there.
+            We can scan your next listing this week."
+          </p>
+        </div>
+        <div class="card-dark p-5">
+          <div class="text-xs uppercase tracking-wider font-bold text-cyan-300">Side-by-side score · agent-perceived value</div>
+          <div class="mt-4" style="height:240px;"><canvas id="compareBar"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-4 mt-10">
+      <div class="card-dark p-5">
+        <div class="text-cyan-300 text-xs font-bold uppercase tracking-wider">Where Matterport still beats you</div>
+        <ul class="mt-3 space-y-2 text-sm text-slate-300">
+          <li>• Direct embed in REA carousel slot 2 (officially supported provider)</li>
+          <li>• Auto-floorplan generation (huge for vendor convenience)</li>
+          <li>• Established brand — vendors know what "Matterport" means</li>
+          <li>• Measure tool (room dimensions inside tour)</li>
+        </ul>
+      </div>
+      <div class="card-dark p-5">
+        <div class="text-cyan-300 text-xs font-bold uppercase tracking-wider">Where 3DGS wins outright</div>
+        <ul class="mt-3 space-y-2 text-sm text-slate-300">
+          <li>• Photoreal quality (instantly visible "wow")</li>
+          <li>• Speed of capture + delivery (next-day vs 3–5 days)</li>
+          <li>• Cost of hardware (~$0 vs $3K+)</li>
+          <li>• Hosting cost ($0 vs $20/mo per scan)</li>
+          <li>• Exterior + grounds + streetscape in one continuous scene</li>
+        </ul>
+      </div>
+      <div class="card-dark p-5">
+        <div class="text-cyan-300 text-xs font-bold uppercase tracking-wider">Hybrid offer (highest win-rate)</div>
+        <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+          Sell BOTH. Vendor pays a single line — you deliver the Matterport scan for portal-embed PLUS the 3DGS premium tour for the agent's
+          social/website/QR-code-on-signboard. Charge $1,400–$2,200 combined. Margin: $900–$1,500.
+          Locks you in as the only-provider.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BUNDLE STRUCTURES -->
+<section class="py-20 bg-white">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="pill pill-cyan">05 · Revenue models</div>
+    <h2 class="serif text-5xl mt-4 ink">Five bundle structures, ranked by leverage.</h2>
+    <p class="mt-3 text-lg slate max-w-[760px]">Per-listing one-offs are the trap. Build recurring + locked-in revenue from day one.</p>
+
+    <div class="grid md:grid-cols-12 gap-6 mt-10">
+
+      <div class="md:col-span-5">
+        <div class="card p-6 h-full">
+          <div class="flex items-start justify-between mb-3">
+            <div>
+              <div class="pill pill-orange">A · Per-listing premium</div>
+              <h3 class="text-2xl font-bold mt-3 ink">The wedge</h3>
+            </div>
+            <div class="text-right"><div class="text-xs uppercase slate font-bold">Risk</div><div class="font-bold ink">Low</div></div>
+          </div>
+          <p class="text-sm slate leading-relaxed">$600–$1,500 per listing. Agency adds to VPA package. Vendor pays. Agency keeps 20–30% margin if they on-sell.</p>
+          <div class="rule my-4"></div>
+          <div class="grid grid-cols-2 gap-3 text-sm">
+            <div><div class="text-xs slate uppercase font-bold">Annual revenue</div><div class="font-bold ink text-lg">$144–360K</div><div class="text-xs slate">at 4–5 listings/wk</div></div>
+            <div><div class="text-xs slate uppercase font-bold">Effort</div><div class="font-bold ink text-lg">High</div><div class="text-xs slate">Constant sales hunt</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="md:col-span-7">
+        <div class="card p-6 h-full">
+          <div class="flex items-start justify-between mb-3">
+            <div>
+              <div class="pill pill-cyan">B · Agency retainer 🔒 best for early</div>
+              <h3 class="text-2xl font-bold mt-3 ink">Pay monthly, scan unlimited (capped)</h3>
+            </div>
+            <div class="text-right"><div class="text-xs uppercase slate font-bold">Risk</div><div class="font-bold ink">Med</div></div>
+          </div>
+          <p class="text-sm slate leading-relaxed">$3K–$8K/month per agency office for unlimited scans within a postcode (capped at e.g. 12/month). Agency markets it as "every listing comes with 3D".</p>
+          <div class="rule my-4"></div>
+          <div class="grid grid-cols-3 gap-3 text-sm">
+            <div><div class="text-xs slate uppercase font-bold">3 offices</div><div class="font-bold ink text-lg">$108–288K/yr</div></div>
+            <div><div class="text-xs slate uppercase font-bold">8 offices</div><div class="font-bold ink text-lg">$288–768K/yr</div></div>
+            <div><div class="text-xs slate uppercase font-bold">Lock-in</div><div class="font-bold ink text-lg">12mo</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="md:col-span-4">
+        <div class="card p-6 h-full" style="border-color:#FFB81C;">
+          <div class="flex items-start justify-between mb-3">
+            <div>
+              <div class="pill pill-orange">C · Franchise regional exclusive</div>
+              <h3 class="text-xl font-bold mt-3 ink">One provider per region</h3>
+            </div>
+          </div>
+          <p class="text-sm slate leading-relaxed">Pitch e.g. all Ray White offices in Brisbane North an exclusive 3DGS deal. Discounted per-listing rate ($450) for guaranteed volume. They get a marketing advantage; you get a moat.</p>
+          <div class="rule my-4"></div>
+          <div class="text-xs slate uppercase font-bold">Realistic target</div>
+          <div class="font-bold ink text-lg">$200–500K/yr</div><div class="text-xs slate">per regional cluster</div>
+        </div>
+      </div>
+
+      <div class="md:col-span-4">
+        <div class="card p-6 h-full">
+          <div class="flex items-start justify-between mb-3">
+            <div>
+              <div class="pill pill-cyan">D · Vendor-direct upsell</div>
+              <h3 class="text-xl font-bold mt-3 ink">QR code on the signboard</h3>
+            </div>
+          </div>
+          <p class="text-sm slate leading-relaxed">Agency charges vendor $1,200 retail. You're paid $800 by agency. They retain $400 margin without lifting a finger. Vendor gets a QR code on the signboard linking to the 3DGS — drives walk-by leads.</p>
+          <div class="rule my-4"></div>
+          <div class="text-xs slate uppercase font-bold">Margin per listing</div>
+          <div class="font-bold ink text-lg">~$600 net</div>
+        </div>
+      </div>
+
+      <div class="md:col-span-4">
+        <div class="card p-6 h-full">
+          <div class="flex items-start justify-between mb-3">
+            <div>
+              <div class="pill pill-green">E · White-label to incumbent</div>
+              <h3 class="text-xl font-bold mt-3 ink">Sell to BoxBrownie / Little Hinges</h3>
+            </div>
+          </div>
+          <p class="text-sm slate leading-relaxed">Hardest to land, highest leverage. BoxBrownie (AU-founded, global photo+staging) doesn't ship 3DGS yet. Become their AU capture supplier at $300/scan, they retail at $1,200, they handle sales.</p>
+          <div class="rule my-4"></div>
+          <div class="text-xs slate uppercase font-bold">If landed</div>
+          <div class="font-bold ink text-lg">$500K–$2M/yr</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="mt-10 card p-6">
+      <div class="text-xs font-bold uppercase tracking-wider slate">Revenue model comparison · year 1 realistic</div>
+      <h3 class="text-2xl font-bold mt-1 ink">Where the $$$ actually lands</h3>
+      <div class="mt-6" style="height:340px;"><canvas id="modelCompare"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- 90 DAY PLAN -->
+<section class="py-20" style="background:var(--paper2);">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="pill pill-cyan">06 · Execution</div>
+    <h2 class="serif text-5xl mt-4 ink">First 90 days, day-by-day.</h2>
+    <p class="mt-3 text-lg slate max-w-[760px]">No theory. Concrete moves. If you can't tick week 1 in 7 days, you don't have a business — you have a hobby.</p>
+
+    <div class="mt-10 grid md:grid-cols-3 gap-6">
+
+      <div class="card p-6">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-9 h-9 rounded-full flex items-center justify-center font-bold text-white" style="background:var(--navy);">1</div>
+          <div class="text-xs uppercase font-bold tracking-wider slate">Weeks 1–2 · Build the kit</div>
+        </div>
+        <h3 class="text-xl font-bold ink mb-3">Get the rig + portfolio shots</h3>
+        <ul class="space-y-2 text-sm slate">
+          <li>✓ iPhone 15 Pro / 16 Pro with LiDAR (you almost certainly have)</li>
+          <li>✓ Polycam Pro annual ($199 AUD)</li>
+          <li>✓ Postshot desktop trial (free → paid one-time when you scale)</li>
+          <li>✓ Scaniverse + Luma free for backup</li>
+          <li>✓ DJI Mini 4 Pro drone if budget allows ($1,099 AUD) — exteriors</li>
+          <li>✓ Capture: your house · parents' house · 2 mate's houses · 1 empty block · 1 commercial space</li>
+          <li>✓ Build portfolio domain (e.g. <span class="kbd">far3d.com.au</span>) — embed 4 hero splats</li>
+          <li>✓ Price card locked: $500 / $900 / $1,500 / $3,000 tiers</li>
+        </ul>
+      </div>
+
+      <div class="card p-6">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-9 h-9 rounded-full flex items-center justify-center font-bold text-white" style="background:#FF6B35;">2</div>
+          <div class="text-xs uppercase font-bold tracking-wider slate">Weeks 3–6 · Land first 3 paying clients</div>
+        </div>
+        <h3 class="text-xl font-bold ink mb-3">Free-to-paid pipeline</h3>
+        <ul class="space-y-2 text-sm slate">
+          <li>✓ Walk into 10 agency offices (Belle, McGrath, boutique indies) with iPad + portfolio loaded</li>
+          <li>✓ Offer ONE free scan per principal in exchange for a testimonial + portfolio rights</li>
+          <li>✓ Target one high-end vendor direct (your network — friend's parents selling, etc.) — discounted but PAID</li>
+          <li>✓ Lock 3 case studies in 45 days. Each gets a public page with embed</li>
+          <li>✓ Side: scan one architect's recently-finished project pro-bono — opens architect lane (see Report 02)</li>
+        </ul>
+      </div>
+
+      <div class="card p-6">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-9 h-9 rounded-full flex items-center justify-center font-bold text-white" style="background:var(--cyan); color:#000;">3</div>
+          <div class="text-xs uppercase font-bold tracking-wider slate">Weeks 7–13 · Productise + scale</div>
+        </div>
+        <h3 class="text-xl font-bold ink mb-3">Move from one-off to retainer</h3>
+        <ul class="space-y-2 text-sm slate">
+          <li>✓ Build the one-page "What is 3DGS" deck (use Report 01 chart data)</li>
+          <li>✓ Cold LinkedIn outreach to 50 agency principals (specific suburbs)</li>
+          <li>✓ Pitch ONE Ray White or Belle regional cluster for a retainer ($3K/mo trial)</li>
+          <li>✓ Apply to be a third-party REA-approved provider (if API/integration available)</li>
+          <li>✓ Day 90 target: $5K–$15K MRR signed (1 retainer + 8 one-offs)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- COLD SCRIPT -->
+    <div class="card-dark p-8 mt-10">
+      <div class="grid md:grid-cols-12 gap-8">
+        <div class="md:col-span-5">
+          <div class="pill pill-dark">📞 Cold script</div>
+          <h3 class="text-3xl font-bold text-white mt-3">The first-call template.</h3>
+          <p class="mt-4 text-slate-300 text-sm leading-relaxed">Built for an Office Principal cold-call or in-person drop-in. 90 seconds max. Adapt to your voice — don't read it word-for-word.</p>
+          <div class="mt-6 space-y-3 text-xs">
+            <div><span class="pill pill-cyan">Hook</span> Lead with the visual, not the technology</div>
+            <div><span class="pill pill-cyan">Anchor</span> Compare to known thing (Matterport)</div>
+            <div><span class="pill pill-cyan">Stakes</span> Mention Domain rollout — creates urgency</div>
+            <div><span class="pill pill-cyan">Ask</span> Free scan on next listing</div>
+          </div>
+        </div>
+        <div class="md:col-span-7">
+          <div class="rounded-xl p-6 text-sm leading-relaxed" style="background:#06101E; border:1px solid rgba(0,212,255,.2); color:#E2E8F0;">
+            <p class="text-cyan-300 mb-3 mono text-xs uppercase">// open</p>
+            <p>"G'day [Name], my name's [Fil/cousin]. I run a 3D tour service called [brandname]. I'll be quick — I've got a portfolio I want to show you on my phone, 30 seconds tops."</p>
+            <p class="text-cyan-300 mt-5 mb-3 mono text-xs uppercase">// show</p>
+            <p><em>(Hand over phone. They tap, flythrough plays at 100fps in browser.)</em> "That's the same tech Zillow and CoStar shipped last year in the US. It's called 3D Gaussian Splatting. It's not Matterport — it's the next thing after Matterport."</p>
+            <p class="text-cyan-300 mt-5 mb-3 mono text-xs uppercase">// anchor + stakes</p>
+            <p>"Same price as the Matterport you're probably running on your VPA — usually $700 to $1,500. Captured with an iPhone in 30 minutes. Loads on a buyer's phone with no app. Domain announced they're rolling out their own version across 1,700 suburbs from July — agents who are already showing 3D today get out ahead of that."</p>
+            <p class="text-cyan-300 mt-5 mb-3 mono text-xs uppercase">// ask</p>
+            <p>"Here's what I'd like to do: free scan on your next listing, full delivery, no obligation. If your vendor and the buyer feedback says it moved the needle, we talk about doing it on your standard VPA from there. If not, you've got a hero asset for free. Fair?"</p>
+            <p class="text-cyan-300 mt-5 mb-3 mono text-xs uppercase">// close</p>
+            <p>"What's the next premium listing you've got coming up?"</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RISKS -->
+<section class="py-20 bg-white">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="pill pill-orange">07 · Honest risks</div>
+    <h2 class="serif text-5xl mt-4 ink">What could kill the realtor lane.</h2>
+    <p class="mt-3 text-lg slate max-w-[760px]">No bullshit. The realtor lane has real structural risks. Knowing them gives you the counter-moves.</p>
+
+    <div class="grid md:grid-cols-2 gap-6 mt-10">
+
+      <div class="card p-6">
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold" style="background:#EF4444;">!</div>
+          <div class="flex-1">
+            <h3 class="text-xl font-bold ink">Domain locks the volume lane</h3>
+            <p class="text-sm slate mt-2">From 1 July 2026, Domain Platinum Edge agents get 3D as part of subscription. Realtors using Domain heavy will stop paying for external 3D.</p>
+            <div class="rule my-3"></div>
+            <div class="text-xs font-bold uppercase slate mb-1">Counter</div>
+            <p class="text-sm slate">Pitch realestate.com.au-heavy agencies first. Pitch off-market and luxury (Domain default delivery won't match 3DGS quality). Pitch architect/builder lane (Report 02) — Domain doesn't go there.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-6">
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold" style="background:#EF4444;">!</div>
+          <div class="flex-1">
+            <h3 class="text-xl font-bold ink">BoxBrownie / Little Hinges ship 3DGS</h3>
+            <p class="text-sm slate mt-2">AU's two largest property visual incumbents will ship 3DGS within 6–12 months. They have agency relationships you don't.</p>
+            <div class="rule my-3"></div>
+            <div class="text-xs font-bold uppercase slate mb-1">Counter</div>
+            <p class="text-sm slate">Move FAST on retainer lock-in this year. OR — flip to become their AU capture supplier (white-label model E). Don't try to out-volume them.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-6">
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold" style="background:#FFB81C;">!</div>
+          <div class="flex-1">
+            <h3 class="text-xl font-bold ink">Glass + mirrors break the scan</h3>
+            <p class="text-sm slate mt-2">Modern AU homes have floor-to-ceiling glass, mirrored splashbacks, infinity pools — 3DGS still has artefacts here. One bad delivery to a luxury agent kills your reputation.</p>
+            <div class="rule my-3"></div>
+            <div class="text-xs font-bold uppercase slate mb-1">Counter</div>
+            <p class="text-sm slate">See Report 03 — capture technique compensates for ~80% of glass issues. Plus: never promise zero artefacts. Pitch as "step-change in realism with known imperfections" not "perfect photoreal".</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-6">
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold" style="background:#FFB81C;">!</div>
+          <div class="flex-1">
+            <h3 class="text-xl font-bold ink">Conservative agents won't switch</h3>
+            <p class="text-sm slate mt-2">~50% of AU principals are 50+ years old. "Matterport" is a known noun in their head. "Gaussian Splatting" sounds like a startup wank.</p>
+            <div class="rule my-3"></div>
+            <div class="text-xs font-bold uppercase slate mb-1">Counter</div>
+            <p class="text-sm slate">Never lead with the tech name. Lead with the visual on a phone screen. Drop "Gaussian Splatting" only if they ask twice. Use brand names like "FAR 3D" or "[brandname] Live Tour".</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- VERDICT -->
+<section class="navy-bg py-20 relative overflow-hidden">
+  <div class="grain"></div>
+  <div class="max-w-[1240px] mx-auto px-6 relative">
+    <div class="grid md:grid-cols-12 gap-10 items-center">
+      <div class="md:col-span-7">
+        <div class="pill pill-dark">VERDICT · REALTOR LANE</div>
+        <h2 class="serif text-5xl text-white mt-4">Real opportunity. Short fuse. Don't lead with it.</h2>
+        <p class="mt-6 text-lg text-slate-300 leading-relaxed">
+          The realtor agency lane is the highest-volume play in AU 3DGS — and the most contested.
+          You have a 6–12 month window before Domain's own delivery and incumbent AU operators
+          (BoxBrownie, Little Hinges) make this a commodity lane. You can win meaningful revenue
+          in that window if you move fast and lock retainers. But the structural advantage is short.
+        </p>
+        <p class="mt-4 text-lg text-slate-300 leading-relaxed">
+          Strategic recommendation: <strong class="text-cyan-300">use the realtor lane as cashflow + brand-building</strong>,
+          while you build the actual moat in the architect/builder lane (Report 02). Realtor work pays the bills.
+          Architect work compounds.
+        </p>
+      </div>
+      <div class="md:col-span-5">
+        <div class="card-dark p-7 glow">
+          <div class="text-xs uppercase font-bold tracking-wider text-cyan-300">Year 1 realistic target</div>
+          <div class="stat text-6xl text-white mt-2">$180K</div>
+          <div class="text-sm text-slate-400">Solo operator · 1 retainer + 6 listings/wk · 11 months operating</div>
+          <div class="rule-dark my-6"></div>
+          <div class="text-xs uppercase font-bold tracking-wider text-cyan-300">Year 2 stretch target</div>
+          <div class="stat text-6xl text-white mt-2">$420K</div>
+          <div class="text-sm text-slate-400">2-person team · 3 retainers + 10 listings/wk · architect lane open</div>
+          <div class="rule-dark my-6"></div>
+          <div class="flex items-center gap-3">
+            <span class="pill pill-orange">⚠ Risk</span>
+            <span class="text-sm text-slate-300">Million-dollar requires team + recurring + SaaS. Not solo, not realtor-only.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER / SOURCES -->
+<footer class="py-12 bg-white border-t border-slate-200">
+  <div class="max-w-[1240px] mx-auto px-6">
+    <div class="grid md:grid-cols-3 gap-8 text-sm">
+      <div>
+        <div class="font-bold ink">Report 01 · Realtor Agency Outreach</div>
+        <div class="text-xs slate mt-2 mono">AU market · prepared May 2026 · for venture review with cousin</div>
+        <div class="text-xs slate mt-4">This report sits alongside <a href="02_architect_builder_angle.html" class="text-cyan-700 underline">Report 02 (Architect / Builder)</a> and <a href="03_technical_capture_workflow.html" class="text-cyan-700 underline">Report 03 (Capture Workflow)</a>.</div>
+      </div>
+      <div>
+        <div class="font-bold ink mb-2">Sources cited</div>
+        <ul class="space-y-1 text-xs slate">
+          <li>· IBISWorld AU Real Estate Agency Franchises 2026</li>
+          <li>· Property Noise AU — Top 5 agency groups 2026</li>
+          <li>· Franchise Buyer AU — biggest franchises</li>
+          <li>· Elite Agent — Domain 3D rollout coverage</li>
+          <li>· Realforce, Soho, KeyHive — VPA breakdowns</li>
+          <li>· VirtualToursCreator.com.au — REA embed rules</li>
+          <li>· Kuula — REA official provider listing</li>
+          <li>· PlayCanvas SuperSplat docs + MIT licence</li>
+        </ul>
+      </div>
+      <div>
+        <div class="font-bold ink mb-2">What's in the other reports</div>
+        <ul class="space-y-1 text-xs slate">
+          <li>· <strong>Report 02:</strong> Architect + builder pre-build viz, $3–15K projects, higher margin, AU bodies AIA/BDAA/HIA, target builder lists</li>
+          <li>· <strong>Report 03:</strong> Hardware kit, capture technique, app stack, Postshot/Polycam/Luma workflow, hosting + delivery, troubleshooting</li>
+        </ul>
+      </div>
+    </div>
+    <div class="rule my-8"></div>
+    <div class="text-xs slate text-center">Internal venture memo · not for distribution outside Fil + cousin</div>
+  </div>
+</footer>
+
+<script>
+  Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
+  Chart.defaults.font.size = 12;
+  Chart.defaults.color = '#475569';
+
+  // TIMELINE — adoption curve
+  new Chart(document.getElementById('timelineChart'),{
+    type:'line',
+    data:{
+      labels:['2022','2023','2024','2025','Jan 2026','Jul 2026','Jan 2027','Jul 2027','2028'],
+      datasets:[
+        { label:'Matterport (AU adoption)', data:[60,68,72,75,76,76,75,74,72], borderColor:'#94A3B8', backgroundColor:'rgba(148,163,184,.10)', tension:.35, fill:true, pointRadius:3 },
+        { label:'Domain 3D / Platinum Edge', data:[0,0,0,2,5,18,42,65,80], borderColor:'#00D4FF', backgroundColor:'rgba(0,212,255,.10)', tension:.35, fill:true, pointRadius:3, borderWidth:3 },
+        { label:'Your 3DGS window', data:[0,0,1,3,8,16,22,18,12], borderColor:'#FF6B35', backgroundColor:'rgba(255,107,53,.18)', tension:.35, fill:true, pointRadius:3, borderWidth:3 }
+      ]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins:{ legend:{ display:false }, tooltip:{ mode:'index', intersect:false } },
+      scales:{
+        y:{ grid:{ color:'rgba(0,0,0,.06)' }, ticks:{ callback:v=>v+'%' }, title:{ display:true, text:'Relative AU market presence (%)' } },
+        x:{ grid:{ display:false } }
+      }
+    }
+  });
+
+  // VPA PIE
+  new Chart(document.getElementById('vpaPie'),{
+    type:'doughnut',
+    data:{
+      labels:['Premium portal placement','Photo + 3D + video (your slot)','Floorplan + drone','Signboard','Social + database','Brochures + print'],
+      datasets:[{ data:[34,32,12,9,8,5], backgroundColor:['#1E3A5F','#00D4FF','#3DDFFF','#FF6B35','#FFB81C','#94A3B8'], borderColor:'#0A1628', borderWidth:2 }]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false, cutout:'62%',
+      plugins:{
+        legend:{ position:'right', labels:{ color:'#CBD5E1', boxWidth:12, padding:10, font:{ size:11 } } },
+        tooltip:{ callbacks:{ label:c=>` ${c.label}: ${c.parsed}% of mid-tier VPA` } }
+      }
+    }
+  });
+
+  // COMPARE BAR
+  new Chart(document.getElementById('compareBar'),{
+    type:'bar',
+    data:{
+      labels:['Visual realism','Capture speed','Portal embed','Brand recognition','Open format','Hosting cost'],
+      datasets:[
+        { label:'Matterport', data:[6,5,9,9,3,5], backgroundColor:'#94A3B8' },
+        { label:'3DGS (you)', data:[9,9,5,4,9,9], backgroundColor:'#00D4FF' }
+      ]
+    },
+    options:{
+      indexAxis:'y', responsive:true, maintainAspectRatio:false,
+      plugins:{ legend:{ labels:{ color:'#CBD5E1' } } },
+      scales:{
+        x:{ max:10, grid:{ color:'rgba(255,255,255,.06)' }, ticks:{ color:'#94A3B8' } },
+        y:{ grid:{ display:false }, ticks:{ color:'#CBD5E1' } }
+      }
+    }
+  });
+
+  // MODEL COMPARE
+  new Chart(document.getElementById('modelCompare'),{
+    type:'bar',
+    data:{
+      labels:['A · Per-listing','B · Retainer (3 offices)','C · Regional exclusive','D · Vendor-direct upsell','E · White-label'],
+      datasets:[
+        { label:'Year 1 realistic ($K)', data:[180,210,260,150,0], backgroundColor:'#00D4FF' },
+        { label:'Year 2 stretch ($K)', data:[300,500,520,260,700], backgroundColor:'#FF6B35' }
+      ]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins:{ legend:{ position:'top', labels:{ color:'#0F172A' } } },
+      scales:{
+        y:{ ticks:{ callback:v=>'$'+v+'K' }, grid:{ color:'rgba(0,0,0,.06)' } },
+        x:{ grid:{ display:false } }
+      }
+    }
+  });
+</script>
+
+</body>
+</html>
